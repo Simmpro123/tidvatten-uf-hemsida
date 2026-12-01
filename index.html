@@ -418,7 +418,8 @@
   .book-card-body{padding:30px 32px 32px;}
   .book-card .title{font-family:'Fraunces', serif; font-weight:500; color:var(--ink); font-size:1.7rem; letter-spacing:-0.02em;}
   .book-card .byline{color:var(--ink-soft); font-size:0.9rem; margin-top:2px;}
-  .price-row{display:flex; align-items:baseline; gap:8px; margin:22px 0;}
+  .price-row{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 8px; margin:22px 0;}
+  .price-row > span{white-space:nowrap;}
   .price-row .amount{font-family:'Fraunces', serif; font-size:2.6rem; font-weight:600; color:var(--tide-deep); letter-spacing:-0.03em; line-height:1;}
   .price-row .unit{color:var(--ink-soft); font-size:0.92rem;}
   /* Julrea – visas av skriptet beroende på datum */
@@ -574,6 +575,37 @@
     .hero-meta{gap:20px;}
     .wave-divider{height:56px;}
   }
+
+  /* =====================================================================
+     JUL 2026 – START. Allt juligt ligger här (plus JUL-märkta rader i HTML:en,
+     assets/jul-luva.svg och JUL-skriptet längst ner). Ta bort efter jul.
+     ===================================================================== */
+  :root{ --jul-red:#C8453D; }  /* enda juliga accentfärgen */
+
+  /* Tomteluva på Lio – lagd ovanpå omslaget, procent av omslagets storlek */
+  .jul-hat{position:absolute; left:29.9%; top:26.3%; width:13.75%; height:auto; pointer-events:none; transform:rotate(-4deg); transform-origin:40% 85%;}
+  .book .face > img.jul-hat{width:13.75%; height:auto; object-fit:contain;}
+  .book-card-art img.jul-hat{width:13.75%; aspect-ratio:auto; border-radius:0; box-shadow:none;}
+  .jul-lio{position:relative; display:inline-block; line-height:0;}
+
+  /* Små stjärnor efter rubrikernas överskrifter */
+  .eyebrow::after{content:'✦'; color:var(--jul-red); font-size:0.95em; letter-spacing:0; margin-left:2px;}
+  .deep .eyebrow::after{color:var(--blush);}
+
+  /* Julklappsbudskap vid köpdelen */
+  .jul-gift{display:flex; align-items:center; gap:12px; margin-top:22px; padding:12px 18px; max-width:560px;
+    background:var(--card); border:1px solid rgba(200,69,61,0.25); border-radius:14px; color:var(--ink-soft); font-size:1rem; line-height:1.5;}
+  .jul-gift b{color:var(--tide-deep);}
+  .jul-gift svg{flex:none; width:26px; height:26px; color:var(--jul-red);}
+
+  /* Julhälsning i sidfoten */
+  .jul-greeting{margin:56px 0 0; text-align:center; text-wrap:balance; font-family:'Fraunces', serif; font-style:italic; font-size:1.15rem; color:rgba(255,255,255,0.85);}
+  .jul-greeting span{color:var(--blush); font-style:normal; font-size:0.9em;}
+  .jul-greeting + .foot-bottom{margin-top:28px;}
+
+  /* Snöfall: ett canvas över sidan som man klickar rakt igenom */
+  #julSnow{position:fixed; inset:0; width:100%; height:100%; z-index:50; pointer-events:none;}
+  /* JUL 2026 – SLUT */
 </style>
 </head>
 <body class="has-promo">
@@ -639,7 +671,7 @@
         <!-- 3D-bok: dra för att snurra, tryck för att förstora. Omslagen är urrätade foton av den tryckta boken. -->
         <div class="book-stage" id="bookStage" tabindex="0" role="img" aria-label="3D-bild av boken Under Ytan. Dra för att snurra, tryck eller Enter för att zooma in.">
           <div class="book" id="book3d">
-            <div class="face front"><img src="assets/book-front.jpg" alt="" draggable="false"></div>
+            <div class="face front"><img src="assets/book-front.jpg" alt="" draggable="false"><img class="jul-hat" src="assets/jul-luva.svg" alt="" draggable="false"><!-- JUL --></div>
             <div class="face back"><img src="assets/book-back.jpg" alt="" draggable="false"></div>
             <div class="face spine"></div>
             <div class="face pages"></div>
@@ -764,6 +796,8 @@
         <span class="eyebrow">Köp boken</span>
         <h2>Ta hem <em>Lio</em></h2>
         <p>Fyll i formuläret och betala direkt med Swish eller kort. Boken skickas inom 1–2 dagar efter att betalningen är mottagen, och leveranstiden är 2–4 dagar.</p>
+        <!-- JUL: julklappsbudskap -->
+        <p class="jul-gift"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11.5" rx="1.5"/><path d="M2.5 9h19M12 9v11.5"/><path d="M12 9c-1.5-3.5-5.5-4.5-6-2s3.5 2 6 2c2.5 0 6.5.5 6-2s-4.5-1.5-6 2"/></svg><span><b>Den perfekta julklappen.</b> En bok att läsa tillsammans under julen – och att prata om efteråt.</span></p>
       </div>
 
       <ol class="steps reveal reveal-1">
@@ -774,7 +808,7 @@
 
       <div class="buy-grid">
         <aside class="book-card reveal reveal-1">
-          <div class="book-card-art"><img src="assets/book-front-340.jpg" srcset="assets/book-front-340.jpg 2x, assets/book-front-510.jpg 3x" alt="Framsidan av boken Under Ytan: Lio fiskar från en segelbåt på havet" width="170" height="222"></div>
+          <div class="book-card-art"><span class="jul-lio"><img src="assets/book-front-340.jpg" srcset="assets/book-front-340.jpg 2x, assets/book-front-510.jpg 3x" alt="Framsidan av boken Under Ytan: Lio fiskar från en segelbåt på havet" width="170" height="222"><img class="jul-hat" src="assets/jul-luva.svg" alt=""></span><!-- JUL: span.jul-lio + luvan --></div>
           <div class="book-card-body">
             <p class="title">Under Ytan</p>
             <p class="byline">Nathalie Eriksson och Simon Jonhed</p>
@@ -921,6 +955,7 @@
         </div>
       </div>
     </div>
+    <p class="jul-greeting"><span aria-hidden="true">✦</span> God jul och gott nytt år önskar Simon&nbsp;&amp;&nbsp;Nathalie <span aria-hidden="true">✦</span></p><!-- JUL -->
     <div class="foot-bottom">
       <span>© <span id="year">2026</span> Tidvatten UF</span>
       <span>Ett företag inom Ung Företagsamhet</span>
@@ -1277,6 +1312,71 @@
     });
   });
 </script>
+
+<!-- =====================================================================
+     JUL 2026 – snöfall. Ta bort hela det här blocket efter jul.
+     ===================================================================== -->
+<script>
+(function julSnow(){
+  // Ingen snö för den som vill slippa rörelser
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const canvas = document.createElement('canvas');
+  canvas.id = 'julSnow';
+  canvas.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(canvas);
+  const ctx = canvas.getContext('2d');
+  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+  let W = 0, H = 0, flakes = [], running = true, last = performance.now();
+
+  function resize(){
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = W * DPR; canvas.height = H * DPR;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    // Lagom glest: färre flingor i mobilen
+    const want = Math.max(16, Math.min(46, Math.round(W / 32)));
+    while (flakes.length < want) flakes.push(makeFlake(true));
+    flakes.length = want;
+  }
+  function makeFlake(anywhere){
+    return {
+      x: Math.random() * W,
+      y: anywhere ? Math.random() * H : -6,
+      r: 1.2 + Math.random() * 2.2,              // radie i px
+      vy: 18 + Math.random() * 32,               // fallhastighet, px/sekund
+      sway: 10 + Math.random() * 18,             // hur mycket den vajar i sidled
+      phase: Math.random() * Math.PI * 2,
+      speed: 0.4 + Math.random() * 0.8
+    };
+  }
+  function draw(now){
+    if (!running) return;
+    const dt = Math.min((now - last) / 1000, 0.05); last = now;
+    ctx.clearRect(0, 0, W, H);
+    for (const f of flakes) {
+      f.y += f.vy * dt;
+      f.phase += f.speed * dt;
+      const x = f.x + Math.sin(f.phase) * f.sway;
+      if (f.y > H + 6) Object.assign(f, makeFlake(false));
+      // Ljusblå ring + vit kärna: syns både på den ljusa och den mörkblå bakgrunden
+      ctx.beginPath(); ctx.arc(x, f.y, f.r + 1.1, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(169,182,255,0.18)'; ctx.fill();
+      ctx.beginPath(); ctx.arc(x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+  // Pausa när fliken inte syns – sparar batteri i mobilen
+  document.addEventListener('visibilitychange', () => {
+    running = !document.hidden;
+    if (running) { last = performance.now(); requestAnimationFrame(draw); }
+  });
+  window.addEventListener('resize', resize, {passive:true});
+  resize();
+  requestAnimationFrame(draw);
+})();
+</script>
+<!-- JUL 2026 – SLUT -->
 
 </body>
 </html>

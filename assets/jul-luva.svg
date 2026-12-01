@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 80">
+  <!-- JUL: tomteluva som läggs ovanpå Lio på bokomslaget (ta bort efter jul) -->
+  <g stroke="#3A2A28" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M10 63 C 14 40, 34 16, 62 9 C 76 6, 88 10, 92 20 C 84 20, 76 26, 73 38 C 71 47, 72 55, 74 63 Z" fill="#C8453D"/>
+    <path d="M58 13 C 44 24, 34 40, 30 61" fill="none" stroke="#A8352F" stroke-width="3" opacity=".55"/>
+    <rect x="3" y="56" width="76" height="15" rx="7.5" fill="#FBF8F1"/>
+    <circle cx="92" cy="20" r="8.5" fill="#FBF8F1"/>
+  </g>
+</svg>

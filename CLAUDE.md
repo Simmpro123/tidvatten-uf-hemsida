@@ -29,6 +29,8 @@ Efter varje ändring av sidan:
 
 Julrea 2026 (objektet `JULREA` i första skriptet): priset styrs av dagens datum i svensk tid. Före 1/12 visar bannern (`#promoBar`) att julrean kommer; 1–24/12 är priset 149 kr och `STRIPE_LINKS` = julrea-länkarna (pris `price_1UgJqV6QRMIxLUuSMImpNoJh`, plink `…hb7IdDAL/…NsAkvHfb/…mgFC9y6B/…TlvfZdO2`, 198/347/496/645 kr, redirect till tack.html); efter 24/12 tas bannern bort och vanliga priset gäller. Förhandsgranska lokalt med `?testdatum=2026-12-05` (fungerar bara på localhost). Efter jul: avaktivera de fyra julrea-länkarna i Stripe och rensa bort koden (CSS `.promo-bar`/`.sale-*`, `body.has-promo`, `JULREA`). Lokala grenen `jul-prototyp` har även kundmejlets "leveranstid 2–4 dagar" – väntar på användarens OK innan den läggs i EmailJS.
 
+Jultema 2026 (sedan 2026-12-01): snöfall (canvas `#julSnow`, eget skript längst ner), tomteluva `assets/jul-luva.svg` ovanpå Lio på omslaget (3D-boken + köpkortet, `.jul-hat`/`.jul-lio`), stjärnor efter `.eyebrow`, julklappstext `.jul-gift` i köpdelen och `.jul-greeting` i sidfoten. Allt är märkt "JUL 2026" i CSS/HTML/JS – ta bort efter jul tillsammans med julrean.
+
 Snäckan i loggan (`assets/logo-mark.png`) är hämtad från tidvatten.netlify.app – byt inte ut den.
 
 Lägg aldrig in hemliga nycklar (t.ex. Stripe `sk_...`) i koden – repot är offentligt. Publika nycklar (Stripe `pk_...`, EmailJS public key) är okej.
