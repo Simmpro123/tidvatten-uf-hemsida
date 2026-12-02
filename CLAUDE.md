@@ -31,6 +31,8 @@ Julrea 2026 (objektet `JULREA` i första skriptet): priset styrs av dagens datum
 
 Jultema 2026 (sedan 2026-12-01): snöfall (canvas `#julSnow`, eget skript längst ner), tomteluva `assets/jul-luva.svg` ovanpå Lio på omslaget (3D-boken + köpkortet, `.jul-hat`/`.jul-lio`), stjärnor efter `.eyebrow`, julklappstext `.jul-gift` i köpdelen och `.jul-greeting` i sidfoten. Allt är märkt "JUL 2026" i CSS/HTML/JS – ta bort efter jul tillsammans med julrean.
 
+Tillfälligt slutsåld (sedan 2026-12-02, nya böcker väntas ca en vecka senare): `const SOLD_OUT = true` i första skriptet (block märkt "SLUTSÅLD") stänger av formuläret, byter köpknappar/sticker/banner till "Tillfälligt slutsåld" och visar `#soldOutBox` med mejladressen. När böckerna är tillbaka: ta bort SLUTSÅLD-blocken i CSS/HTML/JS (eller `git revert` på slutsåld-commiten) – julrean fortsätter då som vanligt.
+
 Snäckan i loggan (`assets/logo-mark.png`) är hämtad från tidvatten.netlify.app – byt inte ut den.
 
 Lägg aldrig in hemliga nycklar (t.ex. Stripe `sk_...`) i koden – repot är offentligt. Publika nycklar (Stripe `pk_...`, EmailJS public key) är okej.

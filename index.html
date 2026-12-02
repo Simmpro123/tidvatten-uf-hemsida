@@ -503,6 +503,21 @@
   .form-submit[disabled]{opacity:0.6; cursor:not-allowed; transform:none;}
   .form-fineprint{text-align:center; font-size:0.82rem; color:var(--ink-faint); margin-top:14px;}
 
+  /* SLUTSÅLD – START (tillfälligt, styrs av SOLD_OUT i skriptet; ta bort när böckerna är tillbaka) */
+  .soldout-box{display:flex; gap:14px; align-items:flex-start; margin:4px 0 30px; padding:18px 20px; border-radius:var(--radius-sm); background:#FFF3F1; border:1px solid rgba(200,69,61,0.3); color:var(--ink-soft); font-size:0.96rem; line-height:1.6;}
+  .soldout-box svg{flex:none; width:24px; height:24px; margin-top:2px; color:#C8453D;}
+  .soldout-box b{display:block; margin-bottom:2px; font-family:'Fraunces', serif; font-size:1.2rem; font-weight:600; color:var(--tide-deep);}
+  .soldout-box a{color:var(--tide); font-weight:600; overflow-wrap:anywhere;}
+  body.sold-out .order-form > p, body.sold-out .form-fineprint{display:none;}
+  body.sold-out .order-form .form-grid, body.sold-out .order-total{opacity:0.45; pointer-events:none;}
+  body.sold-out .form-submit[disabled]{opacity:1; background:var(--ink-faint); box-shadow:none;}
+  .btn.btn-soldout, .nav-cta.btn-soldout{background:var(--ink-faint); box-shadow:none;}
+  .btn.btn-soldout:hover, .nav-cta.btn-soldout:hover{background:var(--ink-soft); transform:none;}
+  .sale-badge.sale-badge-out{background:#C8453D; color:#fff;}
+  .sticker.soldout b{font-size:1.15rem;}
+  @media (max-width:860px){ .sticker.soldout b{font-size:1rem;} }
+  /* SLUTSÅLD – SLUT */
+
   .swish-note, .card-note, .form-error{
     display:none; margin-top:18px; padding:20px 22px; border-radius:var(--radius-sm);
     font-size:0.94rem; line-height:1.65;
@@ -855,6 +870,11 @@
 
         <form class="order-form reveal reveal-2" id="orderForm">
           <h3>Din beställning</h3>
+          <!-- SLUTSÅLD: visas av skriptet när SOLD_OUT = true -->
+          <div class="soldout-box" id="soldOutBox" role="status" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5.5l3.5 2"/></svg>
+            <div><b>Tillfälligt slutsåld</b>Just nu är alla böcker slut, men fler är på väg och kommer inom kort (ca en vecka). Vill du köpa en bok? Mejla oss på <a href="mailto:tidvattenuf.info@gmail.com?subject=Best%C3%A4llning%20av%20Under%20Ytan">tidvattenuf.info@gmail.com</a> så hör vi av oss.</div>
+          </div>
           <p>Fyll i dina uppgifter och välj betalsätt. När du skickat beställningen betalar du direkt – du får även en bekräftelse på mejlen.</p>
 
           <div class="form-grid">
@@ -1035,6 +1055,31 @@
     }
   })();
 
+  /* ===== SLUTSÅLD – START: tillfälligt slut på böcker. Sätt SOLD_OUT till false när böckerna är tillbaka. ===== */
+  const SOLD_OUT = true;
+  if (SOLD_OUT) (function applySoldOut(){
+    document.body.classList.add('sold-out');
+    const promoBar = document.getElementById('promoBar');
+    if (promoBar) {
+      document.getElementById('promoLong').innerHTML = '<b>Tillfälligt slutsåld</b> – fler böcker kommer inom kort (ca en vecka). Vill du köpa? Mejla oss.';
+      document.getElementById('promoShort').innerHTML = '<b>Tillfälligt slutsåld</b> · fler böcker om ca en&nbsp;vecka';
+      document.getElementById('promoCta').textContent = 'Läs mer';
+    }
+    // köpknapparna högst upp och i mobilmenyn leder bara till informationen längre ner
+    document.querySelectorAll('a.btn[href="#kop"], a.nav-cta').forEach(a => { a.textContent = 'Tillfälligt slutsåld'; a.classList.add('btn-soldout'); });
+    const sticker = document.getElementById('priceSticker');
+    sticker.classList.add('soldout');
+    sticker.innerHTML = '<small>Tillfälligt</small><b>slutsåld</b>';
+    const saleNote = document.getElementById('saleNote');
+    saleNote.innerHTML = '<span class="sale-badge sale-badge-out">Tillfälligt slutsåld</span>Fler böcker kommer inom kort (ca en vecka).';
+    saleNote.hidden = false;
+    document.getElementById('soldOutBox').hidden = false;
+    // formuläret går inte att fylla i eller skicka
+    document.querySelectorAll('#orderForm input, #orderForm select, #orderForm button').forEach(el => el.disabled = true);
+    document.getElementById('submitBtn').textContent = 'Tillfälligt slutsåld';
+  })();
+  /* ===== SLUTSÅLD – SLUT ===== */
+
   function onScroll(){ header.classList.toggle('scrolled', window.scrollY > 24); }
   window.addEventListener('scroll', onScroll, {passive:true});
   onScroll();
@@ -1213,6 +1258,7 @@
 
   form.addEventListener('submit', function(e){
     e.preventDefault();
+    if (SOLD_OUT) return; // SLUTSÅLD: inga beställningar just nu
     if (submitBtn.disabled) return; // stoppa dubbelklick medan beställningen skickas
     errorBox.classList.remove('show');
     note.classList.remove('show');
