@@ -464,19 +464,6 @@
     background-repeat:no-repeat; background-position:right 18px center;
   }
 
-  .pay-options{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
-  .pay-option{
-    position:relative; display:flex; align-items:center; gap:12px;
-    border:1px solid var(--line); border-radius:12px; padding:16px 18px; cursor:pointer;
-    font-weight:600; font-size:0.98rem; color:var(--ink); background:var(--paper);
-    transition:border-color .15s ease, background .15s ease, box-shadow .15s ease;
-  }
-  .pay-option input{position:absolute; opacity:0; width:0; height:0;}
-  .pay-option .dot{width:18px; height:18px; border-radius:50%; border:1.5px solid var(--ink-faint); flex-shrink:0; transition:border .15s ease;}
-  .pay-option:has(input:checked){border-color:var(--shell); background:var(--shell-pale);}
-  .pay-option:has(input:checked) .dot{border:5.5px solid var(--tide);}
-  .pay-option:hover{border-color:var(--shell-soft);}
-  .pay-option:has(input:focus-visible){outline:2px solid var(--shell); outline-offset:2px;}
   .reviews-box{margin-top:22px; padding-top:20px; border-top:1px solid var(--line); text-align:center;}
   .reviews-title{font-weight:600; color:var(--ink); font-size:0.95rem; margin-bottom:10px;}
   .reviews-link{display:inline-block; margin-top:8px; font-size:0.88rem; font-weight:600; color:var(--tide-deep); text-decoration:none;}
@@ -485,10 +472,6 @@
   .bulk-note svg{flex-shrink:0; width:18px; height:18px; margin-top:1px; color:var(--tide);}
   .bulk-note b{color:var(--ink);}
   .bulk-note a{color:var(--tide); font-weight:600;}
-  .pay-badge{position:absolute; top:-10px; left:14px; background:var(--tide); color:#fff; font-size:0.7rem; font-weight:600; letter-spacing:0.02em; line-height:1; padding:4px 9px; border-radius:100px;}
-  .pay-recommend{margin-top:10px; font-size:0.85rem; line-height:1.5; color:var(--ink-soft);}
-  .pay-logo{margin-left:auto; height:36px; width:auto; display:block;}
-  .pay-option small{margin-left:auto; font-weight:400; font-size:0.82rem; color:var(--ink-faint);}
 
   .order-total{
     display:flex; justify-content:space-between; align-items:baseline;
@@ -503,30 +486,8 @@
   .form-submit[disabled]{opacity:0.6; cursor:not-allowed; transform:none;}
   .form-fineprint{text-align:center; font-size:0.82rem; color:var(--ink-faint); margin-top:14px;}
 
-  .swish-note, .card-note, .form-error{
-    display:none; margin-top:18px; padding:20px 22px; border-radius:var(--radius-sm);
-    font-size:0.94rem; line-height:1.65;
-  }
-  .swish-note.show, .card-note.show, .form-error.show{display:block;}
-  .swish-note{background:var(--shell-pale); border:1px solid var(--shell-soft); color:var(--ink);}
-  .card-note{background:#FBF4E4; border:1px solid #EBD9AE; color:#5E4A1C;}
-  .swish-note b, .card-note b{color:var(--tide-deep);}
-  .spam-tip{display:flex; align-items:center; gap:10px; margin:14px 0; padding:12px 16px; border-radius:10px; background:#FFE97A; border:1px solid #E8C93A; color:#3D3200; font-size:0.98rem; font-weight:500; box-shadow:0 4px 12px -6px rgba(140,110,0,0.5);}
-  .spam-tip strong{font-weight:700; color:#2A2200;}
-  .pay-btn{display:flex; width:100%; justify-content:center; margin-top:18px; background:#635BFF; box-shadow:0 10px 24px -10px rgba(99,91,255,0.7);}
-  .pay-btn:hover{background:#4F46E5;}
-  .swish-pay{margin:16px 0; padding:20px; border-radius:12px; background:#fff; border:1px solid var(--shell-soft); text-align:center;}
-  .swish-pay-title{font-weight:700; font-size:1.05rem; margin-bottom:14px;}
-  .swish-btn{display:flex; width:100%; justify-content:center; background:linear-gradient(135deg, #3BBA4C, #2B9FDB 55%, #8E3FD9); box-shadow:0 10px 24px -10px rgba(43,159,219,0.7);}
-  .swish-btn:hover{background:linear-gradient(135deg, #34A844, #238BC2 55%, #7C33C2);}
-  .swish-qr{display:flex; align-items:center; gap:16px; margin-top:16px; text-align:left;}
-  .swish-qr-code{flex-shrink:0; width:140px; height:140px; padding:6px; background:#fff; border:1px solid var(--line); border-radius:10px;}
-  .swish-qr-code svg{display:block; width:100%; height:100%;}
-  .swish-qr p{font-size:0.92rem; color:var(--ink-soft);}
-  .swish-pay-small{margin-top:14px; font-size:0.82rem; color:var(--ink-faint); text-align:left;}
-  .swish-qr{justify-content:center;}
-  .pay-option{min-width:0;}
-  @media (max-width:400px){ .pay-options{grid-template-columns:1fr;} }
+  .form-error{display:none; margin-top:18px; padding:20px 22px; border-radius:var(--radius-sm); font-size:0.94rem; line-height:1.65;}
+  .form-error.show{display:block;}
   .form-error{background:#FBEAE8; border:1px solid #F0C6C1; color:#8a3f38;}
   .form-error a{color:#8a3f38; font-weight:600;}
 
@@ -802,7 +763,7 @@
 
       <ol class="steps reveal reveal-1">
         <li><div><b>Beställ</b>Fyll i formuläret nedan.</div></li>
-        <li><div><b>Betala</b>Swish-appen öppnas direkt med allt ifyllt – eller betala med kort.</div></li>
+        <li><div><b>Betala</b>Kontrollera beställningen i kassan och betala med Swish eller kort.</div></li>
         <li><div><b>Läs tillsammans</b>Boken skickas inom 1–2 dagar efter betalning och är hos dig inom 2–4 dagar.</div></li>
       </ol>
 
@@ -855,7 +816,7 @@
 
         <form class="order-form reveal reveal-2" id="orderForm">
           <h3>Din beställning</h3>
-          <p>Fyll i dina uppgifter och välj betalsätt. När du skickat beställningen betalar du direkt – du får även en bekräftelse på mejlen.</p>
+          <p>Fyll i dina uppgifter och välj antal. I nästa steg ser du en sammanfattning av din beställning och väljer hur du vill betala.</p>
 
           <div class="form-grid">
             <div class="field">
@@ -892,25 +853,6 @@
               </select>
               <p class="bulk-note"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2"/><path d="M3 5l7 6 7-6"/></svg><span><b>Vill du köpa fler böcker?</b> Är du företag, skola, förskola eller privatperson och vill beställa fler än 4 exemplar – hör av dig till <a href="mailto:tidvattenuf.info@gmail.com?subject=Större%20beställning%20av%20Under%20Ytan">tidvattenuf.info@gmail.com</a> så ordnar vi det.</span></p>
             </div>
-            <div class="field full" role="radiogroup" aria-labelledby="payLabel">
-              <span class="label" id="payLabel">Betalsätt</span>
-              <div class="pay-options">
-                <label class="pay-option">
-                  <input type="radio" name="paymethod" value="swish" checked>
-                  <span class="dot" aria-hidden="true"></span>
-                  <span class="pay-badge">Rekommenderas</span>
-                  <span>Swish</span>
-                  <img class="pay-logo" src="assets/pay-swish.png" alt="Swish" width="27" height="36">
-                </label>
-                <label class="pay-option">
-                  <input type="radio" name="paymethod" value="card">
-                  <span class="dot" aria-hidden="true"></span>
-                  <span>Kort</span>
-                  <img class="pay-logo" src="assets/pay-mastercard.png" alt="Mastercard" width="64" height="36">
-                </label>
-              </div>
-              <p class="pay-recommend">Vi rekommenderar Swish – betalningen bekräftas direkt, så att vi kan skicka din bok så snabbt som möjligt.</p>
-            </div>
           </div>
 
           <div class="order-total" aria-live="polite">
@@ -918,11 +860,9 @@
             <div><b id="orderTotal">228 kr</b><small id="orderTotalNote">1 exemplar 179 kr + frakt 49 kr</small></div>
           </div>
 
-          <button type="submit" class="btn form-submit" id="submitBtn">Skicka beställning</button>
-          <p class="form-fineprint">Med Swish öppnas appen direkt med belopp och referens ifyllt.</p>
+          <button type="submit" class="btn form-submit" id="submitBtn">Gå till kassan <span class="arrow" aria-hidden="true">→</span></button>
+          <p class="form-fineprint">Du ser hela beställningen innan du betalar med <b>Swish</b> eller <b>kort</b>.</p>
 
-          <div class="swish-note" id="swishNote" role="status"></div>
-          <div class="card-note" id="cardNote" role="status"></div>
           <div class="form-error" id="formError" role="alert"></div>
         </form>
       </div>
@@ -963,35 +903,13 @@
   </div>
 </footer>
 
+<!-- Priser, julrea, Swish och EmailJS – samma fil används av kassa.html och tack.html -->
+<script src="assets/butik.js?v=1"></script>
 <script>
   /* ---------- nav scroll state ---------- */
   const header = document.getElementById('siteHeader');
 
-  /* ---------- julrea: priset styrs av dagens datum (svensk tid) ----------
-     före 1/12: banner om att rean kommer, vanligt pris
-     1–24/12:   julpris + julrea-länkarna i Stripe
-     efter 24/12: vanligt pris, bannern försvinner */
-  const ORDINARY_PRICE = 179;
-  const JULREA = {
-    start: '2026-12-01', end: '2026-12-24', lastXmasOrder: '2026-12-15', price: 149,
-    // Stripe-betalningslänkar (LIVE) för julpriset 149 kr, frakt 49 kr ingår
-    links: {
-      1: "https://buy.stripe.com/aFa00c8sd40q7tJ7V3g7e08", // 198 kr
-      2: "https://buy.stripe.com/6oU8wI7o99kKcO3grzg7e09", // 347 kr
-      3: "https://buy.stripe.com/dRm00c6k51SicO3grzg7e0a", // 496 kr
-      4: "https://buy.stripe.com/bJe4gsfUF9kK5lB1wFg7e0b"  // 645 kr
-    }
-  };
-  function todayInSweden(){
-    // För att förhandsgranska lokalt: ?testdatum=2026-12-05 (fungerar bara på den egna datorn)
-    const test = new URLSearchParams(location.search).get('testdatum');
-    if (test && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return test;
-    return new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Stockholm', year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date());
-  }
-  const TODAY = todayInSweden();
-  const SALE_PHASE = TODAY < JULREA.start ? 'before' : (TODAY <= JULREA.end ? 'sale' : 'after');
-  const ON_SALE = SALE_PHASE === 'sale';
-  const BOOK_PRICE = ON_SALE ? JULREA.price : ORDINARY_PRICE; // kr per exemplar
+  /* ---------- julrea: texterna på sidan (priser och datum finns i assets/butik.js) ---------- */
 
   (function applySale(){
     const promoBar = document.getElementById('promoBar');
@@ -1142,38 +1060,10 @@
 
 <!-- TrustBox script -->
 <script type="text/javascript" src="https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js" async></script>
-<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
-  /* =========================================================
-     EMAILJS-INSTÄLLNINGAR — fyll i era egna värden här.
-     ========================================================= */
-  const EMAILJS_PUBLIC_KEY      = "KX1R0STP3L0FGNCl8";
-  const EMAILJS_SERVICE_ID      = "service_p8eapmy";
-  const EMAILJS_TEMPLATE_OWNER  = "template_0svvp2p";     // mejl till er (tidvattenuf.info@gmail.com)
-  const EMAILJS_TEMPLATE_CUSTOMER = "template_98bke5h"; // bekräftelsemejl till kunden
-  const OWNER_EMAIL = "tidvattenuf.info@gmail.com";
-  const SWISH_NUMBER = "123 295 94 76";
-  // Stripe-betalningslänkar (LIVE) – en per antal böcker, frakt 49 kr ingår i varje
-  const ORDINARY_LINKS = {
-    1: "https://buy.stripe.com/00w8wI6k57cC7tJ1wFg7e04", // 228 kr
-    2: "https://buy.stripe.com/bJe7sEdMx0OeeWbejrg7e05", // 407 kr
-    3: "https://buy.stripe.com/6oUaEQ37T0OeaFV7V3g7e06", // 586 kr
-    4: "https://buy.stripe.com/bJe14g9wh40q6pF0sBg7e07"  // 765 kr
-  };
-  const STRIPE_LINKS = ON_SALE ? JULREA.links : ORDINARY_LINKS; // julrea-länkarna 1–24 december
-  /* ========================================================= */
-
-  if (window.emailjs && EMAILJS_PUBLIC_KEY !== "DIN_PUBLIC_KEY") {
-    emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
-  }
-
+  /* ---------- beställningsformuläret: uppgifter + antal → kassan (kassa.html) ---------- */
   const form = document.getElementById('orderForm');
-  const note = document.getElementById('swishNote');
-  const cardNote = document.getElementById('cardNote');
   const errorBox = document.getElementById('formError');
-  const submitBtn = document.getElementById('submitBtn');
-  const SHIPPING = 49;     // kr per beställning, oavsett antal (BOOK_PRICE sätts av julrea-koden ovan)
 
   /* ---------- live-summa ---------- */
   const qtySelect = document.getElementById('qty');
@@ -1186,130 +1076,37 @@
     totalNoteEl.textContent = `${qty} exemplar ${BOOK_PRICE * qty} kr + frakt ${SHIPPING} kr`;
   }
   qtySelect.addEventListener('change', updateTotal);
-  form.addEventListener('reset', () => setTimeout(updateTotal, 0));
+
+  // Kommer kunden tillbaka från kassan ("Ändra") fylls uppgifterna i igen
+  const saved = loadOrder();
+  if (saved) {
+    for (const k of ['fname', 'lname', 'email', 'address', 'zip', 'city']) if (saved[k]) form.elements[k].value = saved[k];
+    if (saved.qty >= 1 && saved.qty <= MAX_QTY) qtySelect.value = String(saved.qty);
+  }
   updateTotal();
-
-  /* ---------- Swish: förifylld betalning (nummer, belopp och referens låsta) ---------- */
-  // Mobil/surfplatta (nya iPads säger att de är en Mac, men har pekskärm)
-  const IS_MOBILE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
-  function openSwishApp(link){ window.location.href = link; }
-  const swishPayee = () => SWISH_NUMBER.replace(/\D/g, '');
-  // Öppnar Swish-appen med allt ifyllt
-  function swishAppLink(amount, ref){
-    const data = { version: 1, payee: { value: swishPayee() }, amount: { value: amount }, message: { value: ref, editable: false } };
-    return 'swish://payment?data=' + encodeURIComponent(JSON.stringify(data));
-  }
-  // QR-kod i Swish eget format: C<nummer>;<belopp>;<meddelande>;0  (0 = inget går att ändra)
-  function swishQrSvg(amount, ref){
-    if (!window.qrcode) return '';
-    const qr = qrcode(0, 'M');
-    qr.addData(`C${swishPayee()};${amount};${ref};0`);
-    qr.make();
-    return qr.createSvgTag({ cellSize: 5, margin: 2, scalable: true });
-  }
-
-  // Visa kundens text som text, aldrig som HTML
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
   form.addEventListener('submit', function(e){
     e.preventDefault();
-    if (submitBtn.disabled) return; // stoppa dubbelklick medan beställningen skickas
     errorBox.classList.remove('show');
-    note.classList.remove('show');
-    cardNote.classList.remove('show');
-
     const data = new FormData(form);
     const qty = Number(data.get('qty'));
-    if (!STRIPE_LINKS[qty]) { // bara 1–4 exemplar går att beställa här
-      errorBox.innerHTML = `Välj mellan 1 och 4 exemplar. Vill du beställa fler? Mejla <a href="mailto:${OWNER_EMAIL}">${OWNER_EMAIL}</a>.`;
+    if (!(qty >= 1 && qty <= MAX_QTY)) { // bara 1–4 exemplar går att beställa här
+      errorBox.innerHTML = `Välj mellan 1 och ${MAX_QTY} exemplar. Vill du beställa fler? Mejla <a href="mailto:${OWNER_EMAIL}">${OWNER_EMAIL}</a>.`;
       errorBox.classList.add('show');
       return;
     }
-    const unit = BOOK_PRICE;
-    const total = unit * qty + SHIPPING;
-    const fname = data.get('fname');
-    const lname = data.get('lname');
-    const name = `${fname} ${lname}`.trim();
-    const email = data.get('email');
-    const address = `${data.get('address')}, ${data.get('zip')} ${data.get('city')}`;
-    // Referensen får bara innehålla A–Z och siffror (krav från Stripe), så å/ä/ö görs om till a/a/o
-    const ref = ((fname||'').normalize('NFD').replace(/[^A-Za-z]/g, '').slice(0,3).toUpperCase() || 'TUF') + Math.floor(1000 + Math.random()*9000);
-    const payMethod = data.get('paymethod'); // "swish" eller "card"
-    const payMethodLabels = { swish: 'Swish', card: 'Kort' };
-    const payUrl = `${STRIPE_LINKS[qty]}?client_reference_id=${encodeURIComponent(ref)}&prefilled_email=${encodeURIComponent(email)}`;
-
-    const templateParams = {
-      books_price: unit * qty,
-      order_ref: ref,
-      customer_name: name,
-      customer_email: email,
-      customer_address: address,
-      qty: qty,
-      unit_price: unit,
-      shipping: SHIPPING,
-      total_price: total,
-      swish_number: SWISH_NUMBER,
-      pay_method: payMethodLabels[payMethod] || 'Swish',
-      to_email: OWNER_EMAIL,
-      reply_to: email
+    const clean = k => String(data.get(k) || '').trim().replace(/\s+/g, ' ');
+    const order = {
+      fname: clean('fname'), lname: clean('lname'), email: clean('email'),
+      address: clean('address'), zip: clean('zip').replace(/\s/g, '').replace(/^(\d{3})(\d{2})$/, '$1 $2'), city: clean('city'),
+      qty
     };
-
-    if (!window.emailjs || EMAILJS_PUBLIC_KEY === "DIN_PUBLIC_KEY") {
-      errorBox.innerHTML = `E-postutskicket är inte konfigurerat ännu. Beställningen kunde inte skickas automatiskt. Kontakta oss gärna direkt på <a href="mailto:${OWNER_EMAIL}">${OWNER_EMAIL}</a> så hjälper vi till manuellt under tiden.`;
+    if (!saveOrder(order)) {
+      errorBox.innerHTML = `Din webbläsare blockerar det som behövs för kassan (t.ex. privat läge). Prova en annan webbläsare eller mejla <a href="mailto:${OWNER_EMAIL}">${OWNER_EMAIL}</a> så hjälper vi dig.`;
       errorBox.classList.add('show');
       return;
     }
-
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Skickar...';
-
-    // Beställningen räknas som mottagen när mejlet till oss gått fram.
-    // Misslyckas bara kundens bekräftelse (t.ex. felstavad adress) får kunden ändå betala.
-    Promise.allSettled([
-      emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_OWNER, templateParams),
-      emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_CUSTOMER, templateParams)
-    ]).then(function([ownerRes, customerRes]){
-      if (ownerRes.status === 'rejected') throw ownerRes.reason;
-      const confirmText = customerRes.status === 'fulfilled'
-        ? `En bekräftelse är skickad till <b>${esc(email)}</b>.<span class="spam-tip"><span aria-hidden="true">⚠️</span> Ser du inte mejlet? <strong>Kolla skräpposten!</strong></span>`
-        : `<span class="spam-tip"><span aria-hidden="true">⚠️</span> Vi kunde inte skicka en bekräftelse till <strong>${esc(email)}</strong> – stämmer adressen? Din beställning är ändå mottagen. Spara din referens: <strong>${ref}</strong></span>`;
-      if (payMethod === 'card') {
-        cardNote.innerHTML = `Tack, <b>${esc(name)}</b>! Din beställning på <b>${qty} st</b> (${total} kr inkl. frakt) är mottagen. ${confirmText}
-          Sista steget: betala <b>${total} kr</b> med kort via Stripe. Din referens är <b>${ref}</b>. Boken skickas inom <b>1–2 dagar</b> efter betalning (leveranstid 2–4 dagar).
-          <a class="btn pay-btn" href="${payUrl}" target="_blank" rel="noopener">Betala ${total} kr med kort <span class="arrow" aria-hidden="true">→</span></a>`;
-        cardNote.classList.add('show');
-        cardNote.scrollIntoView({behavior:'smooth', block:'nearest'});
-      } else {
-        const qrSvg = swishQrSvg(total, ref);
-        // Mobil: knapp som öppnar appen. Dator: QR-kod att skanna (swish:// fungerar inte på dator).
-        const payPart = (IS_MOBILE || !qrSvg)
-          ? `<a class="btn swish-btn" href="${swishAppLink(total, ref)}">Öppna Swish och betala ${total} kr</a>`
-          : `<div class="swish-qr">
-               <div class="swish-qr-code">${qrSvg}</div>
-               <p><b>Öppna Swish i mobilen och skanna QR-koden.</b><br>Betala ${total} kr – belopp och referens fylls i automatiskt.</p>
-             </div>`;
-        note.innerHTML = `Tack, <b>${esc(name)}</b>! Din beställning på <b>${qty} st</b> (${total} kr inkl. frakt) är mottagen. ${confirmText}
-          <div class="swish-pay">
-            <p class="swish-pay-title">Sista steget: betala med Swish</p>
-            ${payPart}
-            <p class="swish-pay-small">Belopp och referens fylls i automatiskt – du behöver bara godkänna betalningen i Swish.</p>
-          </div>
-          Boken skickas inom <b>1–2 dagar</b> efter att betalningen kommit in (leveranstid 2–4 dagar).`;
-        note.classList.add('show');
-        note.scrollIntoView({behavior:'smooth', block:'nearest'});
-        // På mobilen öppnas Swish direkt
-        if (IS_MOBILE) setTimeout(() => openSwishApp(swishAppLink(total, ref)), 600);
-      }
-      form.reset();
-    }).catch(function(err){
-      console.error('EmailJS-fel:', err);
-      const detail = (err && (err.text || err.message)) ? `<br><span style="opacity:0.8">Feldetalj: ${err.status ? err.status + ' – ' : ''}${esc(err.text || err.message)}</span>` : '';
-      errorBox.innerHTML = `Något gick fel när bekräftelsen skulle skickas. Kontakta oss gärna direkt på <a href="mailto:${OWNER_EMAIL}">${OWNER_EMAIL}</a> så ordnar vi det manuellt.${detail}`;
-      errorBox.classList.add('show');
-    }).finally(function(){
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'Skicka beställning';
-    });
+    location.href = 'kassa.html';
   });
 </script>
 

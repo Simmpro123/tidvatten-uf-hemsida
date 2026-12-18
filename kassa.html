@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kassa – Tidvatten UF</title>
+<link rel="icon" type="image/png" href="assets/logo-mark.png">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F7F2EA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..800,50;1,9..144,400..700,50&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Samma färger som index.html */
+  :root{
+    --paper:#F7F2EA; --paper-2:#EFE7DA; --card:#FFFDF9;
+    --ink:#1C1A3A; --ink-soft:#57566F; --ink-faint:#8E8CA3;
+    --tide:#2A1DB5; --tide-deep:#15104F; --tide-deeper:#0D0A36;
+    --shell:#5470FF; --shell-soft:#A9B6FF; --shell-pale:#E7EBFF; --blush:#F1B5B1;
+    --line:rgba(28,26,58,0.12); --line-soft:rgba(28,26,58,0.07);
+    --radius:22px; --radius-sm:14px;
+    --shadow:0 1px 2px rgba(28,26,58,0.04), 0 12px 32px -8px rgba(28,26,58,0.10);
+    --ease:cubic-bezier(.2,.7,.2,1);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--paper); color:var(--ink); font-family:'Inter', system-ui, sans-serif; font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased;}
+  h1,h2,h3{font-family:'Fraunces', Georgia, serif; font-weight:600; letter-spacing:-0.02em; margin:0; color:var(--ink);}
+  p{margin:0;}
+  img{max-width:100%; display:block;}
+  a{color:inherit;}
+  button{font-family:inherit;}
+  .sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
+  @media (prefers-reduced-motion: reduce){ *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;} }
+
+  /* ---------- topp ---------- */
+  .top{border-bottom:1px solid var(--line-soft); background:rgba(247,242,234,0.9);}
+  .top-inner{max-width:1080px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px;}
+  .brand{display:flex; align-items:center; gap:10px; text-decoration:none;}
+  .brand .logo-mark{height:30px; width:auto;}
+  .brand .wordmark{height:19px; width:auto;}
+  .secure{display:flex; align-items:center; gap:7px; font-size:0.86rem; font-weight:500; color:var(--ink-soft);}
+  .secure svg{width:16px; height:16px; color:var(--tide);}
+
+  .wrap{max-width:1080px; margin:0 auto; padding:36px 24px 72px;}
+
+  /* ---------- steg ---------- */
+  .progress{display:flex; align-items:center; gap:10px; list-style:none; margin:0 0 30px; padding:0; font-size:0.88rem; font-weight:600; color:var(--ink-faint);}
+  .progress li{display:flex; align-items:center; gap:8px; white-space:nowrap;}
+  .progress .n{width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-size:0.8rem; border:1.5px solid var(--line); background:var(--card);}
+  .progress .done{color:var(--ink-soft);}
+  .progress .done .n{background:var(--shell-pale); border-color:var(--shell-soft); color:var(--tide);}
+  .progress .now{color:var(--tide-deep);}
+  .progress .now .n{background:var(--tide-deep); border-color:var(--tide-deep); color:#fff;}
+  .progress .bar{flex:0 1 48px; height:1.5px; background:var(--line);}
+  .progress a{text-decoration:none;}
+  .progress .label-short{display:none;}
+  .progress a:hover{text-decoration:underline;}
+
+  .head{margin-bottom:26px;}
+  .head h1{font-size:clamp(2rem, 4vw, 2.6rem);}
+  .head p{margin-top:6px; color:var(--ink-soft);}
+
+  .grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:24px; align-items:start;}
+  .card{background:var(--card); border:1px solid var(--line-soft); border-radius:var(--radius); box-shadow:var(--shadow); padding:28px 30px;}
+  .card + .card{margin-top:20px;}
+  .card-title{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px;}
+  .card-title h2{font-size:1.3rem;}
+  .card-title a{font-size:0.9rem; font-weight:600; color:var(--tide); text-decoration:none;}
+  .card-title a:hover{text-decoration:underline;}
+
+  /* ---------- varukorgen ---------- */
+  .item{display:grid; grid-template-columns:84px 1fr; gap:18px; align-items:center; padding-bottom:20px; border-bottom:1px solid var(--line-soft);}
+  .item img{width:84px; height:auto; aspect-ratio:1 / 1.3077; border-radius:2px 4px 4px 2px; box-shadow:0 1px 2px rgba(21,16,79,0.18), 0 10px 20px -8px rgba(21,16,79,0.38);}
+  .item-name{font-family:'Fraunces', serif; font-size:1.25rem; font-weight:600;}
+  .item-sub{font-size:0.88rem; color:var(--ink-soft);}
+  .item-row{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:12px; flex-wrap:wrap;}
+  .unit{font-size:0.95rem; color:var(--ink-soft); white-space:nowrap;}
+  .unit b{color:var(--tide-deep); font-size:1.05rem;}
+  .unit s{color:var(--ink-faint); margin-left:4px;}
+  .julpris{display:inline-block; margin-left:6px; padding:2px 8px; border-radius:100px; background:var(--blush); color:var(--tide-deep); font-size:0.68rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; vertical-align:2px;}
+  .stepper{display:inline-flex; align-items:center; border:1px solid var(--line); border-radius:100px; background:var(--paper); overflow:hidden;}
+  .stepper button{width:40px; height:40px; border:0; background:none; font-size:1.25rem; line-height:1; color:var(--tide-deep); cursor:pointer;}
+  .stepper button:hover:not(:disabled){background:var(--shell-pale);}
+  .stepper button:disabled{color:var(--ink-faint); opacity:.5; cursor:default;}
+  .stepper output{min-width:34px; text-align:center; font-weight:700;}
+  .more{margin-top:10px; font-size:0.84rem; color:var(--ink-faint);}
+  .more a{color:var(--tide); font-weight:600;}
+
+  .sum{margin:18px 0 0; display:grid; gap:10px;}
+  .sum div{display:flex; justify-content:space-between; gap:12px; color:var(--ink-soft);}
+  .sum .total{margin-top:6px; padding-top:16px; border-top:1px solid var(--line); color:var(--ink); align-items:baseline;}
+  .sum .total span{font-weight:600;}
+  .sum .total b{font-family:'Fraunces', serif; font-size:1.8rem; color:var(--tide-deep); letter-spacing:-0.02em;}
+
+  /* ---------- leverans ---------- */
+  .addr{display:grid; grid-template-columns:auto 1fr; gap:8px 18px; font-size:0.97rem;}
+  .addr dt{color:var(--ink-faint);}
+  .addr dd{margin:0; overflow-wrap:anywhere;}
+  .ship-note{display:flex; gap:10px; align-items:flex-start; margin-top:18px; padding:12px 14px; border-radius:12px; background:var(--shell-pale); font-size:0.9rem; color:var(--ink-soft);}
+  .ship-note svg{flex:none; width:20px; height:20px; color:var(--tide); margin-top:1px;}
+
+  /* ---------- betalning ---------- */
+  .pay-col{position:sticky; top:24px;}
+  .pay-options{display:grid; gap:12px;}
+  .pay-option{position:relative; display:flex; align-items:center; gap:14px; padding:18px; border:1.5px solid var(--line); border-radius:14px; background:var(--paper); cursor:pointer; transition:border-color .15s ease, background .15s ease;}
+  .pay-option input{position:absolute; opacity:0; width:0; height:0;}
+  .pay-option .dot{width:20px; height:20px; flex:none; border-radius:50%; border:1.5px solid var(--ink-faint); transition:border .15s ease;}
+  .pay-option:has(input:checked){border-color:var(--tide); background:var(--shell-pale);}
+  .pay-option:has(input:checked) .dot{border:6px solid var(--tide);}
+  .pay-option:hover{border-color:var(--shell-soft);}
+  .pay-option:has(input:focus-visible){outline:2px solid var(--shell); outline-offset:2px;}
+  .pay-text{display:flex; flex-direction:column; line-height:1.3;}
+  .pay-text b{font-size:1.02rem;}
+  .pay-text small{font-size:0.83rem; color:var(--ink-soft);}
+  .pay-logo{margin-left:auto; height:34px; width:auto;}
+  .pay-badge{position:absolute; top:-10px; right:14px; background:var(--tide); color:#fff; font-size:0.68rem; font-weight:600; line-height:1; padding:4px 9px; border-radius:100px;}
+
+  .btn{display:flex; width:100%; align-items:center; justify-content:center; gap:10px; margin-top:22px; padding:18px 26px; border:0; border-radius:100px; background:var(--tide-deep); color:#fff; font-size:1.05rem; font-weight:600; text-decoration:none; cursor:pointer; box-shadow:0 10px 24px -10px rgba(21,16,79,0.6); transition:background .25s ease, transform .25s var(--ease), box-shadow .25s ease;}
+  .btn:hover{background:var(--tide); transform:translateY(-2px);}
+  .btn[disabled]{opacity:.7; cursor:progress; transform:none;}
+  .btn.swish{background:linear-gradient(135deg, #3BBA4C, #2B9FDB 55%, #8E3FD9); box-shadow:0 10px 24px -10px rgba(43,159,219,0.7);}
+  .btn.card-btn{background:#635BFF; box-shadow:0 10px 24px -10px rgba(99,91,255,0.7);}
+  .btn.card-btn:hover{background:#4F46E5;}
+  .btn.ghost{background:none; color:var(--tide-deep); border:1.5px solid var(--line); box-shadow:none;}
+  .btn.ghost:hover{border-color:var(--tide-deep);}
+  .pay-info{margin-top:12px; text-align:center; font-size:0.84rem; color:var(--ink-faint);}
+  .trust{display:flex; flex-wrap:wrap; justify-content:center; gap:8px 18px; margin-top:20px; padding-top:18px; border-top:1px solid var(--line-soft); font-size:0.82rem; color:var(--ink-soft);}
+  .trust span{display:flex; align-items:center; gap:6px;}
+  .trust svg{width:15px; height:15px; color:var(--tide);}
+
+  .error{display:none; margin-top:16px; padding:14px 16px; border-radius:12px; background:#FBEAE8; border:1px solid #F0C6C1; color:#8a3f38; font-size:0.92rem;}
+  .error.show{display:block;}
+  .error a{color:#8a3f38; font-weight:600;}
+
+  /* Swish-steget */
+  .swish-step{text-align:center;}
+  .swish-step h2{font-size:1.35rem; margin-bottom:6px;}
+  .swish-step > p{color:var(--ink-soft);}
+  .swish-amount{margin:18px 0; padding:16px; border-radius:14px; background:var(--paper); display:grid; gap:6px; font-size:0.95rem;}
+  .swish-amount div{display:flex; justify-content:space-between; gap:12px;}
+  .swish-amount span{color:var(--ink-soft);}
+  .swish-qr{display:flex; flex-direction:column; align-items:center; gap:10px; margin-top:8px;}
+  .swish-qr-code{width:190px; height:190px; padding:8px; background:#fff; border:1px solid var(--line); border-radius:12px;}
+  .swish-qr-code svg{display:block; width:100%; height:100%;}
+  .swish-qr p{font-size:0.9rem; color:var(--ink-soft); max-width:30ch;}
+  .mail-tip{display:flex; gap:10px; align-items:center; margin-top:16px; padding:12px 14px; border-radius:12px; background:#FFF6D6; border:1px solid #EFD98A; color:#4A3B00; font-size:0.88rem; text-align:left;}
+
+  /* tom varukorg */
+  .empty{max-width:520px; margin:40px auto; text-align:center;}
+  .empty img{width:110px; margin:0 auto 18px;}
+  .empty h1{font-size:2rem; margin-bottom:10px;}
+  .empty p{color:var(--ink-soft);}
+  .empty .btn{display:inline-flex; width:auto;}
+
+  .back-link{display:inline-flex; align-items:center; gap:6px; margin-top:22px; font-size:0.92rem; font-weight:600; color:var(--tide-deep); text-decoration:none;}
+  .back-link:hover{text-decoration:underline;}
+
+  @media (max-width:860px){
+    .grid{grid-template-columns:1fr;}
+    .pay-col{position:static;}
+  }
+  @media (max-width:520px){
+    .wrap{padding:24px 16px 56px;}
+    .top-inner{padding:14px 16px;}
+    .secure span{display:none;}
+    .card{padding:22px 18px;}
+    .item{grid-template-columns:68px 1fr; gap:14px;}
+    .item img{width:68px;}
+    .progress{gap:6px; font-size:0.8rem;}
+    .progress .bar{flex-basis:14px;}
+    .progress .label-long{display:none;}
+    .progress .label-short{display:inline;}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <a href="./" class="brand"><img src="assets/logo-mark.png" alt="" class="logo-mark"><img src="assets/wordmark.png" alt="Tidvatten UF" class="wordmark" width="134" height="19"></a>
+    <div class="secure"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="9" width="12" height="8.5" rx="2"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/></svg><span>Säker betalning</span></div>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <ol class="progress" aria-label="Steg i beställningen">
+    <li class="done"><span class="n" aria-hidden="true">✓</span><a href="index.html#kop"><span class="label-long">Dina uppgifter</span><span class="label-short">Uppgifter</span><span class="sr-only"> (klart)</span></a></li>
+    <li class="bar" aria-hidden="true"></li>
+    <li class="now" aria-current="step"><span class="n" aria-hidden="true">2</span>Kassa</li>
+    <li class="bar" aria-hidden="true"></li>
+    <li><span class="n" aria-hidden="true">3</span>Klart</li>
+  </ol>
+
+  <div class="head">
+    <h1>Kassa</h1>
+    <p>Kontrollera din beställning och välj hur du vill betala.</p>
+  </div>
+
+  <div class="grid">
+    <div>
+      <section class="card" aria-labelledby="cartTitle">
+        <div class="card-title"><h2 id="cartTitle">Din beställning</h2></div>
+        <div class="item">
+          <img src="assets/book-front-340.jpg" alt="Omslaget till Under Ytan" width="84" height="110">
+          <div>
+            <p class="item-name">Under Ytan</p>
+            <p class="item-sub">Bilderbok av Nathalie Eriksson och Simon Jonhed</p>
+            <div class="item-row">
+              <span class="unit" id="unitPrice"></span>
+              <div class="stepper" role="group" aria-label="Antal exemplar">
+                <button type="button" id="qtyMinus" aria-label="Färre">−</button>
+                <output id="qtyOut" aria-live="polite">1</output>
+                <button type="button" id="qtyPlus" aria-label="Fler">+</button>
+              </div>
+            </div>
+            <p class="more" id="moreNote" hidden>Vill du ha fler än 4? Mejla <a href="mailto:tidvattenuf.info@gmail.com?subject=Större%20beställning%20av%20Under%20Ytan">tidvattenuf.info@gmail.com</a></p>
+          </div>
+        </div>
+        <div class="sum">
+          <div><span id="booksLabel">Böcker</span><span id="booksPrice"></span></div>
+          <div><span>Frakt</span><span id="shipPrice"></span></div>
+          <div class="total"><span>Att betala</span><b id="totalPrice"></b></div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="addrTitle">
+        <div class="card-title"><h2 id="addrTitle">Leverans till</h2><a href="index.html#kop">Ändra</a></div>
+        <dl class="addr">
+          <dt>Namn</dt><dd id="aName"></dd>
+          <dt>Adress</dt><dd id="aAddr"></dd>
+          <dt>E-post</dt><dd id="aEmail"></dd>
+        </dl>
+        <p class="ship-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span>Boken skickas inom <b>1–2 dagar</b> efter betalning. Leveranstid 2–4 dagar.</span></p>
+      </section>
+    </div>
+
+    <div class="pay-col">
+      <section class="card" id="payCard" aria-labelledby="payTitle">
+        <div class="card-title"><h2 id="payTitle">Betalning</h2></div>
+        <div class="pay-options" role="radiogroup" aria-labelledby="payTitle">
+          <label class="pay-option">
+            <input type="radio" name="paymethod" value="swish" checked>
+            <span class="dot" aria-hidden="true"></span>
+            <span class="pay-badge">Rekommenderas</span>
+            <span class="pay-text"><b>Swish</b><small>Snabbast – vi ser betalningen direkt</small></span>
+            <img class="pay-logo" src="assets/pay-swish.png" alt="" width="25" height="34">
+          </label>
+          <label class="pay-option">
+            <input type="radio" name="paymethod" value="card">
+            <span class="dot" aria-hidden="true"></span>
+            <span class="pay-text"><b>Kort</b><small>Betala säkert via Stripe</small></span>
+            <img class="pay-logo" src="assets/pay-mastercard.png" alt="" width="61" height="34">
+          </label>
+        </div>
+        <button type="button" class="btn" id="payBtn"></button>
+        <p class="pay-info" id="payInfo"></p>
+        <div class="error" id="errorBox" role="alert"></div>
+        <div class="trust">
+          <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="9" width="12" height="8.5" rx="2"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/></svg>Krypterad betalning</span>
+          <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2"/><path d="M3 5l7 6 7-6"/></svg>Bekräftelse på mejlen</span>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="assets/butik.js?v=1"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+  const order = loadOrder();
+  const $ = id => document.getElementById(id);
+
+  if (!order || !order.email || !(order.qty >= 1)) {
+    // Ingen beställning sparad (t.ex. om sidan öppnats direkt) → tillbaka till formuläret
+    $('main').innerHTML = `<div class="empty">
+      <img src="assets/lio-standing.png" alt="" width="110" height="149">
+      <h1>Kassan är tom</h1>
+      <p>Fyll i dina uppgifter på startsidan först, så ser du din beställning här.</p>
+      <a class="btn" href="index.html#kop">Till beställningen <span aria-hidden="true">→</span></a>
+    </div>`;
+  } else {
+    initCheckout();
+  }
+
+  function initCheckout(){
+    if (window.emailjs) emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+    const name = `${order.fname} ${order.lname}`;
+    const addressLine = `${order.address}, ${order.zip} ${order.city}`;
+    $('aName').textContent = name;
+    $('aAddr').textContent = addressLine;
+    $('aEmail').textContent = order.email;
+    $('unitPrice').innerHTML = `<b>${BOOK_PRICE} kr</b>/st` + (ON_SALE ? `<s>${ORDINARY_PRICE} kr</s><span class="julpris">Julpris</span>` : '');
+    $('shipPrice').textContent = `${SHIPPING} kr`;
+
+    const total = () => BOOK_PRICE * order.qty + SHIPPING;
+    const method = () => document.querySelector('input[name=paymethod]:checked').value;
+    function render(){
+      $('qtyOut').textContent = order.qty;
+      $('qtyMinus').disabled = order.qty <= 1;
+      $('qtyPlus').disabled = order.qty >= MAX_QTY;
+      $('moreNote').hidden = order.qty < MAX_QTY;
+      $('booksLabel').textContent = `Under Ytan × ${order.qty}`;
+      $('booksPrice').textContent = `${BOOK_PRICE * order.qty} kr`;
+      $('totalPrice').textContent = `${total()} kr`;
+      const swish = method() === 'swish';
+      $('payBtn').className = 'btn ' + (swish ? 'swish' : 'card-btn');
+      $('payBtn').innerHTML = swish ? `Betala ${total()} kr med Swish` : `Betala ${total()} kr med kort <span aria-hidden="true">→</span>`;
+      $('payInfo').textContent = swish
+        ? (IS_MOBILE ? 'Swish-appen öppnas med belopp och referens ifyllt.' : 'Du får en QR-kod att skanna med Swish i mobilen.')
+        : 'Du skickas till Stripes säkra betalsida. Bekräftelsen mejlas när betalningen gått igenom.';
+    }
+    $('qtyMinus').onclick = () => { if (order.qty > 1) { order.qty--; saveOrder(order); render(); } };
+    $('qtyPlus').onclick  = () => { if (order.qty < MAX_QTY) { order.qty++; saveOrder(order); render(); } };
+    document.querySelectorAll('input[name=paymethod]').forEach(r => r.addEventListener('change', render));
+    render();
+
+    const payBtn = $('payBtn'), errorBox = $('errorBox');
+    function showError(html){ errorBox.innerHTML = html; errorBox.classList.add('show'); }
+    const contact = `<a href="mailto:${OWNER_EMAIL}">${OWNER_EMAIL}</a>`;
+    // Kommer kunden tillbaka med bakåtknappen (t.ex. från Stripe) ska knappen gå att trycka på igen
+    window.addEventListener('pageshow', e => { if (e.persisted) { payBtn.disabled = false; render(); } });
+
+    function mailParams(ref, payMethodLabel){
+      return {
+        order_ref: ref, customer_name: name, customer_email: order.email, customer_address: addressLine,
+        qty: order.qty, unit_price: BOOK_PRICE, books_price: BOOK_PRICE * order.qty, shipping: SHIPPING, total_price: total(),
+        swish_number: SWISH_NUMBER, pay_method: payMethodLabel, to_email: OWNER_EMAIL, reply_to: order.email
+      };
+    }
+    // Skickar mejlen direkt från sidan (Swish, och reserv för kort). Mejlet till er måste gå fram.
+    async function sendMailsNow(params){
+      if (!window.emailjs) throw new Error('EmailJS laddades inte');
+      const [owner, customer] = await Promise.allSettled([
+        emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_OWNER, params),
+        emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_CUSTOMER, params)
+      ]);
+      if (owner.status === 'rejected') throw owner.reason;
+      return customer.status === 'fulfilled';
+    }
+
+    payBtn.addEventListener('click', async () => {
+      if (payBtn.disabled) return;
+      errorBox.classList.remove('show');
+      payBtn.disabled = true;
+      if (method() === 'card') await payByCard(); else await payBySwish();
+    });
+
+    /* ---------- kort: Stripe (mejlen skickas av kassan när betalningen gått igenom) ---------- */
+    async function payByCard(){
+      payBtn.innerHTML = 'Öppnar kortbetalningen…';
+      let res, data;
+      try {
+        res = await fetch(`${SHOP_API}/checkout`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(order) });
+        data = await res.json();
+      } catch (e) { res = null; }
+      if (res && res.ok && data && data.url) { location.href = data.url; return; }
+      if (res && res.status === 400) { // något i uppgifterna stämmer inte
+        showError(`${esc(data && data.error || 'Kontrollera dina uppgifter')}. <a href="index.html#kop">Ändra uppgifterna</a>`);
+        payBtn.disabled = false; render(); return;
+      }
+      // Reserv om kassan inte svarar: mejla nu och använd Stripes färdiga betalningslänk
+      try {
+        const ref = makeRef(order.fname);
+        await sendMailsNow(mailParams(ref, 'Kort'));
+        location.href = `${STRIPE_LINKS[order.qty]}?client_reference_id=${encodeURIComponent(ref)}&prefilled_email=${encodeURIComponent(order.email)}`;
+      } catch (e) {
+        console.error(e);
+        showError(`Kortbetalningen gick inte att öppna just nu. Prova igen om en stund, betala med Swish eller mejla ${contact} så hjälper vi dig.`);
+        payBtn.disabled = false; render();
+      }
+    }
+
+    /* ---------- Swish: beställningen mejlas nu, sedan betalar kunden i appen ---------- */
+    async function payBySwish(){
+      payBtn.innerHTML = 'Skickar beställningen…';
+      const ref = makeRef(order.fname);
+      let customerMailOk;
+      try { customerMailOk = await sendMailsNow(mailParams(ref, 'Swish')); }
+      catch (e) {
+        console.error('EmailJS-fel:', e);
+        showError(`Något gick fel när beställningen skulle skickas. Prova igen eller mejla ${contact} så ordnar vi det.`);
+        payBtn.disabled = false; render(); return;
+      }
+      const sum = total();
+      const done = { method: 'swish', ref, total: sum, qty: order.qty, unit: BOOK_PRICE, name, fname: order.fname, address: addressLine, email: order.email, mailOk: customerMailOk };
+      try { sessionStorage.setItem('tidvatten-last', JSON.stringify(done)); } catch {}
+      clearOrder();
+      const link = swishAppLink(sum, ref);
+      const qrSvg = IS_MOBILE ? '' : swishQrSvg(sum, ref);
+      $('payCard').innerHTML = `<div class="swish-step">
+        <h2>Sista steget: betala med Swish</h2>
+        <p>Din beställning är mottagen. Betala så skickar vi boken.</p>
+        <div class="swish-amount">
+          <div><span>Belopp</span><b>${sum} kr</b></div>
+          <div><span>Referens</span><b>${ref}</b></div>
+          <div><span>Swish-nummer</span><b>${SWISH_NUMBER}</b></div>
+        </div>
+        ${qrSvg ? `<div class="swish-qr"><div class="swish-qr-code">${qrSvg}</div><p><b>Öppna Swish i mobilen och skanna QR-koden.</b> Belopp och referens fylls i automatiskt.</p></div>`
+                : `<a class="btn swish" href="${link}">Öppna Swish och betala ${sum} kr</a>`}
+        <a class="btn ${qrSvg ? '' : 'ghost'}" href="tack.html?betalt=swish">Jag har betalat <span aria-hidden="true">✓</span></a>
+        ${customerMailOk ? `<p class="mail-tip"><span aria-hidden="true">✉️</span><span>En bekräftelse är skickad till <b>${esc(order.email)}</b>. Kolla skräpposten om du inte ser den.</span></p>`
+                         : `<p class="mail-tip"><span aria-hidden="true">⚠️</span><span>Vi kunde inte skicka en bekräftelse till <b>${esc(order.email)}</b> – men beställningen är mottagen. Spara referensen <b>${ref}</b>.</span></p>`}
+      </div>`;
+      $('payCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (IS_MOBILE) setTimeout(() => { location.href = link; }, 700);
+    }
+  }
+</script>
+</body>
+</html>

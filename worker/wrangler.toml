@@ -1,0 +1,9 @@
+# Kassan för tidvattenuf.se – Cloudflare Worker. Publiceras med:  npx wrangler deploy  (i den här mappen)
+# Hemligheter: npx wrangler secret put STRIPE_SECRET_KEY / STRIPE_WEBHOOK_SECRET / EMAILJS_PRIVATE_KEY
+name = "tidvatten-kassa"
+main = "src/index.js"
+compatibility_date = "2025-11-01"
+workers_dev = false
+routes = [
+  { pattern = "tidvattenuf.se/api/*", zone_name = "tidvattenuf.se" }
+]
