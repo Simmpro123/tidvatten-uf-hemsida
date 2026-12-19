@@ -176,7 +176,7 @@
   .book-stage:active{cursor:grabbing;}
   .book-stage:focus-visible .book{outline:3px solid var(--shell); outline-offset:12px;}
   .book{--w:210px; --h:calc(var(--w) * 1.3077); --d:calc(var(--w) * 0.035); --rx:6deg; --ry:-28deg;
-    position:relative; width:var(--w); height:var(--h); font-size:calc(var(--w) / 16.25); transform-style:preserve-3d; transform:rotateX(var(--rx)) rotateY(var(--ry));}
+    position:relative; width:var(--w); height:var(--h); font-size:calc(var(--w) / 16.25); transform-style:preserve-3d; transform:scale(var(--zoom, 1)) rotateX(var(--rx)) rotateY(var(--ry));}
   .book .face{position:absolute; backface-visibility:hidden; -webkit-backface-visibility:hidden; overflow:hidden;}
   .book .front, .book .back{inset:0; border-radius:3px 8px 8px 3px; background:#9DB7CC;}
   .book .front{transform:translateZ(calc(var(--d) / 2));}
@@ -212,11 +212,31 @@
   .book-modal .book-stage{width:100%; height:100%;}
   .book-modal .book{--w:min(calc(72vh * 0.765), 72vw, 620px); margin-top:8vh;}
   .book-modal .book-shadow{width:min(44vh, 70vw); margin-left:calc(min(44vh, 70vw) / -2); bottom:2.5vh; height:4vh;}
-  .book-modal .book-hint{top:max(4vh, 24px); bottom:auto; font-size:0.9rem; padding:0 70px;}
+  .book-modal .book-hint{top:max(4vh, 22px); bottom:auto; left:50%; right:auto; transform:translateX(-50%); z-index:3; width:max-content; max-width:calc(100% - 150px); padding:7px 14px; border-radius:16px; background:rgba(255,253,249,0.92); box-shadow:0 6px 18px -10px rgba(21,16,79,0.4); font-size:0.88rem; line-height:1.45;}
   .book-modal-close{position:absolute; top:max(4vh, 20px); right:max(4vw, 20px); z-index:2; width:52px; height:52px; border-radius:50%; border:none; background:var(--tide-deep); color:#fff; font-size:1.8rem; line-height:1; cursor:pointer; box-shadow:0 10px 24px -10px rgba(21,16,79,0.7); transition:transform .2s ease, background .2s ease;}
   .book-modal-close:hover{background:var(--tide); transform:rotate(90deg);}
   .book-placeholder{width:min(420px, 100%); height:380px;}
   body.modal-open{overflow:hidden;}
+  /* I förstorat läge: nyp/scrolla eller − + för att zooma */
+  .book-modal .book-stage{touch-action:none;}
+  .zoom-controls{position:absolute; left:50%; bottom:max(4vh, 20px); transform:translateX(-50%); z-index:2; display:flex; align-items:center; gap:8px; padding:6px; border-radius:100px; background:rgba(255,253,249,0.95); box-shadow:0 10px 30px -10px rgba(21,16,79,0.45);}
+  .zoom-controls button{width:48px; height:48px; border-radius:50%; border:none; background:var(--tide-deep); color:#fff; font-size:1.6rem; line-height:1; cursor:pointer; transition:background .2s ease;}
+  .zoom-controls button:hover{background:var(--tide);}
+  .zoom-controls output{min-width:52px; text-align:center; font-weight:700; color:var(--tide-deep); font-size:0.92rem;}
+  /* Knappen "Förstora" vid varje 3D-bok */
+  .hero-art, .back-book{flex-direction:column; align-items:center;}
+  .zoom-btn{position:relative; margin-top:14px; z-index:5; display:inline-flex; align-items:center; gap:7px; min-height:44px; padding:10px 16px 10px 12px; border-radius:100px; border:1px solid var(--line); background:var(--card); color:var(--tide-deep); font-size:0.88rem; font-weight:600; cursor:pointer; box-shadow:0 8px 20px -10px rgba(21,16,79,0.45); transition:transform .2s ease, background .2s ease;}
+  .zoom-btn:hover{transform:translateY(-2px); background:#fff;}
+  .zoom-btn svg{width:20px; height:20px; color:var(--tide);}
+  /* 3D-boken på mörk bakgrund (baksidan under "Om boken") */
+  .back-book{position:relative; display:flex; justify-content:center;}
+  .book-stage.on-dark .book-hint{color:rgba(255,255,255,0.65);}
+  .book-stage.on-dark .book-hint b{color:#fff;}
+  .book-stage.on-dark .book-shadow{background:radial-gradient(closest-side, rgba(0,0,0,0.55), transparent);}
+  .back-book::before{content:''; position:absolute; width:min(340px, 80vw); aspect-ratio:1; top:46%; left:50%; transform:translate(-50%,-50%); border-radius:50%; background:radial-gradient(closest-side, rgba(84,112,255,0.35), transparent); pointer-events:none;}
+  .book-modal .book-stage.on-dark .book-hint{color:var(--ink-faint);}
+  .book-modal .book-stage.on-dark .book-hint b{color:var(--ink-soft);}
+  .book-modal .book-stage.on-dark .book-shadow{background:radial-gradient(closest-side, rgba(21,16,79,0.28), transparent);}
 
   /* ---------- vågor ---------- */
   .waves{position:relative; display:block; width:100%; height:70px; margin-top:24px; overflow:hidden; line-height:0;}
@@ -254,10 +274,6 @@
   .deep h2, .deep h3{color:#fff;}
   .deep h2 em{color:var(--shell-soft);}
   .book-feature{display:grid; gap:44px; align-items:center;}
-  .page-card{position:relative; justify-self:center; background:#F5EFEA; border-radius:6px; padding:22px 22px 40px; box-shadow:0 40px 80px -20px rgba(0,0,0,0.55); transform:rotate(-3deg); margin:0;}
-  .page-card img{width:min(250px, 62vw); height:auto; border-radius:2px;}
-  .page-card::after{content:''; position:absolute; top:-14px; left:50%; width:96px; height:28px; margin-left:-48px; background:rgba(241,181,177,0.75); transform:rotate(4deg);}
-  .page-card figcaption{position:absolute; bottom:12px; left:0; right:0; text-align:center; font-family:'Fraunces', serif; font-style:italic; font-size:0.88rem; color:var(--ink-soft);}
   .story-quote{font-family:'Fraunces', serif; font-style:italic; font-weight:400; font-size:clamp(1.45rem, 5vw, 2.1rem); line-height:1.3; letter-spacing:-0.015em; color:#fff; margin-bottom:24px; padding-left:22px; border-left:2px solid var(--shell);}
   .story-text{color:rgba(255,255,255,0.78); font-size:1.04rem; line-height:1.8; max-width:54ch;}
   .story-text + .story-text{margin-top:16px;}
@@ -521,7 +537,12 @@
 <div class="book-modal" id="bookModal" role="dialog" aria-modal="true" aria-label="Boken Under Ytan i 3D" aria-hidden="true">
   <div class="book-modal-backdrop" data-close></div>
   <div class="book-modal-panel" id="bookModalPanel"></div>
-  <button class="book-modal-close" id="bookModalClose" aria-label="Stäng">&times;</button>
+  <button class="book-modal-close" id="bookModalClose" aria-label="Stäng förstoringen">&times;</button>
+  <div class="zoom-controls" role="group" aria-label="Zooma">
+    <button type="button" id="zoomOutBtn" aria-label="Zooma ut">−</button>
+    <output id="zoomLevel" aria-live="polite">100 %</output>
+    <button type="button" id="zoomInBtn" aria-label="Zooma in">+</button>
+  </div>
 </div>
 
 <div class="mobile-overlay" id="mobileOverlay"></div>
@@ -568,7 +589,7 @@
 
       <div class="hero-art reveal d2">
         <!-- 3D-bok: dra för att snurra, tryck för att förstora. Omslagen är urrätade foton av den tryckta boken. -->
-        <div class="book-stage" id="bookStage" tabindex="0" role="img" aria-label="3D-bild av boken Under Ytan. Dra för att snurra, tryck eller Enter för att zooma in.">
+        <div class="book-stage" id="bookStage" data-rest-y="-28" tabindex="0" role="img" aria-label="3D-bild av boken Under Ytan. Dra för att snurra, tryck eller Enter för att förstora.">
           <div class="book" id="book3d">
             <div class="face front"><img src="assets/book-front.jpg" alt="" draggable="false" fetchpriority="high"></div>
             <div class="face back"><img src="assets/book-back.jpg" alt="" draggable="false" loading="lazy"></div>
@@ -578,8 +599,9 @@
             <div class="face bottom"></div>
           </div>
           <div class="book-shadow" aria-hidden="true"></div>
-          <p class="book-hint" aria-hidden="true">↻ <b>Dra</b> för att snurra · <b>tryck</b> för att zooma in</p>
+          <p class="book-hint" aria-hidden="true">↻ <b>Dra</b> för att snurra · <b>tryck</b> för att förstora</p>
         </div>
+        <button type="button" class="zoom-btn" data-zoom-for="bookStage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg>Förstora<span class="sr-only"> framsidan</span></button>
         <div class="sticker" id="priceSticker" aria-hidden="true"><small>Ny bok</small><b>179 kr</b></div>
       </div>
     </div>
@@ -601,10 +623,22 @@
       </div>
 
       <div class="book-feature">
-        <figure class="page-card reveal d1">
-          <img src="assets/book-back-500.jpg" srcset="assets/book-back-500.jpg 500w, assets/book-back-750.jpg 750w" sizes="(min-width:900px) 250px, 62vw" width="250" height="327" loading="lazy" alt="Baksidan av boken Under Ytan: en fyr på en ö vid havet och texten ”Lio känner allt lite extra. Ibland blir det för mycket, för högt och för svårt att välja, och ett åskmoln tar över. Ingen ser det. Men det finns där ändå. En bilderbok för barn som är lite annorlunda inuti, och för de vuxna som älskar dem. Med en guide för samtal hemma.”">
-          <figcaption>Baksidan av Under Ytan</figcaption>
-        </figure>
+        <!-- 3D-bok som visar baksidan först -->
+        <div class="back-book reveal d1">
+          <div class="book-stage on-dark" id="bookStageBack" data-rest-y="152" tabindex="0" role="img" aria-label="3D-bild av baksidan av Under Ytan: en fyr på en ö vid havet och texten ”Lio känner allt lite extra. Ibland blir det för mycket, för högt och för svårt att välja, och ett åskmoln tar över. Ingen ser det. Men det finns där ändå. En bilderbok för barn som är lite annorlunda inuti, och för de vuxna som älskar dem. Med en guide för samtal hemma.” Dra för att snurra, tryck eller Enter för att förstora.">
+            <div class="book">
+              <div class="face front"><img src="assets/book-front.jpg" alt="" draggable="false" loading="lazy"></div>
+              <div class="face back"><img src="assets/book-back.jpg" alt="" draggable="false" loading="lazy"></div>
+              <div class="face spine"></div>
+              <div class="face pages"></div>
+              <div class="face top"></div>
+              <div class="face bottom"></div>
+            </div>
+            <div class="book-shadow" aria-hidden="true"></div>
+            <p class="book-hint" aria-hidden="true">↻ <b>Dra</b> för att snurra · <b>tryck</b> för att förstora</p>
+          </div>
+          <button type="button" class="zoom-btn" data-zoom-for="bookStageBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg>Förstora<span class="sr-only"> baksidan</span></button>
+        </div>
         <div class="reveal d2">
           <p class="story-quote">”Det finns saker som är lätta att se … Men vissa saker är osynliga.”</p>
           <p class="story-text">Lio bor på ön Tidvik och har en dag som alla andra, tills känslorna blir för stora för att rymmas. Då kommer åskmolnet. Det växer och växer, tills det är större än Lio själv.</p>
@@ -1053,73 +1087,115 @@
   mobilePanel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { mobilePanel.classList.remove('open'); mobileOverlay.classList.remove('open'); navToggle.setAttribute('aria-expanded','false'); }));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
 
-  /* ---------- 3D-bok: dra för att snurra, klicka för att vända ---------- */
+  /* ---------- 3D-böcker (framsidan i toppen, baksidan under "Om boken") ----------
+     Dra för att snurra, tryck/Förstora för att öppna stort. I stort läge: tryck för att vända,
+     nyp med två fingrar, scrolla eller − + för att zooma, tryck utanför / × / Esc för att stänga. */
   (function(){
-    const stage = document.getElementById('bookStage'), book = document.getElementById('book3d');
-    if (!stage || !book) return;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const REST_X = 6, REST_Y = -28;
-    let rx = REST_X, ry = REST_Y, vy = 0, target = null, touched = false;
-    let dragging = false, lastX = 0, lastY = 0, moved = 0, downOnBook = false;
-    const t0 = performance.now();
-    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-    function flip(){ target = ry + 180; vy = 0; touched = true; }
-    function loop(t){
-      if (!dragging) {
-        if (target !== null) { ry += (target - ry) * 0.12; if (Math.abs(target - ry) < 0.2) { ry = target; target = null; } }
-        else if (Math.abs(vy) > 0.05) { ry += vy; vy *= 0.92; }
-        else if (!touched && !reduce) { ry = REST_Y + Math.sin((t - t0) / 1400) * 14; }
-        rx += (REST_X - rx) * 0.04;
-      }
-      book.style.setProperty('--rx', rx.toFixed(2) + 'deg');
-      book.style.setProperty('--ry', ry.toFixed(2) + 'deg');
-      requestAnimationFrame(loop);
-    }
-    stage.addEventListener('pointerdown', e => {
-      dragging = true; touched = true; target = null; vy = 0; moved = 0; lastX = e.clientX; lastY = e.clientY; downOnBook = book.contains(e.target);
-      try { stage.setPointerCapture(e.pointerId); } catch (_) {}
-    });
-    stage.addEventListener('pointermove', e => {
-      if (!dragging) return;
-      const dx = e.clientX - lastX, dy = e.clientY - lastY; lastX = e.clientX; lastY = e.clientY;
-      ry += dx * 0.6; rx = clamp(rx - dy * 0.3, -30, 30); vy = dx * 0.35; moved += Math.abs(dx) + Math.abs(dy);
-    });
-    /* Förstoring: boken flyttas in i en ruta som täcker nästan hela sidan */
+    const touch = matchMedia('(hover: none)').matches;
     const modal = document.getElementById('bookModal'), panel = document.getElementById('bookModalPanel'), closeBtn = document.getElementById('bookModalClose');
-    const hint = stage.querySelector('.book-hint');
-    const placeholder = document.createElement('div'); placeholder.className = 'book-placeholder';
-    let zoomed = false, lastFocus = null;
-    function openZoom(){
-      if (zoomed) return; zoomed = true; lastFocus = document.activeElement;
-      stage.parentNode.insertBefore(placeholder, stage); panel.appendChild(stage);
-      hint.innerHTML = '↻ <b>Dra</b> för att snurra · <b>tryck</b> för att vända · <b>tryck utanför</b>' + (matchMedia('(hover: none)').matches ? '' : ' eller <b>Esc</b>') + ' för att zooma ut';
-      stage.setAttribute('aria-label', '3D-bild av boken Under Ytan. Dra för att snurra, tryck eller Enter för att vända.');
-      modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false'); document.body.classList.add('modal-open');
-      closeBtn.focus();
+    const zoomInBtn = document.getElementById('zoomInBtn'), zoomOutBtn = document.getElementById('zoomOutBtn'), zoomLevel = document.getElementById('zoomLevel');
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+    const ZMIN = 0.6, ZMAX = 2.2;
+    const HINT_PAGE = '↻ <b>Dra</b> för att snurra · <b>tryck</b> för att förstora';
+    const HINT_BIG = '↻ <b>Dra</b> för att snurra · <b>tryck</b> för att vända · ' + (touch ? '<b>nyp</b>' : '<b>scrolla</b>') + ' eller <b>− +</b> för att zooma';
+    let active = null, lastFocus = null;
+    const byId = {};
+
+    function makeBook(stage){
+      const book = stage.querySelector('.book'), hint = stage.querySelector('.book-hint');
+      const label = stage.getAttribute('aria-label');
+      const REST_X = 6, REST_Y = Number(stage.dataset.restY || -28);
+      let rx = REST_X, ry = REST_Y, vy = 0, target = null, touched = false, zoom = 1;
+      let dragging = false, lastX = 0, lastY = 0, moved = 0, downOnBook = false;
+      const pointers = new Map(); let pinch = null;
+      const t0 = performance.now() - (REST_Y > 0 ? 2200 : 0); // böckerna gungar lite olika
+      const placeholder = document.createElement('div'); placeholder.className = 'book-placeholder';
+      const dist = () => { const [a, b] = [...pointers.values()]; return Math.hypot(a.x - b.x, a.y - b.y) || 1; };
+
+      const inst = {
+        get zoomed(){ return active === inst; }, get ry(){ return ry; }, get rx(){ return rx; }, get zoom(){ return zoom; },
+        flip(){ target = ry + 180; vy = 0; touched = true; },
+        setZoom(z){
+          zoom = clamp(z, ZMIN, ZMAX); book.style.setProperty('--zoom', zoom.toFixed(3));
+          if (active === inst) { zoomLevel.textContent = Math.round(zoom * 100) + ' %'; zoomOutBtn.disabled = zoom <= ZMIN + 0.001; zoomInBtn.disabled = zoom >= ZMAX - 0.001; }
+        },
+        open(){
+          if (active) return; active = inst; lastFocus = document.activeElement;
+          placeholder.style.height = stage.offsetHeight + 'px';
+          stage.parentNode.insertBefore(placeholder, stage); panel.appendChild(stage);
+          hint.innerHTML = HINT_BIG + (touch ? '' : ' · <b>Esc</b> för att stänga');
+          stage.setAttribute('aria-label', label.replace('tryck eller Enter för att förstora', 'tryck eller Enter för att vända, plus och minus för att zooma'));
+          inst.setZoom(1);
+          modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false'); document.body.classList.add('modal-open');
+          closeBtn.focus();
+        },
+        close(){
+          if (active !== inst) return; active = null;
+          modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); document.body.classList.remove('modal-open');
+          placeholder.parentNode.insertBefore(stage, placeholder); placeholder.remove();
+          hint.innerHTML = HINT_PAGE; stage.setAttribute('aria-label', label);
+          inst.setZoom(1);
+          if (lastFocus && lastFocus.focus) lastFocus.focus();
+        }
+      };
+      const tap = (onBook = true) => { if (!active) inst.open(); else if (active === inst) { if (onBook) inst.flip(); else inst.close(); } };
+
+      function loop(t){
+        if (!dragging) {
+          if (target !== null) { ry += (target - ry) * 0.12; if (Math.abs(target - ry) < 0.2) { ry = target; target = null; } }
+          else if (Math.abs(vy) > 0.05) { ry += vy; vy *= 0.92; }
+          else if (!touched && !reduce) { ry = REST_Y + Math.sin((t - t0) / 1400) * 14; }
+          rx += (REST_X - rx) * 0.04;
+        }
+        book.style.setProperty('--rx', rx.toFixed(2) + 'deg');
+        book.style.setProperty('--ry', ry.toFixed(2) + 'deg');
+        requestAnimationFrame(loop);
+      }
+      stage.addEventListener('pointerdown', e => {
+        pointers.set(e.pointerId, {x: e.clientX, y: e.clientY});
+        try { stage.setPointerCapture(e.pointerId); } catch (_) {}
+        if (pointers.size === 2 && active === inst) { pinch = {d: dist(), z: zoom}; dragging = false; return; } // två fingrar = zooma
+        if (pointers.size > 1) return;
+        dragging = true; touched = true; target = null; vy = 0; moved = 0; lastX = e.clientX; lastY = e.clientY; downOnBook = book.contains(e.target);
+      });
+      stage.addEventListener('pointermove', e => {
+        if (!pointers.has(e.pointerId)) return;
+        pointers.set(e.pointerId, {x: e.clientX, y: e.clientY});
+        if (pinch && pointers.size >= 2) { inst.setZoom(pinch.z * dist() / pinch.d); return; }
+        if (!dragging) return;
+        const dx = e.clientX - lastX, dy = e.clientY - lastY; lastX = e.clientX; lastY = e.clientY;
+        ry += dx * 0.6; rx = clamp(rx - dy * 0.3, -30, 30); vy = dx * 0.35; moved += Math.abs(dx) + Math.abs(dy);
+      });
+      const up = (e, isCancel) => {
+        pointers.delete(e.pointerId);
+        if (pinch) { if (pointers.size < 2) pinch = null; dragging = false; return; }
+        if (!dragging) return; dragging = false;
+        if (!isCancel && moved < 6) tap(downOnBook);
+      };
+      stage.addEventListener('pointerup', e => up(e, false));
+      stage.addEventListener('pointercancel', e => up(e, true)); // t.ex. när mobilen scrollar sidan istället
+      stage.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(); }
+        else if (e.key === 'ArrowLeft')  { e.preventDefault(); touched = true; target = (target ?? ry) - 25; }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); touched = true; target = (target ?? ry) + 25; }
+        else if (active === inst && (e.key === '+' || e.key === '=')) { e.preventDefault(); inst.setZoom(zoom * 1.2); }
+        else if (active === inst && e.key === '-') { e.preventDefault(); inst.setZoom(zoom / 1.2); }
+      });
+      stage.addEventListener('dblclick', () => { target = REST_Y + Math.round((ry - REST_Y) / 360) * 360; });
+      requestAnimationFrame(loop);
+      return inst;
     }
-    function closeZoom(){
-      if (!zoomed) return; zoomed = false;
-      modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); document.body.classList.remove('modal-open');
-      placeholder.parentNode.insertBefore(stage, placeholder); placeholder.remove();
-      hint.innerHTML = '↻ <b>Dra</b> för att snurra · <b>tryck</b> för att zooma in';
-      stage.setAttribute('aria-label', '3D-bild av boken Under Ytan. Dra för att snurra, tryck eller Enter för att zooma in.');
-      if (lastFocus && lastFocus.focus) lastFocus.focus();
-    }
-    closeBtn.addEventListener('click', closeZoom);
-    modal.querySelector('[data-close]').addEventListener('click', closeZoom);
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && zoomed) closeZoom(); });
-    const tap = (onBook = true) => { if (!zoomed) openZoom(); else if (onBook) flip(); else closeZoom(); };
-    const end = (isCancel) => { if (!dragging) return; dragging = false; if (!isCancel && moved < 6) tap(downOnBook); };
-    stage.addEventListener('pointerup', () => end(false));
-    stage.addEventListener('pointercancel', () => end(true));
-    stage.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(); }
-      else if (e.key === 'ArrowLeft')  { e.preventDefault(); touched = true; target = (target ?? ry) - 25; }
-      else if (e.key === 'ArrowRight') { e.preventDefault(); touched = true; target = (target ?? ry) + 25; }
-    });
-    stage.addEventListener('dblclick', () => { target = REST_Y + Math.round((ry - REST_Y) / 360) * 360; });
-    window.__book = { flip, openZoom, closeZoom, get zoomed(){ return zoomed; }, get ry(){ return ry; }, get rx(){ return rx; } }; // används av testerna
-    requestAnimationFrame(loop);
+
+    document.querySelectorAll('.book-stage').forEach(stage => { byId[stage.id] = makeBook(stage); });
+    document.querySelectorAll('[data-zoom-for]').forEach(btn => btn.addEventListener('click', () => byId[btn.dataset.zoomFor] && byId[btn.dataset.zoomFor].open()));
+    closeBtn.addEventListener('click', () => active && active.close());
+    modal.querySelector('[data-close]').addEventListener('click', () => active && active.close());
+    zoomInBtn.addEventListener('click', () => active && active.setZoom(active.zoom * 1.2));
+    zoomOutBtn.addEventListener('click', () => active && active.setZoom(active.zoom / 1.2));
+    panel.addEventListener('wheel', e => { if (!active) return; e.preventDefault(); active.setZoom(active.zoom * Math.exp(-e.deltaY * 0.0015)); }, {passive: false});
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && active) active.close(); });
+    window.__books = byId; // används av testerna
   })();
 
   /* ---------- scroll-animationer ---------- */
