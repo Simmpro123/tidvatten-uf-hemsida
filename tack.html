@@ -130,7 +130,7 @@
   const firstName = full => String(full || '').trim().split(' ')[0];
 
   function receipt(o, paid){
-    const unit = o.unit || (o.qty ? Math.round((o.total - SHIPPING) / o.qty) : null);
+    const unit = o.unit || o.unit_price || BOOK_PRICE; // styckpriset från beställningen (aldrig baklänges från totalen)
     return `<div class="receipt">
       <div class="receipt-head"><span>Din beställning</span>${o.ref ? `<span class="ref">${esc(o.ref)}</span>` : ''}</div>
       ${o.qty ? `<div class="line"><img src="assets/book-front-340.jpg" alt=""><div class="grow">Under Ytan × ${o.qty}<small>${unit} kr/st</small></div><span>${unit * o.qty} kr</span></div>
