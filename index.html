@@ -3,573 +3,493 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Under Ytan – en bilderbok av Tidvatten UF</title>
-<link rel="icon" type="image/png" href="assets/logo-mark.png">
-<meta name="description" content="Under Ytan är en bilderbok om osynliga svårigheter och stora känslor, skapad av Tidvatten UF. Beställ ditt exemplar för 179 kr.">
+<title>Under Ytan – en bilderbok om osynliga svårigheter | Tidvatten UF</title>
+<meta name="description" content="Under Ytan är en handmålad bilderbok i akvarell om osynliga svårigheter och stora känslor, för barn 4–8 år. Med samtalsguide, text till vårdnadshavare och ritsidor. Beställ med Swish eller kort.">
+<link rel="canonical" href="https://tidvattenuf.se/">
+<link rel="icon" type="image/png" href="assets/logo-mark-96.png">
+<link rel="apple-touch-icon" href="assets/logo-email.png">
 <meta name="theme-color" content="#F7F2EA">
 <meta name="trustpilot-one-time-domain-verification-id" content="46733d78-943c-482d-a2f9-d5e3cdfa8dea"/>
 <meta property="og:title" content="Under Ytan – en bilderbok av Tidvatten UF">
-<meta property="og:description" content="En bilderbok om känslor som inte alltid syns utanpå. Beställ för 179 kr.">
+<meta property="og:description" content="En handmålad bilderbok om känslor som inte alltid syns utanpå. För barn 4–8 år och de vuxna som läser tillsammans med dem.">
 <meta property="og:image" content="https://tidvattenuf.se/assets/book-front.jpg">
+<meta property="og:image:alt" content="Omslaget till Under Ytan: Lio fiskar från en segelbåt på havet">
 <meta property="og:url" content="https://tidvattenuf.se/">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="sv_SE">
+<meta property="og:site_name" content="Tidvatten UF">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..800,50;1,9..144,400..700,50&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/book-front.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://tidvattenuf.se/#org",
+      "name": "Tidvatten UF",
+      "url": "https://tidvattenuf.se/",
+      "logo": "https://tidvattenuf.se/assets/logo-email.png",
+      "email": "tidvattenuf.info@gmail.com"
+    },
+    {
+      "@type": "Book",
+      "name": "Under Ytan",
+      "inLanguage": "sv",
+      "isbn": "978-91-535-1773-3",
+      "author": [{"@type": "Person", "name": "Nathalie Eriksson"}, {"@type": "Person", "name": "Simon Jonhed"}],
+      "illustrator": {"@type": "Person", "name": "Nathalie Eriksson"},
+      "publisher": {"@id": "https://tidvattenuf.se/#org"},
+      "image": "https://tidvattenuf.se/assets/book-front.jpg",
+      "typicalAgeRange": "4-8",
+      "description": "En handmålad bilderbok i akvarell om osynliga svårigheter och stora känslor. Med samtalsguide, text till vårdnadshavare och ritsidor."
+    }
+  ]
+}
+</script>
 <style>
+  /* =====================================================================
+     Tidvatten UF – ny design (mobilen först)
+     Färger hämtade från logon (indigo + snäckblå) och Lios rosa kinder
+     ===================================================================== */
   :root{
-    /* Färger hämtade från logon (indigo + snäckblå) och Lios rosa kinder */
-    --paper: #F7F2EA;
-    --paper-2: #EFE7DA;
-    --paper-3: #E6DCCB;
-    --card: #FFFDF9;
-    --ink: #1C1A3A;
-    --ink-soft: #57566F;
-    --ink-faint: #8E8CA3;
-    --tide: #2A1DB5;
-    --tide-deep: #15104F;
-    --tide-deeper: #0D0A36;
-    --shell: #5470FF;
-    --shell-soft: #A9B6FF;
-    --shell-pale: #E7EBFF;
-    --blush: #F1B5B1;
-    --line: rgba(28,26,58,0.12);
-    --line-soft: rgba(28,26,58,0.07);
-    --radius: 22px;
-    --radius-sm: 14px;
-    --max: 1160px;
-    --shadow: 0 1px 2px rgba(28,26,58,0.04), 0 12px 32px -8px rgba(28,26,58,0.10);
-    --shadow-lg: 0 2px 4px rgba(28,26,58,0.04), 0 32px 64px -16px rgba(28,26,58,0.22);
-    --ease: cubic-bezier(.2,.7,.2,1);
+    --paper:#F7F2EA; --paper-2:#EFE7DA; --paper-3:#E6DCCB; --card:#FFFDF9;
+    --ink:#1C1A3A; --ink-soft:#57566F; --ink-faint:#64627D;
+    --tide:#2A1DB5; --tide-deep:#15104F; --tide-deeper:#0D0A36;
+    --shell:#5470FF; --shell-soft:#A9B6FF; --shell-pale:#E7EBFF; --sky:#DCE4FF; --blush:#F1B5B1;
+    --line:rgba(28,26,58,0.12); --line-soft:rgba(28,26,58,0.07);
+    --radius:24px; --radius-sm:16px; --max:1160px;
+    --shadow:0 1px 2px rgba(28,26,58,0.04), 0 12px 32px -8px rgba(28,26,58,0.10);
+    --shadow-lg:0 2px 4px rgba(28,26,58,0.04), 0 32px 64px -16px rgba(28,26,58,0.22);
+    --ease:cubic-bezier(.2,.7,.2,1);
+    --header-h:64px;
   }
-
   *{box-sizing:border-box;}
-  html{scroll-behavior:smooth; scroll-padding-top:84px;}
-  body{
-    margin:0; background:var(--paper); color:var(--ink);
-    font-family:'Inter', system-ui, sans-serif; font-size:17px; line-height:1.6;
-    -webkit-font-smoothing:antialiased; overflow-x:hidden;
-  }
-  h1,h2,h3,.serif{
-    font-family:'Fraunces', Georgia, serif; font-weight:600; font-optical-sizing:auto;
-    letter-spacing:-0.02em; margin:0; color:var(--ink);
-  }
+  html{scroll-behavior:smooth; scroll-padding-top:calc(var(--header-h) + 16px); -webkit-text-size-adjust:100%;}
+  body{margin:0; background:var(--paper); color:var(--ink); font-family:'Inter', system-ui, sans-serif; font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden;}
+  h1,h2,h3{font-family:'Fraunces', Georgia, serif; font-weight:600; font-optical-sizing:auto; letter-spacing:-0.02em; margin:0; color:var(--ink);}
   p{margin:0;}
   a{color:inherit;}
   img{max-width:100%; display:block;}
   button{font-family:inherit;}
   ::selection{background:var(--shell-pale); color:var(--tide-deep);}
-  .wrap{max-width:var(--max); margin:0 auto; padding:0 32px; position:relative;}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 20px; position:relative;}
   .sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
+  .nw{white-space:nowrap;}
+  :focus-visible{outline:3px solid var(--shell); outline-offset:3px; border-radius:6px;}
+  .skip{position:absolute; left:12px; top:-60px; z-index:500; background:var(--tide-deep); color:#fff; padding:10px 16px; border-radius:10px; font-weight:600; text-decoration:none; transition:top .2s ease;}
+  .skip:focus{top:12px;}
 
+  /* ---------- scroll-animationer ---------- */
+  .reveal{opacity:0; transform:translateY(22px); transition:opacity .8s var(--ease), transform .8s var(--ease);}
+  .reveal.in-view{opacity:1; transform:none;}
+  .d1{transition-delay:.08s;} .d2{transition-delay:.16s;} .d3{transition-delay:.24s;}
   @media (prefers-reduced-motion: reduce){
     *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+    .reveal{opacity:1; transform:none;}
   }
 
-  /* ---------- scroll reveal ---------- */
-  .reveal{opacity:0; transform:translateY(24px); transition:opacity .8s var(--ease), transform .8s var(--ease);}
-  .reveal.in-view{opacity:1; transform:none;}
-  .reveal-1{transition-delay:.06s;}
-  .reveal-2{transition-delay:.14s;}
-  .reveal-3{transition-delay:.22s;}
-
-  /* ---------- nav ---------- */
-  header{
-    position:fixed; top:0; left:0; right:0; z-index:100;
-    transition:background .35s ease, box-shadow .35s ease;
-  }
-  header.scrolled{
-    background:rgba(247,242,234,0.82);
-    backdrop-filter:saturate(1.4) blur(16px); -webkit-backdrop-filter:saturate(1.4) blur(16px);
-    box-shadow:0 1px 0 var(--line);
-  }
-  .nav{
-    display:flex; align-items:center; justify-content:space-between; gap:24px;
-    padding:22px 32px; max-width:var(--max); margin:0 auto;
-    transition:padding .3s ease;
-  }
-  header.scrolled .nav{padding:12px 32px;}
-
-  /* Julbanner överst – fälls ihop när man scrollar, döljs av skriptet efter sista beställningsdag */
-  .promo-bar{
-    display:block; background:var(--tide-deep); color:#fff; text-decoration:none; text-align:center;
-    font-size:1.02rem; line-height:1.4; padding:12px 20px; max-height:90px; overflow:hidden; text-wrap:balance;
-    transition:max-height .35s ease, padding .35s ease;
-  }
-  .promo-bar b{font-weight:600;}
-  .promo-bar .promo-star{color:var(--blush); margin-right:6px;}
-  .promo-bar .promo-cta{margin-left:10px; text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--shell-soft); white-space:nowrap;}
-  .promo-bar:hover .promo-cta{text-decoration-color:#fff;}
-  .promo-bar .promo-short{display:none;}
-  header.scrolled .promo-bar{max-height:0; padding-top:0; padding-bottom:0;}
-  body.has-promo .hero{padding-top:216px;}
-  @media (max-width:560px){
-    .promo-bar{font-size:0.93rem; padding:10px 16px;}
-    .promo-bar .promo-long{display:none;}
-    .promo-bar .promo-short{display:inline;}
-    .promo-bar .promo-cta{display:none;}
-  }
-  .brand{
-    font-family:'Fraunces', serif; font-weight:600; font-size:1.15rem;
-    text-decoration:none; color:var(--tide-deep);
-    display:flex; align-items:center; gap:10px; letter-spacing:-0.01em;
-  }
-  .brand .logo-mark{height:30px; width:auto;}
-  .brand .wordmark{height:20px; width:auto;}
-  nav.primary-nav ul{list-style:none; display:flex; gap:6px; margin:0; padding:0;}
-  nav.primary-nav ul a{
-    display:block; text-decoration:none; color:var(--ink-soft); font-size:0.94rem; font-weight:500;
-    padding:8px 16px; border-radius:100px; transition:color .2s ease, background .2s ease;
-  }
-  nav.primary-nav ul a:hover{color:var(--tide-deep); background:rgba(28,26,58,0.05);}
-  .nav-cta{
-    background:var(--tide-deep); color:#fff !important; padding:11px 22px; border-radius:100px;
-    font-weight:600; font-size:0.92rem; text-decoration:none;
-    transition:background .2s ease, transform .2s ease;
-  }
-  .nav-cta:hover{background:var(--tide); transform:translateY(-1px);}
-
-  .nav-toggle{display:none; background:none; border:none; cursor:pointer; padding:10px; margin-right:-10px; flex-direction:column; gap:5px;}
-  .nav-toggle span{width:22px; height:2px; background:var(--tide-deep); display:block; border-radius:2px;}
-  .mobile-panel{
-    display:none; position:fixed; top:0; right:0; bottom:0; width:min(340px,86vw);
-    background:var(--paper); z-index:110; box-shadow:-20px 0 60px rgba(13,10,54,0.25);
-    padding:24px 28px 32px; flex-direction:column; gap:32px;
-    transform:translateX(100%); transition:transform .4s var(--ease); visibility:hidden;
-  }
-  .mobile-panel.open{transform:none; visibility:visible;}
-  .mobile-panel-close{align-self:flex-end; background:none; border:none; font-size:2rem; color:var(--tide-deep); cursor:pointer; line-height:1; padding:4px 8px;}
-  .mobile-panel ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column;}
-  .mobile-panel ul a{display:block; padding:14px 0; border-bottom:1px solid var(--line-soft); text-decoration:none; color:var(--tide-deep); font-family:'Fraunces', serif; font-size:1.6rem; font-weight:500;}
-  .mobile-overlay{position:fixed; inset:0; background:rgba(13,10,54,0.45); z-index:105; opacity:0; pointer-events:none; transition:opacity .3s ease;}
-  .mobile-overlay.open{opacity:1; pointer-events:auto;}
-
-  @media (max-width:860px){
-    nav.primary-nav, .nav-cta{display:none;}
-    .nav-toggle{display:flex;}
-    .mobile-panel{display:flex;}
-  }
-
-  /* ---------- buttons ---------- */
-  .btn{
-    display:inline-flex; align-items:center; gap:10px;
-    background:var(--tide-deep); color:#fff; text-decoration:none;
-    padding:17px 30px; border-radius:100px; font-weight:600; font-size:1rem;
-    border:none; cursor:pointer;
-    transition:background .25s ease, transform .25s var(--ease), box-shadow .25s ease;
-    box-shadow:0 10px 24px -10px rgba(21,16,79,0.6);
-  }
+  /* ---------- knappar ---------- */
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:10px; background:var(--tide-deep); color:#fff; text-decoration:none; padding:16px 28px; border-radius:100px; font-weight:600; font-size:1rem; border:none; cursor:pointer; min-height:52px;
+    box-shadow:0 10px 24px -10px rgba(21,16,79,0.6); transition:background .25s ease, transform .25s var(--ease), box-shadow .25s ease;}
   .btn:hover{background:var(--tide); transform:translateY(-2px); box-shadow:0 16px 30px -12px rgba(42,29,181,0.6);}
   .btn .arrow{transition:transform .25s var(--ease);}
   .btn:hover .arrow{transform:translateX(3px);}
-  .btn-ghost{
-    color:var(--tide-deep); text-decoration:none; font-weight:600;
-    padding:16px 14px; display:inline-flex; align-items:center; gap:8px;
-    text-underline-offset:6px;
-  }
-  .btn-ghost:hover{text-decoration:underline; text-decoration-color:var(--shell); text-decoration-thickness:2px;}
-  .btn:focus-visible, .btn-ghost:focus-visible, nav a:focus-visible, .nav-cta:focus-visible, summary:focus-visible{
-    outline:2px solid var(--shell); outline-offset:3px;
-  }
+  .btn-light{background:#fff; color:var(--tide-deep);}
+  .btn-light:hover{background:var(--shell-pale);}
+  .btn-ghost{display:inline-flex; align-items:center; gap:8px; min-height:52px; padding:14px 18px; border-radius:100px; color:var(--tide-deep); font-weight:600; text-decoration:none; border:1.5px solid var(--line);}
+  .btn-ghost:hover{border-color:var(--tide-deep);}
 
-  .eyebrow{
-    display:inline-flex; align-items:center; gap:10px;
-    font-size:0.78rem; font-weight:600; letter-spacing:0.14em; text-transform:uppercase;
-    color:var(--tide); margin-bottom:22px;
-  }
-  .eyebrow::before{content:''; width:24px; height:1.5px; background:currentColor; opacity:.6;}
+  .eyebrow{display:inline-flex; align-items:center; gap:10px; font-size:0.78rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--tide); margin-bottom:16px;}
+  .eyebrow::before{content:''; width:22px; height:2px; border-radius:2px; background:currentColor; opacity:.6;}
+
+  /* ---------- sidhuvud ---------- */
+  header{position:sticky; top:0; z-index:100; background:rgba(247,242,234,0.86); backdrop-filter:saturate(1.4) blur(14px); -webkit-backdrop-filter:saturate(1.4) blur(14px); transition:box-shadow .3s ease;}
+  header.scrolled{box-shadow:0 1px 0 var(--line);}
+  .nav{display:flex; align-items:center; gap:12px; padding:10px 20px; max-width:var(--max); margin:0 auto; min-height:var(--header-h);}
+  .brand{display:flex; align-items:center; gap:9px; text-decoration:none; margin-right:auto;}
+  .brand .logo-mark{height:30px; width:auto;}
+  .brand .wordmark{height:17px; width:auto;}
+  nav.primary-nav{display:none;}
+  nav.primary-nav ul{list-style:none; display:flex; gap:2px; margin:0; padding:0;}
+  nav.primary-nav a{display:block; text-decoration:none; color:var(--ink-soft); font-size:0.94rem; font-weight:500; padding:8px 14px; border-radius:100px; transition:color .2s ease, background .2s ease;}
+  nav.primary-nav a:hover{color:var(--tide-deep); background:rgba(28,26,58,0.05);}
+  .nav-cta{display:inline-block; background:var(--tide-deep); color:#fff; padding:10px 16px; border-radius:100px; font-weight:600; font-size:0.9rem; text-decoration:none; white-space:nowrap; transition:background .2s ease;}
+  .nav-cta:hover{background:var(--tide);}
+  .nav-cta .long{display:none;}
+  .nav-toggle{display:flex; flex-direction:column; justify-content:center; gap:5px; width:44px; height:44px; margin-right:-8px; background:none; border:none; cursor:pointer; padding:10px;}
+  .nav-toggle span{width:22px; height:2px; background:var(--tide-deep); display:block; border-radius:2px;}
+
+  /* Julrea-banner (texten sätts av skriptet efter datum; försvinner efter julrean) */
+  .promo-bar{display:block; background:var(--tide-deep); color:#fff; text-decoration:none; text-align:center; font-size:0.92rem; line-height:1.4; padding:9px 16px; max-height:80px; overflow:hidden; text-wrap:balance; transition:max-height .35s ease, padding .35s ease;}
+  .promo-bar b{font-weight:600;}
+  .promo-bar .promo-star{color:var(--blush); margin-right:6px;}
+  .promo-bar .promo-cta{margin-left:10px; text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--shell-soft); white-space:nowrap; display:none;}
+  .promo-bar .promo-long{display:none;}
+  header.scrolled .promo-bar{max-height:0; padding-top:0; padding-bottom:0;}
+
+  /* Mobilmeny */
+  .mobile-panel{position:fixed; top:0; right:0; bottom:0; width:min(340px,88vw); background:var(--paper); z-index:110; box-shadow:-20px 0 60px rgba(13,10,54,0.25);
+    padding:18px 24px 28px; display:flex; flex-direction:column; gap:24px; transform:translateX(100%); transition:transform .4s var(--ease); visibility:hidden; overflow-y:auto;}
+  .mobile-panel.open{transform:none; visibility:visible;}
+  .mobile-panel-close{align-self:flex-end; width:44px; height:44px; background:none; border:none; font-size:2rem; color:var(--tide-deep); cursor:pointer; line-height:1;}
+  .mobile-panel ul{list-style:none; margin:0; padding:0;}
+  .mobile-panel ul a{display:block; padding:13px 0; border-bottom:1px solid var(--line-soft); text-decoration:none; color:var(--tide-deep); font-family:'Fraunces', serif; font-size:1.45rem; font-weight:500;}
+  .mobile-panel .btn{width:100%;}
+  .mobile-overlay{position:fixed; inset:0; background:rgba(13,10,54,0.45); z-index:105; opacity:0; pointer-events:none; transition:opacity .3s ease;}
+  .mobile-overlay.open{opacity:1; pointer-events:auto;}
 
   /* ---------- hero ---------- */
-  .hero{padding:168px 0 0; position:relative; overflow:hidden;}
-  .hero .wrap{display:grid; grid-template-columns:1.1fr 0.9fr; gap:64px; align-items:center;}
-  .hero h1{
-    font-size:clamp(2.7rem, 6vw, 5rem); line-height:1.02; font-weight:500;
-    letter-spacing:-0.035em; margin-bottom:28px;
-  }
+  .hero{position:relative; overflow:hidden; padding:28px 0 0;
+    background:radial-gradient(120% 70% at 85% 10%, var(--sky) 0%, rgba(220,228,255,0) 60%), var(--paper);}
+  .hero .wrap{display:grid; gap:12px;}
+  .hero-kicker{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;}
+  .pill{display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border-radius:100px; background:var(--card); border:1px solid var(--line); font-size:0.8rem; font-weight:600; color:var(--tide-deep);}
+  .pill.strong{background:var(--tide-deep); border-color:var(--tide-deep); color:#fff;}
+  .hero h1{font-size:clamp(2.35rem, 9vw, 5rem); line-height:1.03; font-weight:500; letter-spacing:-0.035em; margin-bottom:18px; text-wrap:balance;}
   .hero h1 em{font-style:italic; font-weight:400; color:var(--tide);}
-  .hero-lede{font-size:1.18rem; line-height:1.7; color:var(--ink-soft); max-width:46ch; margin-bottom:40px;}
+  .hero-lede{font-size:1.06rem; line-height:1.65; color:var(--ink-soft); max-width:48ch; margin-bottom:24px;}
   .hero-lede strong{color:var(--ink); font-weight:600;}
-  .hero-actions{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
-  .hero-meta{display:flex; gap:28px; margin-top:44px; padding-top:28px; border-top:1px solid var(--line); flex-wrap:wrap;}
-  .hero-meta div{font-size:0.88rem; color:var(--ink-soft);}
-  .hero-meta b{display:block; font-family:'Fraunces', serif; font-size:1.35rem; font-weight:600; color:var(--tide-deep); letter-spacing:-0.01em;}
+  .hero-buy{display:flex; flex-wrap:wrap; align-items:center; gap:12px 16px;}
+  .hero-buy .btn{flex:1 1 220px;}
+  .hero-price{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; margin-bottom:14px; color:var(--ink-soft); font-size:0.95rem;}
+  .hero-price b{font-family:'Fraunces', serif; font-size:2rem; color:var(--tide-deep); letter-spacing:-0.02em; line-height:1;}
+  .hero-price s{color:var(--ink-faint);}
+  .hero-facts{display:grid; grid-template-columns:1fr 1fr; gap:10px 16px; margin:26px 0 0; padding:20px 0 0; border-top:1px solid var(--line); list-style:none;}
+  .hero-facts li{display:flex; align-items:center; gap:10px; font-size:0.9rem; color:var(--ink-soft); line-height:1.35;}
+  .hero-facts svg{flex:none; width:20px; height:20px; color:var(--tide);}
+  .hero-facts b{color:var(--ink); font-weight:600;}
 
-  .hero-art{position:relative; display:flex; justify-content:center;}
-  /* Gör bildernas papperston helt vit så att multiply låter bakgrunden lysa igenom */
-  .knockout{filter:brightness(1.1) contrast(1.12);}
+  .hero-art{position:relative; display:flex; justify-content:center; margin-top:8px;}
+  .hero-art::before{content:''; position:absolute; width:min(380px, 88vw); aspect-ratio:1; top:50%; left:50%; transform:translate(-50%,-52%);
+    border-radius:46% 54% 58% 42% / 48% 42% 58% 52%; background:radial-gradient(circle at 40% 35%, #fff 0%, var(--shell-pale) 55%, var(--sky) 100%); animation:blob 14s ease-in-out infinite alternate;}
+  @keyframes blob{to{border-radius:58% 42% 44% 56% / 42% 58% 42% 58%; transform:translate(-50%,-50%) rotate(8deg);}}
 
   /* ---------- 3D-bok ----------
      Omslagen är assets/book-front.jpg och book-back.jpg (urrätade foton, proportion 1 : 1.3077).
      Boken är klammerhäftad, därför är ryggen (--d) tunn. */
-  .book-stage{
-    position:relative; width:min(420px, 100%); height:470px;
-    display:flex; align-items:center; justify-content:center;
-    perspective:1400px; cursor:grab; touch-action:pan-y; user-select:none; -webkit-user-select:none;
-    outline:none;
-  }
+  .book-stage{position:relative; width:min(420px, 100%); height:380px; display:flex; align-items:center; justify-content:center;
+    perspective:1400px; cursor:grab; touch-action:pan-y; user-select:none; -webkit-user-select:none; outline:none;}
   .book-stage:active{cursor:grabbing;}
-  .book-stage:focus-visible .book{outline:2px solid var(--shell); outline-offset:12px;}
-  /* Allt i boken mäts i em, och 1em = bokens bredd / 16.25, så omslaget skalas skarpt i alla storlekar */
-  .book{
-    --w:260px; --h:calc(var(--w) * 1.3077); --d:calc(var(--w) * 0.035); --rx:6deg; --ry:-28deg;
-    position:relative; width:var(--w); height:var(--h); font-size:calc(var(--w) / 16.25);
-    transform-style:preserve-3d; transform:rotateX(var(--rx)) rotateY(var(--ry));
-  }
+  .book-stage:focus-visible .book{outline:3px solid var(--shell); outline-offset:12px;}
+  .book{--w:210px; --h:calc(var(--w) * 1.3077); --d:calc(var(--w) * 0.035); --rx:6deg; --ry:-28deg;
+    position:relative; width:var(--w); height:var(--h); font-size:calc(var(--w) / 16.25); transform-style:preserve-3d; transform:rotateX(var(--rx)) rotateY(var(--ry));}
   .book .face{position:absolute; backface-visibility:hidden; -webkit-backface-visibility:hidden; overflow:hidden;}
-  .book .front, .book .back{inset:0; border-radius:3px 8px 8px 3px;}
+  .book .front, .book .back{inset:0; border-radius:3px 8px 8px 3px; background:#9DB7CC;}
   .book .front{transform:translateZ(calc(var(--d) / 2));}
   .book .back{transform:rotateY(180deg) translateZ(calc(var(--d) / 2)); border-radius:8px 3px 3px 8px;}
-  .book .spine{width:var(--d); height:var(--h); left:calc(50% - var(--d) / 2); transform:rotateY(-90deg) translateZ(calc(var(--w) / 2));}
+  .book .spine{width:var(--d); height:var(--h); left:calc(50% - var(--d) / 2); transform:rotateY(-90deg) translateZ(calc(var(--w) / 2));
+    background:linear-gradient(180deg, #A9C6DA 0%, #B7CFDE 52%, #5E86AE 55%, #3F6A98 100%); box-shadow:inset 1px 0 0 rgba(255,255,255,0.25), inset -1px 0 0 rgba(0,0,0,0.12);}
   .book .pages{width:calc(var(--d) - 4px); height:calc(var(--h) - 8px); top:4px; left:calc(50% - (var(--d) - 4px) / 2); transform:rotateY(90deg) translateZ(calc(var(--w) / 2 - 4px));
     background:repeating-linear-gradient(90deg, #FBF8F2 0 2px, #E9E2D4 2px 3px);}
-  .book .top, .book .bottom{width:calc(var(--w) - 6px); height:calc(var(--d) - 4px); left:2px; top:calc(50% - (var(--d) - 4px) / 2);
-    background:repeating-linear-gradient(0deg, #FBF8F2 0 2px, #E9E2D4 2px 3px);}
+  .book .top, .book .bottom{width:calc(var(--w) - 6px); height:calc(var(--d) - 4px); left:2px; top:calc(50% - (var(--d) - 4px) / 2); background:repeating-linear-gradient(0deg, #FBF8F2 0 2px, #E9E2D4 2px 3px);}
   .book .top{transform:rotateX(90deg) translateZ(calc(var(--h) / 2 - 4px));}
   .book .bottom{transform:rotateX(-90deg) translateZ(calc(var(--h) / 2 - 4px));}
   .book .face > img{width:100%; height:100%; object-fit:cover; display:block; pointer-events:none;}
-  .book .front, .book .back{background:#9DB7CC;}
-  /* Lätt skugga vid falsen och ljus kant så att fotot ser ut som ett omslag */
-  .book .front::after, .book .back::after{content:''; position:absolute; inset:0; pointer-events:none; border-radius:inherit;
-    box-shadow:inset 0 0 0 1px rgba(255,255,255,0.18);}
+  .book .front::after, .book .back::after{content:''; position:absolute; inset:0; pointer-events:none; border-radius:inherit; box-shadow:inset 0 0 0 1px rgba(255,255,255,0.18);}
   .book .front::after{background:linear-gradient(90deg, rgba(0,0,0,0.16), transparent 4%);}
   .book .back::after{background:linear-gradient(270deg, rgba(0,0,0,0.16), transparent 4%);}
-  /* Rygg i omslagets färger: himmel upptill, hav nertill (vattenlinjen ligger vid ~54 %) */
-  .book .spine{background:linear-gradient(180deg, #A9C6DA 0%, #B7CFDE 52%, #5E86AE 55%, #3F6A98 100%);
-    box-shadow:inset 1px 0 0 rgba(255,255,255,0.25), inset -1px 0 0 rgba(0,0,0,0.12);}
-  .book-shadow{position:absolute; bottom:26px; left:50%; width:240px; height:30px; margin-left:-120px; border-radius:50%;
-    background:radial-gradient(closest-side, rgba(21,16,79,0.28), transparent); filter:blur(4px); pointer-events:none;}
-
-
-  .book-hint{position:absolute; bottom:-6px; left:0; right:0; text-align:center; font-size:0.82rem; color:var(--ink-faint); pointer-events:none;}
+  .book-shadow{position:absolute; bottom:22px; left:50%; width:220px; height:28px; margin-left:-110px; border-radius:50%; background:radial-gradient(closest-side, rgba(21,16,79,0.28), transparent); filter:blur(4px); pointer-events:none;}
+  .book-hint{position:absolute; bottom:-4px; left:0; right:0; text-align:center; font-size:0.8rem; color:var(--ink-faint); pointer-events:none;}
   .book-hint b{color:var(--ink-soft); font-weight:600;}
-  @media (max-width:960px){ .book-stage{height:420px;} .book{--w:220px;} }
+  .sticker{position:absolute; z-index:4; top:8%; right:calc(50% - 170px); width:92px; height:92px; border-radius:50%; background:var(--blush); color:var(--tide-deep);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; font-family:'Fraunces', serif; line-height:1.05; transform:rotate(10deg); box-shadow:0 12px 24px -10px rgba(28,26,58,0.35);}
+  .sticker small{font-family:'Inter', sans-serif; font-size:0.62rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;}
+  .sticker b{font-size:1.45rem; font-weight:600;}
+  .sticker s{font-family:'Inter', sans-serif; font-size:0.7rem; opacity:.7; margin-top:2px;}
 
-  /* ---------- Förstorad bok (öppnas när man trycker på boken) ---------- */
-  .book-modal{position:fixed; inset:0; z-index:300; display:flex; align-items:center; justify-content:center;
-    opacity:0; visibility:hidden; transition:opacity .35s ease, visibility 0s linear .35s;}
+  /* Förstorad bok */
+  .book-modal{position:fixed; inset:0; z-index:300; display:flex; align-items:center; justify-content:center; opacity:0; visibility:hidden; transition:opacity .35s ease, visibility 0s linear .35s;}
   .book-modal.open{opacity:1; visibility:visible; transition:opacity .35s ease;}
   .book-modal-backdrop{position:absolute; inset:0; background:rgba(13,10,54,0.28); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px);}
-  /* Panelen täcker nästan hela sidan och tonas ut mot kanterna åt alla håll */
-  .book-modal-panel{position:absolute; inset:2vh 2vw; display:flex; align-items:center; justify-content:center;
-    background:radial-gradient(ellipse at 50% 45%, #FBF7F0 0%, var(--paper) 55%, var(--paper-2) 100%);
-    -webkit-mask-image:linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
-    -webkit-mask-composite:source-in; mask-image:linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
-    mask-composite:intersect; transform:scale(.94); transition:transform .45s var(--ease);}
+  .book-modal-panel{position:absolute; inset:2vh 2vw; display:flex; align-items:center; justify-content:center; background:radial-gradient(ellipse at 50% 45%, #FBF7F0 0%, var(--paper) 55%, var(--paper-2) 100%);
+    -webkit-mask-image:linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent); -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent); mask-composite:intersect; transform:scale(.94); transition:transform .45s var(--ease);}
   .book-modal.open .book-modal-panel{transform:none;}
   .book-modal .book-stage{width:100%; height:100%;}
   .book-modal .book{--w:min(calc(72vh * 0.765), 72vw, 620px); margin-top:8vh;}
   .book-modal .book-shadow{width:min(44vh, 70vw); margin-left:calc(min(44vh, 70vw) / -2); bottom:2.5vh; height:4vh;}
   .book-modal .book-hint{top:max(4vh, 24px); bottom:auto; font-size:0.9rem; padding:0 70px;}
-  .book-modal-close{position:absolute; top:max(4vh, 20px); right:max(4vw, 20px); z-index:2; width:52px; height:52px; border-radius:50%;
-    border:none; background:var(--tide-deep); color:#fff; font-size:1.8rem; line-height:1; cursor:pointer;
-    box-shadow:0 10px 24px -10px rgba(21,16,79,0.7); transition:transform .2s ease, background .2s ease;}
+  .book-modal-close{position:absolute; top:max(4vh, 20px); right:max(4vw, 20px); z-index:2; width:52px; height:52px; border-radius:50%; border:none; background:var(--tide-deep); color:#fff; font-size:1.8rem; line-height:1; cursor:pointer; box-shadow:0 10px 24px -10px rgba(21,16,79,0.7); transition:transform .2s ease, background .2s ease;}
   .book-modal-close:hover{background:var(--tide); transform:rotate(90deg);}
-  .book-modal-close:focus-visible{outline:2px solid var(--shell); outline-offset:3px;}
-  .book-placeholder{width:min(420px, 100%); height:470px;}
-  @media (max-width:960px){ .book-placeholder{height:420px;} }
+  .book-placeholder{width:min(420px, 100%); height:380px;}
   body.modal-open{overflow:hidden;}
-  .sticker{
-    position:absolute; z-index:4; top:12%; right:-6px;
-    width:112px; height:112px; border-radius:50%;
-    background:var(--blush); color:var(--tide-deep);
-    display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
-    font-family:'Fraunces', serif; line-height:1.05; transform:rotate(10deg);
-    box-shadow:0 12px 24px -10px rgba(28,26,58,0.35);
-  }
-  .sticker small{font-family:'Inter', sans-serif; font-size:0.68rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;}
-  .sticker b{font-size:1.9rem; font-weight:600;}
 
+  /* ---------- vågor ---------- */
+  .waves{position:relative; display:block; width:100%; height:70px; margin-top:24px; overflow:hidden; line-height:0;}
+  .waves svg{position:absolute; bottom:0; left:0; width:200%; height:100%;}
+  .waves .w1{animation:drift 22s linear infinite; opacity:.45;}
+  .waves .w2{animation:drift 14s linear infinite reverse; opacity:.7;}
+  .waves .w3{animation:none;}
+  @keyframes drift{to{transform:translateX(-50%);}}
+  .wave-edge{display:block; width:100%; height:48px;}
 
-
-
-  /* ---------- wave divider ---------- */
-  .wave-divider{display:block; width:100%; height:90px; margin-top:60px; margin-bottom:-1px;}
-
-  /* ---------- section shell ---------- */
-  section{padding:120px 0; position:relative;}
-  .section-head{max-width:680px; margin-bottom:64px;}
-  .section-head h2{font-size:clamp(2.1rem, 4vw, 3.2rem); line-height:1.08; font-weight:500; letter-spacing:-0.03em; margin-bottom:20px;}
+  /* ---------- sektioner ---------- */
+  section{padding:72px 0; position:relative;}
+  .section-head{max-width:680px; margin-bottom:36px;}
+  .section-head.center{margin-left:auto; margin-right:auto; text-align:center;}
+  .section-head.center .eyebrow::before{display:none;}
+  .section-head h2{font-size:clamp(1.95rem, 6.5vw, 3.2rem); line-height:1.08; font-weight:500; letter-spacing:-0.03em; margin-bottom:14px; text-wrap:balance;}
   .section-head h2 em{font-style:italic; font-weight:400; color:var(--tide);}
-  .section-head p{color:var(--ink-soft); font-size:1.1rem; line-height:1.7;}
+  .section-head p{color:var(--ink-soft); font-size:1.06rem; line-height:1.7;}
 
-  /* ---------- om boken (under ytan) ---------- */
-  .deep{background:linear-gradient(180deg, var(--tide-deep) 0%, var(--tide-deeper) 100%); color:#fff; padding-top:80px; overflow:hidden;}
-  .deep::before{
-    content:''; position:absolute; inset:0; pointer-events:none;
-    background:radial-gradient(600px 400px at 85% 45%, rgba(84,112,255,0.28), transparent 70%),
-               radial-gradient(500px 360px at 10% 90%, rgba(84,112,255,0.16), transparent 70%);
-  }
+  /* För vem */
+  .audience{padding-top:56px;}
+  .aud-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; list-style:none; margin:0; padding:0;}
+  .aud-card{background:var(--card); border:1px solid var(--line-soft); border-radius:var(--radius-sm); padding:20px 16px; box-shadow:var(--shadow);}
+  .aud-card .ic{width:44px; height:44px; border-radius:14px; display:grid; place-items:center; background:var(--shell-pale); color:var(--tide); margin-bottom:12px;}
+  .aud-card .ic svg{width:24px; height:24px;}
+  .aud-card h3{font-size:1.12rem; margin-bottom:4px;}
+  .aud-card p{font-size:0.9rem; color:var(--ink-soft); line-height:1.5;}
+  .age-note{margin-top:18px; text-align:center; color:var(--ink-soft); font-size:0.95rem;}
+  .age-note b{color:var(--tide-deep);}
+
+  /* Om boken (mörk, "under ytan") */
+  .deep{background:linear-gradient(180deg, var(--tide-deep) 0%, var(--tide-deeper) 100%); color:#fff; overflow:hidden; padding-top:56px;}
+  .deep::before{content:''; position:absolute; inset:0; pointer-events:none; background:radial-gradient(600px 400px at 85% 30%, rgba(84,112,255,0.28), transparent 70%), radial-gradient(500px 360px at 10% 90%, rgba(84,112,255,0.16), transparent 70%);}
   .deep .eyebrow{color:var(--shell-soft);}
-  .deep h2{color:#fff;}
+  .deep h2, .deep h3{color:#fff;}
   .deep h2 em{color:var(--shell-soft);}
-  .book-feature{display:grid; grid-template-columns:0.9fr 1.1fr; gap:80px; align-items:center;}
-  .page-card{
-    position:relative; justify-self:center;
-    background:#F5EFEA; border-radius:6px; padding:28px 28px 44px;
-    box-shadow:0 40px 80px -20px rgba(0,0,0,0.55); transform:rotate(-3deg);
-  }
-  .page-card img{width:250px; height:auto; display:block; border-radius:2px;}
-  .page-card::after{
-    content:''; position:absolute; top:-14px; left:50%; width:96px; height:28px; margin-left:-48px;
-    background:rgba(241,181,177,0.75); transform:rotate(4deg);
-  }
-  .page-card figcaption{position:absolute; bottom:14px; left:0; right:0; text-align:center; font-family:'Fraunces', serif; font-style:italic; font-size:0.9rem; color:var(--ink-soft);}
-  .story-quote{
-    font-family:'Fraunces', serif; font-style:italic; font-weight:400;
-    font-size:clamp(1.5rem, 2.6vw, 2.1rem); line-height:1.3; letter-spacing:-0.015em;
-    color:#fff; margin-bottom:28px; position:relative; padding-left:28px;
-    border-left:2px solid var(--shell);
-  }
-  .story-text{color:rgba(255,255,255,0.74); font-size:1.08rem; line-height:1.8; max-width:52ch;}
-  .story-text + .story-text{margin-top:18px;}
+  .book-feature{display:grid; gap:44px; align-items:center;}
+  .page-card{position:relative; justify-self:center; background:#F5EFEA; border-radius:6px; padding:22px 22px 40px; box-shadow:0 40px 80px -20px rgba(0,0,0,0.55); transform:rotate(-3deg); margin:0;}
+  .page-card img{width:min(250px, 62vw); height:auto; border-radius:2px;}
+  .page-card::after{content:''; position:absolute; top:-14px; left:50%; width:96px; height:28px; margin-left:-48px; background:rgba(241,181,177,0.75); transform:rotate(4deg);}
+  .page-card figcaption{position:absolute; bottom:12px; left:0; right:0; text-align:center; font-family:'Fraunces', serif; font-style:italic; font-size:0.88rem; color:var(--ink-soft);}
+  .story-quote{font-family:'Fraunces', serif; font-style:italic; font-weight:400; font-size:clamp(1.45rem, 5vw, 2.1rem); line-height:1.3; letter-spacing:-0.015em; color:#fff; margin-bottom:24px; padding-left:22px; border-left:2px solid var(--shell);}
+  .story-text{color:rgba(255,255,255,0.78); font-size:1.04rem; line-height:1.8; max-width:54ch;}
+  .story-text + .story-text{margin-top:16px;}
   .story-text strong{color:#fff; font-weight:600;}
-  .themes{display:flex; flex-wrap:wrap; gap:10px; margin-top:34px; padding:0; list-style:none;}
-  .themes li{
-    padding:9px 16px; border-radius:100px; font-size:0.88rem; font-weight:500;
-    background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); color:rgba(255,255,255,0.88);
-  }
+  .themes{display:flex; flex-wrap:wrap; gap:8px; margin:26px 0 0; padding:0; list-style:none;}
+  .themes li{padding:8px 14px; border-radius:100px; font-size:0.86rem; font-weight:500; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.16); color:rgba(255,255,255,0.9);}
+  .inside{margin-top:56px;}
+  .inside h3{font-size:clamp(1.4rem, 4.5vw, 1.9rem); font-weight:500; margin-bottom:6px;}
+  .inside > p{color:rgba(255,255,255,0.72); margin-bottom:22px;}
+  .inside-grid{display:grid; gap:12px; list-style:none; margin:0; padding:0;}
+  .inside-grid li{display:flex; gap:14px; align-items:flex-start; padding:18px; border-radius:var(--radius-sm); background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12);}
+  .inside-grid .ic{flex:none; width:42px; height:42px; border-radius:12px; display:grid; place-items:center; background:rgba(169,182,255,0.16); color:var(--shell-soft);}
+  .inside-grid .ic svg{width:22px; height:22px;}
+  .inside-grid b{display:block; color:#fff; font-size:1.02rem; margin-bottom:2px;}
+  .inside-grid span{color:rgba(255,255,255,0.7); font-size:0.92rem; line-height:1.5;}
+  .facts{display:grid; grid-template-columns:1fr 1fr; gap:1px; margin:28px 0 0; background:rgba(255,255,255,0.12); border-radius:var(--radius-sm); overflow:hidden;}
+  .facts div{background:var(--tide-deep); padding:14px 16px;}
+  .facts dt{font-size:0.74rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--shell-soft);}
+  .facts dd{margin:2px 0 0; color:#fff; font-size:0.95rem;}
 
-  /* ---------- om oss ---------- */
-  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:24px;}
-  .team-card{
-    background:var(--card); border:1px solid var(--line-soft); border-radius:var(--radius);
-    padding:36px; box-shadow:var(--shadow);
-    transition:transform .35s var(--ease), box-shadow .35s ease;
-  }
-  .team-card:hover{transform:translateY(-4px); box-shadow:var(--shadow-lg);}
-  .team-top{display:flex; align-items:center; gap:16px; margin-bottom:20px;}
-  .avatar{
-    width:72px; height:72px; border-radius:50%; flex-shrink:0; object-fit:cover;
-    display:flex; align-items:center; justify-content:center;
-    font-family:'Fraunces', serif; font-weight:600; font-size:1.15rem;
-  }
-  .avatar.s{background:var(--shell-pale); color:var(--tide);}
-  .avatar.n{background:#FBE3E1; color:#9C4A44;}
-  .team-card .role{color:var(--ink-faint); font-weight:600; font-size:0.76rem; text-transform:uppercase; letter-spacing:0.12em; overflow-wrap:anywhere; hyphens:auto;}
-  .team-card, .team-top > div{min-width:0;}
-  @media (max-width:560px){ .team-top{flex-direction:column; align-items:flex-start; gap:14px;} }
-  .team-card h3{font-size:1.45rem; font-weight:500; letter-spacing:-0.02em;}
-  .team-card > p{color:var(--ink-soft); line-height:1.7;}
-
-  .contact-reveal{margin-top:24px; padding-top:18px; border-top:1px solid var(--line-soft);}
-  .contact-reveal summary{
-    cursor:pointer; font-weight:600; font-size:0.9rem; color:var(--tide);
-    list-style:none; display:flex; align-items:center; gap:8px; border-radius:6px;
-  }
-  .contact-reveal summary::-webkit-details-marker{display:none;}
-  .contact-reveal summary::after{
-    content:''; width:8px; height:8px; margin-left:auto;
-    border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor;
-    transform:rotate(45deg) translateY(-3px); transition:transform .25s ease;
-  }
-  .contact-reveal[open] summary::after{transform:rotate(-135deg) translateY(-2px);}
-  .bio-reveal + .contact-reveal{margin-top:18px;}
-  .bio{margin-top:16px; display:flex; flex-direction:column; gap:12px; color:var(--ink-soft); line-height:1.7;}
-  .bio-reveal[open] .bio{animation:bioIn .35s var(--ease);}
-  @keyframes bioIn{from{opacity:0; transform:translateY(-6px);} to{opacity:1; transform:none;}}
-  .bio .bio-end{font-family:'Fraunces', serif; font-style:italic; font-size:1.08rem; line-height:1.5; color:var(--ink);}
-  .contact-info{display:flex; flex-direction:column; gap:10px; margin-top:16px;}
-  .contact-info a{
-    display:flex; align-items:center; gap:10px; text-decoration:none;
-    color:var(--ink); font-weight:500; font-size:0.95rem; transition:color .2s ease;
-  }
-  .contact-info a svg{width:16px; height:16px; flex-shrink:0; color:var(--shell);}
-  .contact-info a:hover{color:var(--tide);}
-
-  .mission{
-    grid-column:1 / -1; margin-top:8px;
-    padding:56px; border-radius:var(--radius);
-    background:var(--paper-2); position:relative; overflow:hidden;
-    display:grid; grid-template-columns:auto 1fr; gap:40px; align-items:center;
-  }
-  .mission img{width:96px; opacity:.9;}
-  .mission p{font-family:'Fraunces', serif; font-size:clamp(1.25rem, 2vw, 1.55rem); line-height:1.45; font-weight:400; color:var(--ink); letter-spacing:-0.01em;}
-  .mission p span{display:block; font-family:'Inter', sans-serif; font-size:0.78rem; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--tide); margin-bottom:14px;}
-  .company-contact{grid-column:1 / -1; text-align:center; margin-top:20px; color:var(--ink-soft);}
-  .company-contact a{color:var(--tide); font-weight:600; text-decoration:underline; text-decoration-color:var(--shell-soft); text-underline-offset:4px; text-decoration-thickness:1.5px;}
-  .company-contact a:hover{text-decoration-color:var(--tide);}
+  /* Budskap med Lio */
+  .message{background:var(--paper); text-align:center; overflow:hidden;}
+  .message{padding-top:40px;}
+  /* Lio-akvarellen som en liten målning med tejp, som baksidan i "Om boken" */
+  .message .lio-wrap{position:relative; width:max-content; margin:0 auto 34px; padding:14px 14px 16px; background:#fff; border-radius:6px; transform:rotate(-2.5deg); box-shadow:0 24px 48px -18px rgba(21,16,79,0.35);}
+  .message .lio-wrap::after{content:''; position:absolute; top:-12px; left:50%; width:84px; height:24px; margin-left:-42px; background:rgba(169,182,255,0.7); transform:rotate(3deg);}
+  .message img{width:170px; height:auto; border-radius:2px;}
+  .message blockquote{margin:0 auto; max-width:20ch; font-family:'Fraunces', serif; font-weight:500; font-size:clamp(1.9rem, 7vw, 3.3rem); line-height:1.12; letter-spacing:-0.03em; color:var(--tide-deep); text-wrap:balance;}
+  .message blockquote em{font-style:italic; font-weight:400; color:var(--tide);}
+  .message p{max-width:56ch; margin:20px auto 0; color:var(--ink-soft); font-size:1.04rem; line-height:1.7;}
 
   /* ---------- köp ---------- */
   .buy{background:var(--paper-2);}
-  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin:-24px 0 56px; padding:0; list-style:none; counter-reset:step;}
-  .steps li{display:flex; gap:14px; align-items:flex-start; font-size:0.95rem; color:var(--ink-soft); line-height:1.55;}
-  .steps li::before{
-    counter-increment:step; content:counter(step);
-    flex-shrink:0; width:32px; height:32px; border-radius:50%;
-    background:var(--card); border:1px solid var(--line); color:var(--tide);
-    display:flex; align-items:center; justify-content:center;
-    font-family:'Fraunces', serif; font-weight:600; font-size:0.95rem;
-  }
+  .steps{display:grid; gap:12px; margin:0 0 32px; padding:0; list-style:none; counter-reset:step;}
+  .steps li{display:flex; gap:14px; align-items:flex-start; font-size:0.95rem; color:var(--ink-soft); line-height:1.5;}
+  .steps li::before{counter-increment:step; content:counter(step); flex-shrink:0; width:34px; height:34px; border-radius:50%; background:var(--card); border:1px solid var(--line); color:var(--tide); display:flex; align-items:center; justify-content:center; font-family:'Fraunces', serif; font-weight:600;}
   .steps b{color:var(--ink); font-weight:600; display:block;}
-
-  .buy-grid{display:grid; grid-template-columns:0.8fr 1.2fr; gap:28px; align-items:start;}
-  .book-card{
-    background:var(--card); border-radius:var(--radius); overflow:hidden;
-    border:1px solid var(--line-soft); box-shadow:var(--shadow);
-    position:sticky; top:100px;
-  }
-  .book-card-art{background:linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 100%); display:flex; justify-content:center; padding:32px 0; border-bottom:1px solid var(--line-soft);}
-  .book-card-art img{width:170px; height:auto; aspect-ratio:1 / 1.3077; border-radius:2px 5px 5px 2px;
-    box-shadow:0 1px 2px rgba(21,16,79,0.18), 0 14px 28px -10px rgba(21,16,79,0.38);}
-  .book-details{margin:22px 0 0; padding-top:18px; border-top:1px solid var(--line-soft); display:grid; gap:7px; font-size:0.88rem;}
-  .book-details div{display:grid; grid-template-columns:96px 1fr; gap:12px;}
-  .book-details dt{color:var(--ink-faint);}
-  .book-details dd{margin:0; color:var(--ink-soft);}
-  .book-card-body{padding:30px 32px 32px;}
-  .book-card .title{font-family:'Fraunces', serif; font-weight:500; color:var(--ink); font-size:1.7rem; letter-spacing:-0.02em;}
+  .buy-grid{display:grid; gap:20px; align-items:start;}
+  .book-card{background:var(--card); border-radius:var(--radius); overflow:hidden; border:1px solid var(--line-soft); box-shadow:var(--shadow);}
+  .book-card-art{background:radial-gradient(circle at 50% 40%, #fff 0%, var(--shell-pale) 70%); display:flex; justify-content:center; padding:28px 0; border-bottom:1px solid var(--line-soft);}
+  .book-card-art img{width:150px; height:auto; aspect-ratio:1 / 1.3077; border-radius:2px 5px 5px 2px; box-shadow:0 1px 2px rgba(21,16,79,0.18), 0 14px 28px -10px rgba(21,16,79,0.38);}
+  .book-card-body{padding:22px;}
+  .book-card .title{font-family:'Fraunces', serif; font-weight:500; color:var(--ink); font-size:1.6rem; letter-spacing:-0.02em;}
   .book-card .byline{color:var(--ink-soft); font-size:0.9rem; margin-top:2px;}
-  .price-row{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 8px; margin:22px 0;}
+  .price-row{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 8px; margin:18px 0;}
   .price-row > span{white-space:nowrap;}
-  .price-row .amount{font-family:'Fraunces', serif; font-size:2.6rem; font-weight:600; color:var(--tide-deep); letter-spacing:-0.03em; line-height:1;}
+  .price-row .amount{font-family:'Fraunces', serif; font-size:2.5rem; font-weight:600; color:var(--tide-deep); letter-spacing:-0.03em; line-height:1;}
   .price-row .unit{color:var(--ink-soft); font-size:0.92rem;}
-  /* Julrea – visas av skriptet beroende på datum */
   .price-row .was{color:var(--ink-faint); font-size:1.15rem; text-decoration:line-through; text-decoration-thickness:1.5px;}
-  .sale-note{margin:-8px 0 20px; font-size:0.9rem; line-height:1.5; color:var(--ink-soft);}
+  .sale-note{margin:-6px 0 18px; font-size:0.9rem; line-height:1.5; color:var(--ink-soft);}
   .sale-note b{color:var(--tide-deep);}
   .sale-badge{display:inline-block; margin-right:6px; padding:3px 10px; border-radius:100px; background:var(--blush); color:var(--tide-deep); font-size:0.7rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; vertical-align:1px;}
-  .sticker s{font-family:'Inter', sans-serif; font-size:0.74rem; opacity:.65; margin-top:2px;}
-  .book-facts{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:12px;}
+  .book-facts{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:10px;}
   .book-facts li{display:flex; gap:12px; font-size:0.93rem; color:var(--ink-soft); align-items:flex-start;}
   .book-facts svg{flex-shrink:0; margin-top:3px; width:16px; height:16px; color:var(--shell);}
-
-  .shipping-row{
-    display:flex; justify-content:space-between; align-items:baseline;
-    margin-top:24px; padding-top:20px; border-top:1px solid var(--line-soft);
-    font-size:0.95rem; color:var(--ink-soft);
-  }
+  .book-details{margin:20px 0 0; padding-top:16px; border-top:1px solid var(--line-soft); display:grid; gap:7px; font-size:0.88rem;}
+  .book-details div{display:grid; grid-template-columns:92px 1fr; gap:12px;}
+  .book-details dt{color:var(--ink-faint);}
+  .book-details dd{margin:0; color:var(--ink-soft);}
+  .shipping-row{display:flex; justify-content:space-between; align-items:baseline; margin-top:20px; padding-top:16px; border-top:1px solid var(--line-soft); font-size:0.95rem; color:var(--ink-soft);}
   .shipping-row b{font-family:'Fraunces', serif; font-size:1.2rem; font-weight:600; color:var(--ink);}
   .shipping-note{font-size:0.84rem; color:var(--ink-faint); margin-top:4px;}
 
-  .order-form{
-    background:var(--card); border-radius:var(--radius); border:1px solid var(--line-soft);
-    padding:44px 48px; box-shadow:var(--shadow);
-  }
-  .order-form h3{font-size:1.6rem; font-weight:500; letter-spacing:-0.02em; margin-bottom:8px;}
-  .order-form > p{color:var(--ink-soft); margin-bottom:32px; line-height:1.65;}
-  .form-grid{display:grid; grid-template-columns:1fr 1fr; gap:0 16px;}
-  .field{display:flex; flex-direction:column; gap:8px; margin-bottom:20px;}
+  .order-form{background:var(--card); border-radius:var(--radius); border:1px solid var(--line-soft); padding:26px 20px; box-shadow:var(--shadow);}
+  .order-form h3{font-size:1.55rem; font-weight:500; margin-bottom:6px;}
+  .order-form > p{color:var(--ink-soft); margin-bottom:24px; line-height:1.6;}
+  .form-grid{display:grid; grid-template-columns:1fr; gap:0 14px;}
+  .field{display:flex; flex-direction:column; gap:7px; margin-bottom:18px;}
   .field.full{grid-column:1 / -1;}
-  label, .label{font-size:0.86rem; font-weight:600; color:var(--ink);}
-  input, select{
-    font-family:inherit; font-size:1rem; color:var(--ink);
-    padding:14px 16px; border-radius:12px; border:1px solid var(--line);
-    background:var(--paper); transition:border-color .2s ease, box-shadow .2s ease, background .2s ease;
-    width:100%;
-  }
-  input:hover, select:hover{border-color:rgba(28,26,58,0.25);}
+  label, .label{font-size:0.88rem; font-weight:600; color:var(--ink);}
+  input, select{font-family:inherit; font-size:1rem; color:var(--ink); padding:14px 16px; min-height:52px; border-radius:12px; border:1px solid rgba(28,26,58,0.2); background:var(--paper); transition:border-color .2s ease, box-shadow .2s ease, background .2s ease; width:100%;}
+  input:hover, select:hover{border-color:rgba(28,26,58,0.35);}
   input:focus, select:focus{outline:none; border-color:var(--shell); background:#fff; box-shadow:0 0 0 4px var(--shell-pale);}
-  select{
-    appearance:none; -webkit-appearance:none; cursor:pointer; padding-right:44px;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2357566F' stroke-width='1.6'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
-    background-repeat:no-repeat; background-position:right 18px center;
-  }
-
-  .reviews-box{margin-top:22px; padding-top:20px; border-top:1px solid var(--line); text-align:center;}
-  .reviews-title{font-weight:600; color:var(--ink); font-size:0.95rem; margin-bottom:10px;}
-  .reviews-link{display:inline-block; margin-top:8px; font-size:0.88rem; font-weight:600; color:var(--tide-deep); text-decoration:none;}
-  .reviews-link:hover{text-decoration:underline;}
+  select{appearance:none; -webkit-appearance:none; cursor:pointer; padding-right:44px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2357566F' stroke-width='1.6'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 18px center;}
   .bulk-note{display:flex; gap:10px; align-items:flex-start; margin-top:4px; padding:12px 14px; border-radius:10px; background:var(--shell-pale); font-size:0.88rem; line-height:1.55; color:var(--ink-soft);}
   .bulk-note svg{flex-shrink:0; width:18px; height:18px; margin-top:1px; color:var(--tide);}
   .bulk-note b{color:var(--ink);}
   .bulk-note a{color:var(--tide); font-weight:600;}
-
-  .order-total{
-    display:flex; justify-content:space-between; align-items:baseline;
-    margin:8px 0 20px; padding:18px 0; border-top:1px solid var(--line-soft); border-bottom:1px solid var(--line-soft);
-  }
+  .order-total{display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin:6px 0 18px; padding:16px 0; border-top:1px solid var(--line-soft); border-bottom:1px solid var(--line-soft);}
   .order-total span{color:var(--ink-soft); font-size:0.95rem;}
   .order-total div{text-align:right;}
   .order-total b{font-family:'Fraunces', serif; font-size:1.7rem; font-weight:600; color:var(--tide-deep); letter-spacing:-0.02em;}
-  .order-total small{display:block; text-align:right; font-size:0.8rem; color:var(--ink-faint); font-weight:400;}
-
-  .form-submit{width:100%; justify-content:center;}
-  .form-submit[disabled]{opacity:0.6; cursor:not-allowed; transform:none;}
-  .form-fineprint{text-align:center; font-size:0.82rem; color:var(--ink-faint); margin-top:14px;}
-
-  .form-error{display:none; margin-top:18px; padding:20px 22px; border-radius:var(--radius-sm); font-size:0.94rem; line-height:1.65;}
+  .order-total small{display:block; font-size:0.8rem; color:var(--ink-faint);}
+  .form-submit{width:100%;}
+  .form-fineprint{text-align:center; font-size:0.84rem; color:var(--ink-soft); margin-top:12px;}
+  .pay-logos{display:flex; justify-content:center; align-items:center; gap:14px; margin-top:12px;}
+  .pay-logos img{height:26px; width:auto;}
+  .form-error{display:none; margin-top:16px; padding:16px 18px; border-radius:var(--radius-sm); font-size:0.94rem; line-height:1.6; background:#FBEAE8; border:1px solid #F0C6C1; color:#8a3f38;}
   .form-error.show{display:block;}
-  .form-error{background:#FBEAE8; border:1px solid #F0C6C1; color:#8a3f38;}
   .form-error a{color:#8a3f38; font-weight:600;}
 
-  /* ---------- footer ---------- */
-  footer{background:var(--tide-deeper); color:rgba(255,255,255,0.7); padding:80px 0 40px;}
-  .foot-grid{display:grid; grid-template-columns:1.2fr 1fr; gap:48px; align-items:start;}
-  .footer-logo{height:96px; width:auto; filter:brightness(0) invert(1); opacity:.92; margin-bottom:22px;}
-  .foot-note{font-size:0.95rem; max-width:36ch; line-height:1.7;}
-  .foot-cols{display:grid; grid-template-columns:1fr 1fr; gap:32px;}
-  .foot-cols h4{margin:0 0 16px; font-size:0.76rem; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--shell-soft);}
-  .foot-cols ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px;}
-  .foot-cols a{color:rgba(255,255,255,0.82); text-decoration:none; font-size:0.95rem; transition:color .2s ease;}
-  .foot-cols a:hover{color:#fff;}
-  .foot-bottom{margin-top:64px; padding-top:24px; border-top:1px solid rgba(255,255,255,0.1); font-size:0.84rem; color:rgba(255,255,255,0.45); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;}
+  /* Omdömen */
+  .reviews{text-align:center; padding:56px 0;}
+  .reviews .card{max-width:620px; margin:0 auto; background:var(--card); border:1px solid var(--line-soft); border-radius:var(--radius); box-shadow:var(--shadow); padding:30px 22px;}
+  .reviews h2{font-size:clamp(1.6rem, 5vw, 2.2rem); font-weight:500; margin-bottom:8px;}
+  .reviews p{color:var(--ink-soft); margin-bottom:18px;}
+  .reviews-link{display:inline-block; margin-top:12px; font-size:0.92rem; font-weight:600; color:var(--tide-deep);}
 
-  /* ---------- responsive ---------- */
-  @media (max-width:960px){
-    .hero{padding:128px 0 0;}
-    body.has-promo .hero{padding-top:176px;}
-    .hero .wrap{grid-template-columns:1fr; gap:48px;}
-    .hero-art{order:-1;}
+  /* För verksamheter */
+  .org{background:linear-gradient(180deg, var(--shell-pale) 0%, var(--paper) 100%);}
+  .org-card{display:grid; gap:24px; align-items:center; background:var(--card); border:1px solid var(--line-soft); border-radius:var(--radius); box-shadow:var(--shadow); padding:28px 22px;}
+  .org-list{list-style:none; margin:16px 0 0; padding:0; display:grid; gap:10px;}
+  .org-list li{display:flex; gap:10px; color:var(--ink-soft);}
+  .org-list svg{flex:none; width:18px; height:18px; margin-top:4px; color:var(--tide);}
+  .org-cta{display:flex; flex-direction:column; gap:10px; padding:22px; border-radius:var(--radius-sm); background:var(--tide-deep); color:#fff;}
+  .org-cta p{color:rgba(255,255,255,0.8); font-size:0.95rem;}
+  .org-cta b{font-family:'Fraunces', serif; font-size:1.3rem; font-weight:500;}
+  .org-cta a.mail{color:#fff; font-weight:600; overflow-wrap:anywhere;}
 
-    .sticker{width:92px; height:92px; right:calc(50% - 170px);}
-    .sticker b{font-size:1.5rem;}
-    .book-feature{grid-template-columns:1fr; gap:56px;}
-    .page-card img{width:200px;}
-    .about-grid{grid-template-columns:1fr;}
-    .mission{grid-template-columns:1fr; padding:40px 32px; gap:24px;}
-    .mission img{width:64px;}
-    .steps{grid-template-columns:1fr; gap:16px;}
-    .buy-grid{grid-template-columns:1fr;}
-    .book-card{position:static;}
-    .foot-grid{grid-template-columns:1fr;}
-    section{padding:88px 0;}
-    .deep{padding-top:56px;}
+  /* Om oss */
+  .about-grid{display:grid; gap:16px;}
+  .team-card{background:var(--card); border:1px solid var(--line-soft); border-radius:var(--radius); padding:24px 20px; box-shadow:var(--shadow);}
+  .team-top{display:flex; align-items:center; gap:16px; margin-bottom:16px;}
+  .avatar{width:84px; height:84px; border-radius:50%; flex-shrink:0; object-fit:cover; box-shadow:0 0 0 4px var(--card), 0 0 0 6px var(--shell-pale);}
+  .team-card .role{color:var(--tide); font-weight:700; font-size:0.74rem; text-transform:uppercase; letter-spacing:0.12em; overflow-wrap:anywhere; hyphens:auto;}
+  .team-top > div{min-width:0;}
+  .team-card h3{font-size:1.45rem; font-weight:500;}
+  .team-card > p{color:var(--ink-soft); line-height:1.7;}
+  .contact-reveal{margin-top:20px; padding-top:16px; border-top:1px solid var(--line-soft);}
+  .contact-reveal summary{cursor:pointer; font-weight:600; font-size:0.94rem; color:var(--tide); list-style:none; display:flex; align-items:center; gap:8px; min-height:32px;}
+  .contact-reveal summary::-webkit-details-marker{display:none;}
+  .contact-reveal summary::after{content:''; width:8px; height:8px; margin-left:auto; border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor; transform:rotate(45deg) translateY(-3px); transition:transform .25s ease;}
+  .contact-reveal[open] summary::after{transform:rotate(-135deg) translateY(-2px);}
+  .bio-reveal + .contact-reveal{margin-top:14px;}
+  .bio{margin-top:14px; display:flex; flex-direction:column; gap:12px; color:var(--ink-soft); line-height:1.7;}
+  .bio-reveal[open] .bio{animation:bioIn .35s var(--ease);}
+  @keyframes bioIn{from{opacity:0; transform:translateY(-6px);} to{opacity:1; transform:none;}}
+  .bio .bio-end{font-family:'Fraunces', serif; font-style:italic; font-size:1.08rem; line-height:1.5; color:var(--ink);}
+  .contact-info{display:flex; flex-direction:column; gap:10px; margin-top:14px;}
+  .contact-info a{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink); font-weight:500; font-size:0.95rem; min-height:32px;}
+  .contact-info a svg{width:16px; height:16px; flex-shrink:0; color:var(--shell);}
+  .contact-info a:hover{color:var(--tide);}
+  .mission{display:grid; gap:18px; align-items:center; padding:28px 22px; border-radius:var(--radius); background:var(--paper-2);}
+  .mission img{width:72px; opacity:.9;}
+  .mission p{font-family:'Fraunces', serif; font-size:clamp(1.2rem, 4vw, 1.55rem); line-height:1.45; font-weight:400; color:var(--ink);}
+  .mission p span{display:block; font-family:'Inter', sans-serif; font-size:0.76rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--tide); margin-bottom:10px;}
+
+  /* Vanliga frågor */
+  .faq{background:var(--paper-2);}
+  .faq-list{max-width:780px; margin:0 auto; display:grid; gap:10px;}
+  .faq-list details{background:var(--card); border:1px solid var(--line-soft); border-radius:var(--radius-sm); box-shadow:0 1px 2px rgba(28,26,58,0.04);}
+  .faq-list summary{cursor:pointer; list-style:none; display:flex; align-items:center; gap:14px; padding:18px 20px; font-weight:600; color:var(--ink); font-size:1.02rem; min-height:56px;}
+  .faq-list summary::-webkit-details-marker{display:none;}
+  .faq-list summary::after{content:'+'; margin-left:auto; flex:none; width:30px; height:30px; border-radius:50%; display:grid; place-items:center; background:var(--shell-pale); color:var(--tide); font-size:1.3rem; font-weight:500; transition:transform .25s ease;}
+  .faq-list details[open] summary::after{transform:rotate(45deg);}
+  .faq-list .a{padding:0 20px 18px; color:var(--ink-soft); line-height:1.7;}
+  .faq-list .a a{color:var(--tide); font-weight:600;}
+
+  /* Kontakt */
+  .contact{text-align:center;}
+  .contact .big-mail{display:inline-block; margin-top:6px; font-family:'Fraunces', serif; font-size:clamp(1.3rem, 5.5vw, 2.1rem); font-weight:500; color:var(--tide-deep); text-decoration:underline; text-decoration-color:var(--shell-soft); text-underline-offset:6px; text-decoration-thickness:2px; overflow-wrap:anywhere;}
+  .contact .big-mail:hover{text-decoration-color:var(--tide);}
+  .contact .sub{margin-top:14px; color:var(--ink-soft);}
+
+  /* ---------- sidfot ---------- */
+  footer{background:var(--tide-deeper); color:rgba(255,255,255,0.75); padding:56px 0 calc(32px + env(safe-area-inset-bottom));}
+  .foot-grid{display:grid; gap:36px;}
+  .footer-logo{height:88px; width:auto; filter:brightness(0) invert(1); opacity:.92; margin-bottom:18px;}
+  .foot-note{font-size:0.95rem; max-width:40ch; line-height:1.7;}
+  .foot-cols{display:grid; grid-template-columns:1fr 1fr; gap:28px;}
+  .foot-cols h4{margin:0 0 14px; font-size:0.76rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--shell-soft);}
+  .foot-cols ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px;}
+  .foot-cols a{color:rgba(255,255,255,0.85); text-decoration:none; font-size:0.95rem; display:inline-block; padding:4px 0; overflow-wrap:anywhere;}
+  .foot-cols a:hover{color:#fff; text-decoration:underline;}
+  .foot-bottom{margin-top:44px; padding-top:22px; border-top:1px solid rgba(255,255,255,0.12); font-size:0.85rem; color:rgba(255,255,255,0.6); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;}
+
+  /* ---------- köpknapp som följer med i mobilen ---------- */
+  .buybar{position:fixed; left:12px; right:12px; bottom:calc(12px + env(safe-area-inset-bottom)); z-index:90; display:flex; align-items:center; gap:12px; padding:10px 10px 10px 16px;
+    background:rgba(21,16,79,0.96); color:#fff; border-radius:100px; box-shadow:0 16px 40px -12px rgba(13,10,54,0.6); transform:translateY(140%); transition:transform .4s var(--ease);}
+  .buybar.show{transform:none;}
+  .buybar .t{display:flex; flex-direction:column; line-height:1.2; min-width:0;}
+  .buybar .t b{font-family:'Fraunces', serif; font-weight:500; font-size:1.02rem;}
+  .buybar .t span{font-size:0.82rem; color:var(--shell-soft);}
+  .buybar .btn{margin-left:auto; min-height:44px; padding:10px 20px; background:#fff; color:var(--tide-deep); box-shadow:none; font-size:0.95rem;}
+
+  /* ===================== större skärmar ===================== */
+  @media (min-width:560px){
+    .wrap{padding:0 32px;}
+    .nav{padding:12px 32px;}
+    .nav-cta .long{display:inline;}
+    .promo-bar .promo-long{display:inline;} .promo-bar .promo-short{display:none;} .promo-bar .promo-cta{display:inline;}
+    .aud-grid{gap:16px;}
+    .aud-card{padding:24px 22px;}
+    .form-grid{grid-template-columns:1fr 1fr;}
+    .order-form{padding:36px 36px;}
+    .facts{grid-template-columns:repeat(3, 1fr);}
+    .inside-grid{grid-template-columns:1fr 1fr;}
+    .team-card{padding:32px;}
   }
-  @media (max-width:560px){
-    body{font-size:16px;}
-    .wrap{padding:0 20px;}
-    .nav, header.scrolled .nav{padding-left:20px; padding-right:20px;}
-    .sticker{right:4px;}
-    .order-form{padding:32px 22px;}
-    .form-grid{grid-template-columns:1fr;}
-    .team-card{padding:28px 24px;}
-    .book-card-body{padding:24px;}
-    .hero-meta{gap:20px;}
-    .wave-divider{height:56px;}
+  @media (min-width:900px){
+    :root{--header-h:76px;}
+    body{font-size:17px;}
+    nav.primary-nav{display:block;}
+    .nav-toggle{display:none;}
+    .brand .logo-mark{height:34px;} .brand .wordmark{height:20px;}
+    section{padding:112px 0;}
+    .section-head{margin-bottom:52px;}
+    .hero{padding-top:64px;}
+    .hero .wrap{grid-template-columns:1.08fr 0.92fr; gap:48px; align-items:center;}
+    .hero-lede{font-size:1.18rem;}
+    .hero-buy .btn{flex:0 0 auto;}
+    .hero-facts{grid-template-columns:repeat(2, max-content); justify-content:start; gap:12px 40px;}
+    .book-stage{height:480px;} .book{--w:265px;} .book-placeholder{height:480px;}
+    .sticker{width:112px; height:112px; right:0; top:10%;} .sticker b{font-size:1.9rem;} .sticker small{font-size:0.68rem;}
+    .hero-art::before{width:460px;}
+    .waves{height:96px; margin-top:40px;}
+    .aud-grid{grid-template-columns:repeat(4, 1fr); gap:20px;}
+    .aud-card{padding:28px 24px;}
+    .book-feature{grid-template-columns:0.85fr 1.15fr; gap:80px;}
+    .inside-grid{grid-template-columns:repeat(4, 1fr);}
+    .inside-grid li{flex-direction:column;}
+    .message img{width:200px;}
+    .steps{grid-template-columns:repeat(3,1fr); gap:24px; margin-bottom:48px;}
+    .buy-grid{grid-template-columns:0.82fr 1.18fr; gap:28px;}
+    .book-card{position:sticky; top:calc(var(--header-h) + 20px);}
+    .book-card-body{padding:30px 32px 32px;}
+    .order-form{padding:44px 48px;}
+    .org-card{grid-template-columns:1.3fr 0.7fr; padding:44px; gap:40px;}
+    .about-grid{grid-template-columns:1fr 1fr; gap:24px;}
+    .team-card{padding:36px;}
+    .mission{grid-column:1 / -1; grid-template-columns:auto 1fr; gap:36px; padding:48px;}
+    .mission img{width:92px;}
+    .foot-grid{grid-template-columns:1.2fr 1fr; gap:48px;}
+    .buybar{display:none;}
+    .reviews{padding:80px 0;}
+    .reviews .card{padding:40px;}
   }
-
-  /* =====================================================================
-     JUL 2026 – START. Allt juligt ligger här (plus JUL-märkta rader i HTML:en,
-     assets/jul-luva.svg och JUL-skriptet längst ner). Ta bort efter jul.
-     ===================================================================== */
-  :root{ --jul-red:#C8453D; }  /* enda juliga accentfärgen */
-
-  /* Tomteluva på Lio – lagd ovanpå omslaget, procent av omslagets storlek */
-  .jul-hat{position:absolute; left:29.9%; top:26.3%; width:13.75%; height:auto; pointer-events:none; transform:rotate(-4deg); transform-origin:40% 85%;}
-  .book .face > img.jul-hat{width:13.75%; height:auto; object-fit:contain;}
-  .book-card-art img.jul-hat{width:13.75%; aspect-ratio:auto; border-radius:0; box-shadow:none;}
-  .jul-lio{position:relative; display:inline-block; line-height:0;}
-
-  /* Små stjärnor efter rubrikernas överskrifter */
-  .eyebrow::after{content:'✦'; color:var(--jul-red); font-size:0.95em; letter-spacing:0; margin-left:2px;}
-  .deep .eyebrow::after{color:var(--blush);}
-
-  /* Julklappsbudskap vid köpdelen */
-  .jul-gift{display:flex; align-items:center; gap:12px; margin-top:22px; padding:12px 18px; max-width:560px;
-    background:var(--card); border:1px solid rgba(200,69,61,0.25); border-radius:14px; color:var(--ink-soft); font-size:1rem; line-height:1.5;}
-  .jul-gift b{color:var(--tide-deep);}
-  .jul-gift svg{flex:none; width:26px; height:26px; color:var(--jul-red);}
-
-  /* Julhälsning i sidfoten */
-  .jul-greeting{margin:56px 0 0; text-align:center; text-wrap:balance; font-family:'Fraunces', serif; font-style:italic; font-size:1.15rem; color:rgba(255,255,255,0.85);}
-  .jul-greeting span{color:var(--blush); font-style:normal; font-size:0.9em;}
-  .jul-greeting + .foot-bottom{margin-top:28px;}
-
-  /* Snöfall: ett canvas över sidan som man klickar rakt igenom */
-  #julSnow{position:fixed; inset:0; width:100%; height:100%; z-index:50; pointer-events:none;}
-  /* JUL 2026 – SLUT */
 </style>
 </head>
 <body class="has-promo">
+<a class="skip" href="#main">Hoppa till innehållet</a>
 
 <header id="siteHeader">
   <!-- Texten byts av skriptet (JULREA) beroende på datum; bannern tas bort efter julrean -->
@@ -577,15 +497,16 @@
     <span class="promo-star" aria-hidden="true">★</span><span class="promo-long" id="promoLong"><b>Julrea 1–24 december:</b> Under Ytan för 149 kr (ord. 179 kr).</span><span class="promo-short" id="promoShort"><b>Julrea 1–24/12:</b> 149&nbsp;kr (ord.&nbsp;179&nbsp;kr)</span><span class="promo-cta" id="promoCta">Se boken</span>
   </a>
   <div class="nav">
-    <a href="#top" class="brand"><img src="assets/logo-mark.png" alt="" class="logo-mark"><img src="assets/wordmark.png" alt="Tidvatten UF" class="wordmark" width="141" height="20"></a>
+    <a href="#top" class="brand" aria-label="Tidvatten UF – till början av sidan"><img src="assets/logo-mark-96.png" alt="" class="logo-mark" width="38" height="34"><img src="assets/wordmark.png" alt="Tidvatten UF" class="wordmark" width="141" height="20"></a>
     <nav class="primary-nav" aria-label="Huvudmeny">
       <ul>
         <li><a href="#boken">Om boken</a></li>
+        <li><a href="#verksamheter">För verksamheter</a></li>
         <li><a href="#om-oss">Om oss</a></li>
-        <li><a href="#kop">Beställ</a></li>
+        <li><a href="#fragor">Frågor</a></li>
       </ul>
     </nav>
-    <a href="#kop" class="nav-cta">Köp boken</a>
+    <a href="#kop" class="nav-cta">Köp<span class="long">&nbsp;boken</span> · <span class="js-price">179</span>&nbsp;kr</a>
     <button class="nav-toggle" id="navToggle" aria-label="Öppna meny" aria-expanded="false" aria-controls="mobilePanel"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -602,38 +523,49 @@
   <button class="mobile-panel-close" id="mobileClose" aria-label="Stäng meny">&times;</button>
   <ul>
     <li><a href="#boken">Om boken</a></li>
+    <li><a href="#kop">Köp boken</a></li>
+    <li><a href="#verksamheter">För verksamheter</a></li>
     <li><a href="#om-oss">Om oss</a></li>
-    <li><a href="#kop">Beställ</a></li>
+    <li><a href="#fragor">Vanliga frågor</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
   </ul>
-  <a href="#kop" class="btn" style="justify-content:center;">Köp boken – <span class="js-price">179</span> kr</a>
+  <a href="#kop" class="btn">Köp boken – <span class="js-price">179</span> kr</a>
 </div>
 
-<main id="top">
+<main id="main">
+<div id="top"></div>
 
   <!-- HERO -->
-  <section class="hero">
+  <section class="hero" aria-labelledby="heroTitle">
     <div class="wrap">
       <div>
-        <span class="eyebrow reveal">Tidvatten UF presenterar</span>
-        <h1 class="reveal reveal-1">Allt det osagda finns <em>under ytan</em>.</h1>
-        <p class="hero-lede reveal reveal-2">En bilderbok om känslor som inte alltid syns utanpå. <strong>Under Ytan</strong> handlar om osynliga svårigheter, stora känslor och att känna sig annorlunda – för barn som bär på något de inte alltid har ord för, och de vuxna som läser tillsammans med dem.</p>
-        <div class="hero-actions reveal reveal-3">
-          <a href="#kop" class="btn">Köp boken för <span class="js-price">179</span> kr <span class="arrow" aria-hidden="true">→</span></a>
-          <a href="#boken" class="btn-ghost">Läs om boken</a>
+        <div class="hero-kicker reveal">
+          <span class="pill strong">Bilderbok för barn 4–8 år</span>
+          <span class="pill">Handmålad i akvarell</span>
         </div>
-        <div class="hero-meta reveal reveal-3">
-          <div><b>Klammerhäftad</b>bilderbok</div>
-          <div><b>Swish & kort</b>betalning</div>
-          <div><b>Hela Sverige</b>leverans</div>
+        <h1 id="heroTitle" class="reveal d1">Allt det osagda finns <em>under ytan</em>.</h1>
+        <p class="hero-lede reveal d2">En bilderbok om känslor som inte alltid syns utanpå. <strong>Under Ytan</strong> handlar om osynliga svårigheter, stora känslor och att känna sig annorlunda – för barn som bär på något de inte alltid har ord för, och de vuxna som läser tillsammans med dem.</p>
+        <div class="reveal d3">
+          <p class="hero-price"><b><span class="js-price">179</span> kr</b><s class="js-was" hidden>179 kr</s><span>+ frakt 49 kr</span></p>
+          <div class="hero-buy">
+            <a href="#kop" class="btn" id="heroCta">Köp boken <span class="arrow" aria-hidden="true">→</span></a>
+            <a href="#boken" class="btn-ghost">Läs om boken</a>
+          </div>
         </div>
+        <ul class="hero-facts reveal d3" aria-label="Kort om boken">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span><b>Samtalsguide</b> ingår</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/></svg><span><b>Swish &amp; kort</b></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span><b>Hela Sverige</b>, 2–4 dagar</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg><span><b>Klammerhäftad</b> bilderbok</span></li>
+        </ul>
       </div>
 
-      <div class="hero-art reveal reveal-2">
+      <div class="hero-art reveal d2">
         <!-- 3D-bok: dra för att snurra, tryck för att förstora. Omslagen är urrätade foton av den tryckta boken. -->
         <div class="book-stage" id="bookStage" tabindex="0" role="img" aria-label="3D-bild av boken Under Ytan. Dra för att snurra, tryck eller Enter för att zooma in.">
           <div class="book" id="book3d">
-            <div class="face front"><img src="assets/book-front.jpg" alt="" draggable="false"><img class="jul-hat" src="assets/jul-luva.svg" alt="" draggable="false"><!-- JUL --></div>
-            <div class="face back"><img src="assets/book-back.jpg" alt="" draggable="false"></div>
+            <div class="face front"><img src="assets/book-front.jpg" alt="" draggable="false" fetchpriority="high"></div>
+            <div class="face back"><img src="assets/book-back.jpg" alt="" draggable="false" loading="lazy"></div>
             <div class="face spine"></div>
             <div class="face pages"></div>
             <div class="face top"></div>
@@ -646,25 +578,28 @@
       </div>
     </div>
 
-    <svg class="wave-divider" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 50 C 180 10, 360 10, 540 45 S 900 85, 1080 45 S 1320 10, 1440 35 V90 H0Z" fill="#15104F"/>
-    </svg>
+    <!-- Vågor som långsamt rör sig (står stilla om man valt minskade rörelser) -->
+    <div class="waves" aria-hidden="true">
+      <svg class="w1" viewBox="0 0 2880 100" preserveAspectRatio="none"><path d="M0 50 C 240 10, 480 10, 720 50 S 1200 90, 1440 50 S 1920 10, 2160 50 S 2640 90, 2880 50 V100 H0Z" fill="#A9B6FF"/></svg>
+      <svg class="w2" viewBox="0 0 2880 100" preserveAspectRatio="none"><path d="M0 62 C 180 32, 360 32, 540 60 S 900 92, 1080 64 S 1300 36, 1440 62 C 1620 32, 1800 32, 1980 60 S 2340 92, 2520 64 S 2740 36, 2880 62 V100 H0Z" fill="#5470FF"/></svg>
+      <svg class="w3" viewBox="0 0 2880 100" preserveAspectRatio="none"><path d="M0 74 C 360 54, 720 54, 1080 72 S 1800 94, 2160 74 S 2640 58, 2880 70 V100 H0Z" fill="#15104F"/></svg>
+    </div>
   </section>
 
   <!-- OM BOKEN -->
-  <section class="deep" id="boken">
+  <section class="deep" id="boken" aria-labelledby="bokenTitle">
     <div class="wrap">
       <div class="section-head reveal">
         <span class="eyebrow">Om boken</span>
-        <h2>Ett moln ingen annan <em>kan se</em></h2>
+        <h2 id="bokenTitle">Ett moln ingen annan <em>kan se</em></h2>
       </div>
 
       <div class="book-feature">
-        <figure class="page-card reveal reveal-1" style="margin:0;">
-          <img src="assets/book-back-500.jpg" srcset="assets/book-back-500.jpg 2x, assets/book-back-750.jpg 3x" width="250" height="327" alt="Baksidan av boken Under Ytan: en fyr på en ö vid havet och texten ”Lio känner allt lite extra. Ibland blir det för mycket, för högt och för svårt att välja, och ett åskmoln tar över. Ingen ser det. Men det finns där ändå. En bilderbok för barn som är lite annorlunda inuti, och för de vuxna som älskar dem. Med en guide för samtal hemma.”">
+        <figure class="page-card reveal d1">
+          <img src="assets/book-back-500.jpg" srcset="assets/book-back-500.jpg 500w, assets/book-back-750.jpg 750w" sizes="(min-width:900px) 250px, 62vw" width="250" height="327" loading="lazy" alt="Baksidan av boken Under Ytan: en fyr på en ö vid havet och texten ”Lio känner allt lite extra. Ibland blir det för mycket, för högt och för svårt att välja, och ett åskmoln tar över. Ingen ser det. Men det finns där ändå. En bilderbok för barn som är lite annorlunda inuti, och för de vuxna som älskar dem. Med en guide för samtal hemma.”">
           <figcaption>Baksidan av Under Ytan</figcaption>
         </figure>
-        <div class="reveal reveal-2">
+        <div class="reveal d2">
           <p class="story-quote">”Det finns saker som är lätta att se … Men vissa saker är osynliga.”</p>
           <p class="story-text">Lio bor på ön Tidvik och har en dag som alla andra, tills känslorna blir för stora för att rymmas. Då kommer åskmolnet. Det växer och växer, tills det är större än Lio själv.</p>
           <p class="story-text"><strong>Under Ytan</strong> är en bilderbok om stora känslor och osynliga svårigheter, och om att upptäcka att man kanske inte är så ensam som man tror.</p>
@@ -676,100 +611,74 @@
           </ul>
         </div>
       </div>
+
+      <div class="inside reveal">
+        <h3>Det här finns i boken</h3>
+        <p>En berättelse om osynliga svårigheter – till exempel autism och adhd – och stöd till er som läser.</p>
+        <ul class="inside-grid">
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-4.5 0-9 3.2-9 8 0 3.5 2.6 5.5 5 5.5 1.6 0 2-1 2-2 0-1.3 1-2 2.2-2H15c3.3 0 6-2 6-5 0-2.6-3.7-4.5-9-4.5z"/><circle cx="7.5" cy="10" r="1"/><circle cx="11" cy="7" r="1"/><circle cx="15.5" cy="7.5" r="1"/></svg></span><div><b>Handmålade akvareller</b><span>Varje bild är målad av Nathalie, med akvarell och penna.</span></div></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><div><b>Samtalsguide</b><span>Frågor att prata om tillsammans efter läsningen.</span></div></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><div><b>Text till vårdnadshavare</b><span>För de vuxna som läser boken med barnet.</span></div></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5l4 4L8 20H4v-4z"/><path d="M13.5 6.5l4 4"/></svg></span><div><b>Ritsidor</b><span>Sist i boken finns sidor att rita på.</span></div></li>
+        </ul>
+        <dl class="facts">
+          <div><dt>Ålder</dt><dd>4–8 år, passar även yngre och äldre</dd></div>
+          <div><dt>Format</dt><dd>Klammerhäftad, 2026</dd></div>
+          <div><dt>Språk</dt><dd>Svenska</dd></div>
+          <div><dt>Författare</dt><dd>Nathalie Eriksson och Simon Jonhed</dd></div>
+          <div><dt>Illustratör</dt><dd>Nathalie Eriksson</dd></div>
+          <div><dt>ISBN</dt><dd>978-91-535-1773-3</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+  <svg class="wave-edge" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true" style="background:var(--paper)"><path d="M0 0 H1440 V18 C 1200 46, 960 46, 720 22 S 240 0, 0 24Z" fill="#0D0A36"/></svg>
+
+  <!-- FÖR VEM -->
+  <section class="audience" aria-labelledby="audTitle">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <span class="eyebrow">För vem?</span>
+        <h2 id="audTitle">För barn – och för alla <em>runt omkring dem</em></h2>
+      </div>
+      <ul class="aud-grid">
+        <li class="aud-card reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M2.5 20c0-3.3 2.5-6 5.5-6s5.5 2.7 5.5 6M13.5 20c.3-2.6 1.8-4.5 3.5-4.5s3.3 1.9 3.5 4.5"/></svg></span><h3>Föräldrar</h3><p>Läs tillsammans och hitta ord för det som är svårt att säga.</p></li>
+        <li class="aud-card reveal d1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 4l9 6.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg></span><h3>Förskolor</h3><p>Prata om känslor och olikheter i barngruppen.</p></li>
+        <li class="aud-card reveal d2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M8 19V5M12.5 19l-1.5-14M16 19V7h4v12M3 19h18"/></svg></span><h3>Bibliotek</h3><p>En bilderbok som gör det osynliga synligt.</p></li>
+        <li class="aud-card reveal d3"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/><path d="M12 10v4M10 12h4"/></svg></span><h3>Vården</h3><p>Ett stöd i samtal med barn om det som inte syns.</p></li>
+      </ul>
+      <p class="age-note reveal">Gjord för barn <b>4–8 år</b> – men passar även yngre och äldre.</p>
     </div>
   </section>
 
-  <!-- OM OSS -->
-  <section id="om-oss">
+  <!-- BUDSKAP -->
+  <section class="message" aria-label="Varför vi gör det här">
     <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">Om oss</span>
-        <h2>Två elever, ett UF-företag och en idé <em>som fastnade</em></h2>
-        <p>Tidvatten UF drivs av oss två under läsåret. Idén till Lio bygger på Nathalies egna erfarenheter, och på hur sällan barnböcker pratar om känslor och svårigheter som andra inte kan se.</p>
-      </div>
-
-      <div class="about-grid">
-        <div class="team-card reveal reveal-1">
-          <div class="team-top">
-            <img class="avatar" src="assets/simon.jpg?v=2" alt="Porträtt av Simon Jonhed" width="72" height="72">
-            <div>
-              <div class="role">VD &amp; ekonomiansvarig</div>
-              <h3>Simon Jonhed</h3>
-            </div>
-          </div>
-          <p>Har skrivit texten till Under Ytan tillsammans med Nathalie och ser till att företaget och siffrorna håller ihop.</p>
-          <details class="contact-reveal bio-reveal">
-            <summary>Läs mer om mig</summary>
-            <div class="bio">
-              <p>Jag har inga egna erfarenheter av det boken handlar om. Men när Nathalie berättade om idén och om Tidvatten blev jag nyfiken, och sedan dess har jag brunnit för det här lika mycket som hon.</p>
-              <p>Jag tror att man inte behöver ha varit med om något själv för att vilja förstå det och göra plats för det.</p>
-              <p>Det är därför jag är med. Jag ser till att företaget och siffrorna håller ihop, så att vår bok kan nå fram. 🌊</p>
-            </div>
-          </details>
-          <details class="contact-reveal">
-            <summary>Visa kontaktuppgifter</summary>
-            <div class="contact-info">
-              <a href="tel:0793406248"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h3l2 5-2 1a9 9 0 0 0 5 5l1-2 5 2v3a2 2 0 0 1-2 2A14 14 0 0 1 4 6a2 2 0 0 1 2-2z"/></svg> 079-340 62 48</a>
-              <a href="mailto:simonjonhed@gmail.com"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="14" height="12" rx="2"/><path d="M3 5l7 6 7-6"/></svg> simonjonhed@gmail.com</a>
-            </div>
-          </details>
-        </div>
-        <div class="team-card reveal reveal-2">
-          <div class="team-top">
-            <img class="avatar" src="assets/nathalie.jpg" alt="Porträtt av Nathalie Eriksson" width="72" height="72">
-            <div>
-              <div class="role">Produktionschef &amp; marknads&shy;förings&shy;ansvarig</div>
-              <h3>Nathalie Eriksson</h3>
-            </div>
-          </div>
-          <p>Har skrivit Under Ytan tillsammans med Simon och målat varje bild i boken, med akvarell och penna.</p>
-          <details class="contact-reveal bio-reveal">
-            <summary>Läs mer om mig</summary>
-            <div class="bio">
-              <p>Det fanns en flicka som de flesta inte såg, för det som gjorde ont syntes aldrig utanpå. Den flickan var jag. Jag lärde mig tidigt att bära det tyst. Många sa att jag var jobbig, men ingen frågade hur det kändes.</p>
-              <p>Jag önskar att den här boken hade funnits då. Därför har jag gjort den. Under Ytan bygger på mina egna erfarenheter, och jag har målat varje sida själv, med akvarell och penna. Varje bild tog flera timmar, och det var värt varenda en.</p>
-              <p class="bio-end">Det här är vår bok till den lilla versionen av mig, och till alla som någon gång känt sig för mycket. 🌊</p>
-            </div>
-          </details>
-          <details class="contact-reveal">
-            <summary>Visa kontaktuppgifter</summary>
-            <div class="contact-info">
-              <a href="tel:0703852532"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h3l2 5-2 1a9 9 0 0 0 5 5l1-2 5 2v3a2 2 0 0 1-2 2A14 14 0 0 1 4 6a2 2 0 0 1 2-2z"/></svg> 070-385 25 32</a>
-              <a href="mailto:galaxennathalie@gmail.com"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="14" height="12" rx="2"/><path d="M3 5l7 6 7-6"/></svg> galaxennathalie@gmail.com</a>
-            </div>
-          </details>
-        </div>
-
-        <div class="mission reveal">
-          <img src="assets/logo-mark.png" alt="" aria-hidden="true">
-          <p><span>Varför vi gör det här</span>Osynliga svårigheter och stora känslor är svåra att sätta ord på, särskilt för barn. Med Lio vill vi ge barn, föräldrar och pedagoger ett sätt att prata om det som inte syns, utan att behöva förklara allt själva.</p>
-        </div>
-
-        <p class="company-contact reveal">Vill du komma i kontakt med företaget? Mejla <a href="mailto:tidvattenuf.info@gmail.com">tidvattenuf.info@gmail.com</a></p>
-      </div>
+      <div class="lio-wrap reveal"><img src="assets/lio-thundercloud.png" alt="Lio med ett mörkt åskmoln över huvudet, målad i akvarell" width="175" height="235" loading="lazy"></div>
+      <span class="eyebrow reveal" style="justify-content:center">Varför vi gör det här</span>
+      <blockquote class="reveal d1">Det som är jobbigt syns inte alltid <em>utanpå</em>.</blockquote>
+      <p class="reveal d2">Osynliga svårigheter och stora känslor är svåra att sätta ord på, särskilt för barn. Med Lio vill vi ge barn, föräldrar och pedagoger ett sätt att prata om det som inte syns, utan att behöva förklara allt själva.</p>
     </div>
   </section>
 
   <!-- KÖP BOKEN -->
-  <section class="buy" id="kop">
+  <section class="buy" id="kop" aria-labelledby="kopTitle">
     <div class="wrap">
       <div class="section-head reveal">
         <span class="eyebrow">Köp boken</span>
-        <h2>Ta hem <em>Lio</em></h2>
+        <h2 id="kopTitle">Ta hem <em>Lio</em></h2>
         <p>Fyll i formuläret och betala direkt med Swish eller kort. Boken skickas inom 1–2 dagar efter att betalningen är mottagen, och leveranstiden är 2–4 dagar.</p>
-        <!-- JUL: julklappsbudskap -->
-        <p class="jul-gift"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11.5" rx="1.5"/><path d="M2.5 9h19M12 9v11.5"/><path d="M12 9c-1.5-3.5-5.5-4.5-6-2s3.5 2 6 2c2.5 0 6.5.5 6-2s-4.5-1.5-6 2"/></svg><span><b>Den perfekta julklappen.</b> En bok att läsa tillsammans under julen – och att prata om efteråt.</span></p>
       </div>
 
-      <ol class="steps reveal reveal-1">
+      <ol class="steps reveal">
         <li><div><b>Beställ</b>Fyll i formuläret nedan.</div></li>
         <li><div><b>Betala</b>Kontrollera beställningen i kassan och betala med Swish eller kort.</div></li>
         <li><div><b>Läs tillsammans</b>Boken skickas inom 1–2 dagar efter betalning och är hos dig inom 2–4 dagar.</div></li>
       </ol>
 
       <div class="buy-grid">
-        <aside class="book-card reveal reveal-1">
-          <div class="book-card-art"><span class="jul-lio"><img src="assets/book-front-340.jpg" srcset="assets/book-front-340.jpg 2x, assets/book-front-510.jpg 3x" alt="Framsidan av boken Under Ytan: Lio fiskar från en segelbåt på havet" width="170" height="222"><img class="jul-hat" src="assets/jul-luva.svg" alt=""></span><!-- JUL: span.jul-lio + luvan --></div>
+        <aside class="book-card reveal" aria-label="Boken Under Ytan">
+          <div class="book-card-art"><img src="assets/book-front-340.jpg" srcset="assets/book-front-340.jpg 340w, assets/book-front-510.jpg 510w" sizes="150px" alt="Framsidan av boken Under Ytan: Lio fiskar från en segelbåt på havet" width="150" height="196" loading="lazy"></div>
           <div class="book-card-body">
             <p class="title">Under Ytan</p>
             <p class="byline">Nathalie Eriksson och Simon Jonhed</p>
@@ -780,10 +689,10 @@
             </div>
             <p class="sale-note" id="saleNote" hidden></p>
             <ul class="book-facts">
-              <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10l4 4 8-8"/></svg> Bilderbok med en guide för samtal hemma</li>
-              <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10l4 4 8-8"/></svg> Skriven för barn, gärna tillsammans med en vuxen</li>
-              <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10l4 4 8-8"/></svg> Betala med Swish eller kort</li>
-              <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10l4 4 8-8"/></svg> Leveranstid 2–4 dagar, i hela Sverige</li>
+              <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg> Bilderbok med en guide för samtal hemma</li>
+              <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg> Skriven för barn, gärna tillsammans med en vuxen</li>
+              <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg> Betala med Swish eller kort</li>
+              <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg> Leveranstid 2–4 dagar, i hela Sverige</li>
             </ul>
 
             <dl class="book-details">
@@ -801,20 +710,10 @@
               <b>49 kr</b>
             </div>
             <p class="shipping-note">Leveranstid 2–4 dagar. Samma frakt oavsett hur många böcker du beställer.</p>
-
-            <div class="reviews-box">
-              <p class="reviews-title">Vad tycker våra kunder?</p>
-              <!-- TrustBox widget - Review Collector (gratisplanen: knapp för att lämna omdöme) -->
-              <div class="trustpilot-widget" data-locale="sv-SE" data-template-id="56278e9abfbbba0bdcd568bc" data-businessunit-id="6ad1dc7ac306c18a13303e62" data-style-height="52px" data-style-width="100%" data-token="8278bb29-43fd-4e08-aaea-13d17f104866">
-                <a href="https://se.trustpilot.com/review/tidvattenuf.se" target="_blank" rel="noopener">Trustpilot</a>
-              </div>
-              <!-- End TrustBox widget -->
-              <a class="reviews-link" href="https://se.trustpilot.com/review/tidvattenuf.se" target="_blank" rel="noopener">Läs omdömen på Trustpilot <span aria-hidden="true">→</span></a>
-            </div>
           </div>
         </aside>
 
-        <form class="order-form reveal reveal-2" id="orderForm">
+        <form class="order-form reveal d1" id="orderForm">
           <h3>Din beställning</h3>
           <p>Fyll i dina uppgifter och välj antal. I nästa steg ser du en sammanfattning av din beställning och väljer hur du vill betala.</p>
 
@@ -862,6 +761,7 @@
 
           <button type="submit" class="btn form-submit" id="submitBtn">Gå till kassan <span class="arrow" aria-hidden="true">→</span></button>
           <p class="form-fineprint">Du ser hela beställningen innan du betalar med <b>Swish</b> eller <b>kort</b>.</p>
+          <div class="pay-logos" aria-hidden="true"><img src="assets/pay-swish.png" alt="" width="19" height="26"><img src="assets/pay-mastercard.png" alt="" width="46" height="26"></div>
 
           <div class="form-error" id="formError" role="alert"></div>
         </form>
@@ -869,13 +769,168 @@
     </div>
   </section>
 
+  <!-- OMDÖMEN (Trustpilot) -->
+  <section class="reviews" id="omdomen" aria-labelledby="revTitle">
+    <div class="wrap">
+      <div class="card reveal">
+        <span class="eyebrow">Omdömen</span>
+        <h2 id="revTitle">Vad tycker våra kunder?</h2>
+        <p>Har du läst Under Ytan? Berätta gärna vad du tyckte – det betyder mycket för ett litet UF-företag.</p>
+        <!-- TrustBox widget - Review Collector (gratisplanen: knapp för att lämna omdöme) -->
+        <div class="trustpilot-widget" data-locale="sv-SE" data-template-id="56278e9abfbbba0bdcd568bc" data-businessunit-id="6ad1dc7ac306c18a13303e62" data-style-height="52px" data-style-width="100%" data-token="8278bb29-43fd-4e08-aaea-13d17f104866">
+          <a href="https://se.trustpilot.com/review/tidvattenuf.se" target="_blank" rel="noopener">Trustpilot</a>
+        </div>
+        <!-- End TrustBox widget -->
+        <a class="reviews-link" href="https://se.trustpilot.com/review/tidvattenuf.se" target="_blank" rel="noopener">Läs omdömen på Trustpilot <span aria-hidden="true">→</span><span class="sr-only"> (öppnas i ny flik)</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FÖR VERKSAMHETER -->
+  <section class="org" id="verksamheter" aria-labelledby="orgTitle">
+    <div class="wrap">
+      <div class="org-card reveal">
+        <div>
+          <span class="eyebrow">För verksamheter</span>
+          <h2 id="orgTitle" style="font-size:clamp(1.8rem, 6vw, 2.8rem); font-weight:500; letter-spacing:-0.03em; line-height:1.1;">För förskolor, bibliotek <em style="font-style:italic; font-weight:400; color:var(--tide);">och vården</em></h2>
+          <ul class="org-list">
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg><span>En bilderbok att läsa högt och prata kring – om känslor, olikheter och det som inte syns.</span></li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg><span>Sist i boken finns en samtalsguide, en text till vårdnadshavare och ritsidor.</span></li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg><span>Gjord för barn 4–8 år, men passar även yngre och äldre.</span></li>
+          </ul>
+        </div>
+        <div class="org-cta">
+          <b>Vill ni beställa flera exemplar?</b>
+          <p>Hör av er så ordnar vi en större beställning till er verksamhet.</p>
+          <a class="mail" href="mailto:tidvattenuf.info@gmail.com?subject=Beställning%20till%20verksamhet%20–%20Under%20Ytan">tidvattenuf.info@gmail.com</a>
+          <a class="btn btn-light" href="mailto:tidvattenuf.info@gmail.com?subject=Beställning%20till%20verksamhet%20–%20Under%20Ytan">Mejla oss <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OM OSS -->
+  <section id="om-oss" aria-labelledby="omossTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Om oss</span>
+        <h2 id="omossTitle">Två elever, ett UF-företag och en idé <em>som fastnade</em></h2>
+        <p>Tidvatten UF drivs av oss två under läsåret på Affärsgymnasiet i Örebro. Idén till Lio bygger på Nathalies egna erfarenheter, och på hur sällan barnböcker pratar om känslor och svårigheter som andra inte kan se.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="team-card reveal">
+          <div class="team-top">
+            <img class="avatar" src="assets/simon.jpg?v=2" alt="Porträtt av Simon Jonhed" width="84" height="84" loading="lazy">
+            <div>
+              <div class="role">VD &amp; ekonomiansvarig</div>
+              <h3>Simon Jonhed</h3>
+            </div>
+          </div>
+          <p>Har skrivit texten till Under Ytan tillsammans med Nathalie och ser till att företaget och siffrorna håller ihop.</p>
+          <details class="contact-reveal bio-reveal">
+            <summary>Läs mer om mig</summary>
+            <div class="bio">
+              <p>Jag har inga egna erfarenheter av det boken handlar om. Men när Nathalie berättade om idén och om Tidvatten blev jag nyfiken, och sedan dess har jag brunnit för det här lika mycket som hon.</p>
+              <p>Jag tror att man inte behöver ha varit med om något själv för att vilja förstå det och göra plats för det.</p>
+              <p>Det är därför jag är med. Jag ser till att företaget och siffrorna håller ihop, så att vår bok kan nå fram. 🌊</p>
+            </div>
+          </details>
+          <details class="contact-reveal">
+            <summary>Visa kontaktuppgifter</summary>
+            <div class="contact-info">
+              <a href="tel:0793406248"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4h3l2 5-2 1a9 9 0 0 0 5 5l1-2 5 2v3a2 2 0 0 1-2 2A14 14 0 0 1 4 6a2 2 0 0 1 2-2z"/></svg> 079-340 62 48</a>
+              <a href="mailto:simonjonhed@gmail.com"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2"/><path d="M3 5l7 6 7-6"/></svg> simonjonhed@gmail.com</a>
+            </div>
+          </details>
+        </div>
+        <div class="team-card reveal d1">
+          <div class="team-top">
+            <img class="avatar" src="assets/nathalie.jpg" alt="Porträtt av Nathalie Eriksson" width="84" height="84" loading="lazy">
+            <div>
+              <div class="role">Illustratör &amp; marknads&shy;föring</div>
+              <h3>Nathalie Eriksson</h3>
+            </div>
+          </div>
+          <p>Har skrivit Under Ytan tillsammans med Simon och målat varje bild i boken, med akvarell och penna.</p>
+          <details class="contact-reveal bio-reveal">
+            <summary>Läs mer om mig</summary>
+            <div class="bio">
+              <p>Det fanns en flicka som de flesta inte såg, för det som gjorde ont syntes aldrig utanpå. Den flickan var jag. Jag lärde mig tidigt att bära det tyst. Många sa att jag var jobbig, men ingen frågade hur det kändes.</p>
+              <p>Jag önskar att den här boken hade funnits då. Därför har jag gjort den. Under Ytan bygger på mina egna erfarenheter, och jag har målat varje sida själv, med akvarell och penna. Varje bild tog flera timmar, och det var värt varenda en.</p>
+              <p class="bio-end">Det här är vår bok till den lilla versionen av mig, och till alla som någon gång känt sig för mycket. 🌊</p>
+            </div>
+          </details>
+          <details class="contact-reveal">
+            <summary>Visa kontaktuppgifter</summary>
+            <div class="contact-info">
+              <a href="tel:0703852532"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4h3l2 5-2 1a9 9 0 0 0 5 5l1-2 5 2v3a2 2 0 0 1-2 2A14 14 0 0 1 4 6a2 2 0 0 1 2-2z"/></svg> 070-385 25 32</a>
+              <a href="mailto:galaxennathalie@gmail.com"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2"/><path d="M3 5l7 6 7-6"/></svg> galaxennathalie@gmail.com</a>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VANLIGA FRÅGOR -->
+  <section class="faq" id="fragor" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <span class="eyebrow">Vanliga frågor</span>
+        <h2 id="faqTitle">Bra att <em>veta</em></h2>
+      </div>
+      <div class="faq-list reveal">
+        <details>
+          <summary>Vilken ålder passar boken för?</summary>
+          <div class="a">Under Ytan är gjord för barn i åldern 4–8 år, men passar även yngre och äldre. Den är skriven för att läsas tillsammans med en vuxen.</div>
+        </details>
+        <details>
+          <summary>Vad finns i boken förutom berättelsen?</summary>
+          <div class="a">Sist i boken finns en samtalsguide, en text till vårdnadshavare och ritsidor. Alla bilder är handmålade i akvarell av Nathalie.</div>
+        </details>
+        <details>
+          <summary>Hur betalar jag?</summary>
+          <div class="a">Med Swish eller kort. Du fyller i dina uppgifter och antal, ser hela beställningen i kassan och betalar sedan. Kortbetalningen sker säkert via Stripe.</div>
+        </details>
+        <details>
+          <summary>Vad kostar frakten och när kommer boken?</summary>
+          <div class="a">Frakten kostar 49 kr, oavsett hur många böcker du beställer. Boken skickas inom 1–2 dagar efter att betalningen har kommit in, och leveranstiden är 2–4 dagar. Vi skickar i hela Sverige.</div>
+        </details>
+        <details>
+          <summary>Kan jag beställa fler än 4 böcker?</summary>
+          <div class="a">Ja! Mejla <a href="mailto:tidvattenuf.info@gmail.com?subject=Större%20beställning%20av%20Under%20Ytan">tidvattenuf.info@gmail.com</a> så ordnar vi en större beställning – till exempel till en förskola, skola eller ett bibliotek.</div>
+        </details>
+        <details>
+          <summary>Får jag en bekräftelse på min beställning?</summary>
+          <div class="a">Ja, en bekräftelse skickas till din e-post. Ser du den inte – kolla skräpposten.</div>
+        </details>
+        <details>
+          <summary>Vilka står bakom boken?</summary>
+          <div class="a">Simon Jonhed och Nathalie Eriksson, som driver UF-företaget Tidvatten UF på Affärsgymnasiet i Örebro. <a href="#om-oss">Läs mer om oss</a>.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAKT -->
+  <section class="contact" id="kontakt" aria-labelledby="kontaktTitle">
+    <div class="wrap">
+      <div class="section-head center reveal" style="margin-bottom:0">
+        <span class="eyebrow">Kontakt</span>
+        <h2 id="kontaktTitle">Hör gärna av <em>dig</em></h2>
+        <p>Frågor om boken, en större beställning eller något annat? Mejla oss.</p>
+        <a class="big-mail" href="mailto:tidvattenuf.info@gmail.com">tidvattenuf.info@gmail.com</a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <img src="assets/logo.png" alt="Tidvatten UF" class="footer-logo">
+        <img src="assets/logo-240.png" alt="Tidvatten UF" class="footer-logo" width="86" height="88" loading="lazy">
         <p class="foot-note">Ett UF-företag som ger ut bilderboken Under Ytan, om känslor och svårigheter man inte alltid kan se.</p>
       </div>
       <div class="foot-cols">
@@ -883,19 +938,21 @@
           <h4>Sidan</h4>
           <ul>
             <li><a href="#boken">Om boken</a></li>
-            <li><a href="#om-oss">Om oss</a></li>
             <li><a href="#kop">Köp boken</a></li>
+            <li><a href="#verksamheter">För verksamheter</a></li>
+            <li><a href="#om-oss">Om oss</a></li>
+            <li><a href="#fragor">Vanliga frågor</a></li>
           </ul>
         </div>
         <div>
           <h4>Kontakt</h4>
           <ul>
             <li><a href="mailto:tidvattenuf.info@gmail.com">tidvattenuf.info@gmail.com</a></li>
+            <li><a href="https://se.trustpilot.com/review/tidvattenuf.se" target="_blank" rel="noopener">Trustpilot<span class="sr-only"> (öppnas i ny flik)</span></a></li>
           </ul>
         </div>
       </div>
     </div>
-    <p class="jul-greeting"><span aria-hidden="true">✦</span> God jul och gott nytt år önskar Simon&nbsp;&amp;&nbsp;Nathalie <span aria-hidden="true">✦</span></p><!-- JUL -->
     <div class="foot-bottom">
       <span>© <span id="year">2026</span> Tidvatten UF</span>
       <span>Ett företag inom Ung Företagsamhet</span>
@@ -903,14 +960,19 @@
   </div>
 </footer>
 
+<!-- Köpknapp som följer med när man scrollar (bara mobil) -->
+<div class="buybar" id="buyBar" aria-hidden="true">
+  <div class="t"><b>Under Ytan</b><span><span class="js-price">179</span> kr + frakt</span></div>
+  <a href="#kop" class="btn" tabindex="-1">Köp boken</a>
+</div>
+
 <!-- Priser, julrea, Swish och EmailJS – samma fil används av kassa.html och tack.html -->
-<script src="assets/butik.js?v=1"></script>
+<script src="assets/butik.js?v=2"></script>
 <script>
-  /* ---------- nav scroll state ---------- */
+  /* ---------- sidhuvud ---------- */
   const header = document.getElementById('siteHeader');
 
   /* ---------- julrea: texterna på sidan (priser och datum finns i assets/butik.js) ---------- */
-
   (function applySale(){
     const promoBar = document.getElementById('promoBar');
     const setPromo = (long, short, cta) => {
@@ -941,6 +1003,7 @@
                  `<b>Julrea ${JULREA.price}&nbsp;kr</b> t.o.m.&nbsp;24/12`, 'Beställ nu');
       }
       document.querySelectorAll('.js-price').forEach(el => el.textContent = JULREA.price);
+      document.querySelectorAll('.js-was').forEach(el => { el.textContent = `${ORDINARY_PRICE} kr`; el.hidden = false; });
       document.getElementById('priceSticker').innerHTML = `<small>Julpris</small><b>${JULREA.price} kr</b><s>${ORDINARY_PRICE} kr</s>`;
       document.getElementById('priceAmount').textContent = `${JULREA.price} kr`;
       document.getElementById('priceWas').hidden = false;
@@ -958,17 +1021,17 @@
   onScroll();
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  /* ---------- mobile menu ---------- */
+  /* ---------- mobilmeny ---------- */
   const navToggle = document.getElementById('navToggle');
   const mobilePanel = document.getElementById('mobilePanel');
   const mobileOverlay = document.getElementById('mobileOverlay');
   const mobileClose = document.getElementById('mobileClose');
-  function openMenu(){ mobilePanel.classList.add('open'); mobileOverlay.classList.add('open'); navToggle.setAttribute('aria-expanded','true'); }
-  function closeMenu(){ mobilePanel.classList.remove('open'); mobileOverlay.classList.remove('open'); navToggle.setAttribute('aria-expanded','false'); }
+  function openMenu(){ mobilePanel.classList.add('open'); mobileOverlay.classList.add('open'); navToggle.setAttribute('aria-expanded','true'); mobileClose.focus(); }
+  function closeMenu(){ if (!mobilePanel.classList.contains('open')) return; mobilePanel.classList.remove('open'); mobileOverlay.classList.remove('open'); navToggle.setAttribute('aria-expanded','false'); navToggle.focus(); }
   navToggle.addEventListener('click', openMenu);
   mobileClose.addEventListener('click', closeMenu);
   mobileOverlay.addEventListener('click', closeMenu);
-  mobilePanel.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+  mobilePanel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { mobilePanel.classList.remove('open'); mobileOverlay.classList.remove('open'); navToggle.setAttribute('aria-expanded','false'); }));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
 
   /* ---------- 3D-bok: dra för att snurra, klicka för att vända ---------- */
@@ -1010,7 +1073,6 @@
     function openZoom(){
       if (zoomed) return; zoomed = true; lastFocus = document.activeElement;
       stage.parentNode.insertBefore(placeholder, stage); panel.appendChild(stage);
-      // Esc finns bara på datorer med tangentbord
       hint.innerHTML = '↻ <b>Dra</b> för att snurra · <b>tryck</b> för att vända · <b>tryck utanför</b>' + (matchMedia('(hover: none)').matches ? '' : ' eller <b>Esc</b>') + ' för att zooma ut';
       stage.setAttribute('aria-label', '3D-bild av boken Under Ytan. Dra för att snurra, tryck eller Enter för att vända.');
       modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false'); document.body.classList.add('modal-open');
@@ -1027,12 +1089,10 @@
     closeBtn.addEventListener('click', closeZoom);
     modal.querySelector('[data-close]').addEventListener('click', closeZoom);
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && zoomed) closeZoom(); });
-    // Tryck på boken: förstora (eller vänd om den redan är förstorad). Tryck bredvid boken i förstorat läge: stäng.
     const tap = (onBook = true) => { if (!zoomed) openZoom(); else if (onBook) flip(); else closeZoom(); };
-
     const end = (isCancel) => { if (!dragging) return; dragging = false; if (!isCancel && moved < 6) tap(downOnBook); };
     stage.addEventListener('pointerup', () => end(false));
-    stage.addEventListener('pointercancel', () => end(true)); // t.ex. när mobilen scrollar sidan istället
+    stage.addEventListener('pointercancel', () => end(true));
     stage.addEventListener('keydown', e => {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(); }
       else if (e.key === 'ArrowLeft')  { e.preventDefault(); touched = true; target = (target ?? ry) - 25; }
@@ -1043,19 +1103,24 @@
     requestAnimationFrame(loop);
   })();
 
-  /* ---------- scroll reveal ---------- */
-  const revealEls = document.querySelectorAll('.reveal');
+  /* ---------- scroll-animationer ---------- */
   const io = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('in-view');
-        io.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
-  revealEls.forEach(el => io.observe(el));
-  // Hero elements animate immediately on load
+    entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('in-view'); io.unobserve(entry.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   document.querySelectorAll('.hero .reveal').forEach(el => setTimeout(() => el.classList.add('in-view'), 60));
+
+  /* ---------- köpknappen i mobilen: syns när hero-knappen är borta och köpdelen inte syns ---------- */
+  (function(){
+    const bar = document.getElementById('buyBar'), heroCta = document.getElementById('heroCta'), kop = document.getElementById('kop'), foot = document.querySelector('footer');
+    const seen = new Map();
+    const update = () => {
+      const show = !seen.get(heroCta) && !seen.get(kop) && !seen.get(foot) && seen.has(heroCta);
+      bar.classList.toggle('show', show);
+    };
+    const o = new IntersectionObserver(es => { es.forEach(e => seen.set(e.target, e.isIntersecting)); update(); }, { threshold: 0 });
+    [heroCta, kop, foot].forEach(el => o.observe(el));
+  })();
 </script>
 
 <!-- TrustBox script -->
@@ -1109,71 +1174,5 @@
     location.href = 'kassa.html';
   });
 </script>
-
-<!-- =====================================================================
-     JUL 2026 – snöfall. Ta bort hela det här blocket efter jul.
-     ===================================================================== -->
-<script>
-(function julSnow(){
-  // Ingen snö för den som vill slippa rörelser
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  const canvas = document.createElement('canvas');
-  canvas.id = 'julSnow';
-  canvas.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(canvas);
-  const ctx = canvas.getContext('2d');
-  const DPR = Math.min(window.devicePixelRatio || 1, 2);
-  let W = 0, H = 0, flakes = [], running = true, last = performance.now();
-
-  function resize(){
-    W = window.innerWidth; H = window.innerHeight;
-    canvas.width = W * DPR; canvas.height = H * DPR;
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    // Lagom glest: färre flingor i mobilen
-    const want = Math.max(16, Math.min(46, Math.round(W / 32)));
-    while (flakes.length < want) flakes.push(makeFlake(true));
-    flakes.length = want;
-  }
-  function makeFlake(anywhere){
-    return {
-      x: Math.random() * W,
-      y: anywhere ? Math.random() * H : -6,
-      r: 1.2 + Math.random() * 2.2,              // radie i px
-      vy: 18 + Math.random() * 32,               // fallhastighet, px/sekund
-      sway: 10 + Math.random() * 18,             // hur mycket den vajar i sidled
-      phase: Math.random() * Math.PI * 2,
-      speed: 0.4 + Math.random() * 0.8
-    };
-  }
-  function draw(now){
-    if (!running) return;
-    const dt = Math.min((now - last) / 1000, 0.05); last = now;
-    ctx.clearRect(0, 0, W, H);
-    for (const f of flakes) {
-      f.y += f.vy * dt;
-      f.phase += f.speed * dt;
-      const x = f.x + Math.sin(f.phase) * f.sway;
-      if (f.y > H + 6) Object.assign(f, makeFlake(false));
-      // Ljusblå ring + vit kärna: syns både på den ljusa och den mörkblå bakgrunden
-      ctx.beginPath(); ctx.arc(x, f.y, f.r + 1.1, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(169,182,255,0.18)'; ctx.fill();
-      ctx.beginPath(); ctx.arc(x, f.y, f.r, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.fill();
-    }
-    requestAnimationFrame(draw);
-  }
-  // Pausa när fliken inte syns – sparar batteri i mobilen
-  document.addEventListener('visibilitychange', () => {
-    running = !document.hidden;
-    if (running) { last = performance.now(); requestAnimationFrame(draw); }
-  });
-  window.addEventListener('resize', resize, {passive:true});
-  resize();
-  requestAnimationFrame(draw);
-})();
-</script>
-<!-- JUL 2026 – SLUT -->
-
 </body>
 </html>
