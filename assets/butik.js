@@ -42,8 +42,8 @@ const ON_SALE = SALE_PHASE === 'sale';
 const BOOK_PRICE = ON_SALE ? JULREA.price : ORDINARY_PRICE; // kr per exemplar
 const STRIPE_LINKS = ON_SALE ? JULREA.links : ORDINARY_LINKS;
 
-/* ---------- kassan (Cloudflare Worker på tidvattenuf.se/api) ---------- */
-const SHOP_API = 'https://tidvattenuf.se/api';
+/* ---------- kassan (Cloudflare Worker, koden finns i worker/) ---------- */
+const SHOP_API = 'https://tidvatten-kassa.tidvattenuf.workers.dev/api';
 
 /* ---------- EmailJS ---------- */
 const EMAILJS_PUBLIC_KEY        = "KX1R0STP3L0FGNCl8";

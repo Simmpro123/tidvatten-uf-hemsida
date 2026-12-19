@@ -1,5 +1,5 @@
 /* =====================================================================
-   Tidvatten UF – kassan. Cloudflare Worker som svarar på https://tidvattenuf.se/api/*
+   Tidvatten UF – kassan. Cloudflare Worker som svarar på https://tidvatten-kassa.tidvattenuf.workers.dev/api/*
 
    POST /api/checkout        skapar en kortbetalning hos Stripe och svarar med adressen dit kunden skickas
    GET  /api/order?session_id=…  tack-sidan hämtar vad kunden köpt (bara om det är betalt)
@@ -34,8 +34,12 @@ function bookPrice() {
 
 class PublicError extends Error { constructor(status, message) { super(message); this.status = status; this.publicMessage = message; } }
 
+// Hemligheterna rensas från osynliga tecken (BOM, radbrytningar) som kan följa med när de klistras in
+const cleanSecrets = env => Object.fromEntries(Object.entries(env).map(([k, v]) => [k, typeof v === 'string' ? v.replace(/^﻿/, '').trim() : v]));
+
 export default {
-  async fetch(req, env) {
+  async fetch(req, rawEnv) {
+    const env = cleanSecrets(rawEnv);
     const url = new URL(req.url);
     const origin = req.headers.get('Origin') || '';
     const cors = ALLOWED_ORIGINS.includes(origin) ? { 'Access-Control-Allow-Origin': origin, 'Vary': 'Origin' } : {};
