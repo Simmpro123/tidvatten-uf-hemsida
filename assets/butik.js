@@ -45,17 +45,6 @@ const STRIPE_LINKS = ON_SALE ? JULREA.links : ORDINARY_LINKS;
 /* ---------- kassan (Cloudflare Worker, koden finns i worker/) ---------- */
 const SHOP_API = 'https://tidvatten-kassa.tidvattenuf.workers.dev/api';
 
-/* ---------- testköp med kort (0 kr): öppna sidan med ?test=KOD, stäng av med ?test=av ----------
-   Koden kontrolleras av kassan på Cloudflare (hemligheten TEST_CODE) – fel kod ger aldrig 0 kr. */
-const TEST_CODE = (() => {
-  try {
-    const q = new URLSearchParams(location.search).get('test');
-    if (q === 'av') { sessionStorage.removeItem('tidvatten-test'); return ''; }
-    if (q) sessionStorage.setItem('tidvatten-test', q);
-    return sessionStorage.getItem('tidvatten-test') || '';
-  } catch { return ''; }
-})();
-
 /* ---------- EmailJS ---------- */
 const EMAILJS_PUBLIC_KEY        = "KX1R0STP3L0FGNCl8";
 const EMAILJS_SERVICE_ID        = "service_p8eapmy";
