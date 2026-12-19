@@ -363,6 +363,12 @@
   .org-list{list-style:none; margin:16px 0 0; padding:0; display:grid; gap:10px;}
   .org-list li{display:flex; gap:10px; color:var(--ink-soft);}
   .org-list svg{flex:none; width:18px; height:18px; margin-top:4px; color:var(--tide);}
+  .libraries{margin-top:24px; padding:18px; border-radius:var(--radius-sm); background:var(--shell-pale); border:1px solid rgba(84,112,255,0.18);}
+  .libraries p{color:var(--ink-soft); font-size:0.95rem; line-height:1.6;}
+  .libraries .lib-title{display:flex; align-items:center; gap:10px; margin-bottom:6px; color:var(--tide-deep); font-weight:700; font-size:1rem;}
+  .libraries .lib-title svg{flex:none; width:22px; height:22px; color:var(--tide);}
+  .lib-list{display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin:12px 0 0; padding:0;}
+  .lib-list li{padding:7px 13px; border-radius:100px; background:var(--card); border:1px solid var(--line); font-size:0.86rem; font-weight:600; color:var(--tide-deep);}
   .org-cta{display:flex; flex-direction:column; gap:10px; padding:22px; border-radius:var(--radius-sm); background:var(--tide-deep); color:#fff;}
   .org-cta p{color:rgba(255,255,255,0.8); font-size:0.95rem;}
   .org-cta b{font-family:'Fraunces', serif; font-size:1.3rem; font-weight:500;}
@@ -798,6 +804,15 @@
             <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg><span>Sist i boken finns en samtalsguide, en text till vårdnadshavare och ritsidor.</span></li>
             <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg><span>Gjord för barn 4–8 år, men passar även yngre och äldre.</span></li>
           </ul>
+          <div class="libraries">
+            <p class="lib-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M8 19V5M12.5 19l-1.5-14M16 19V7h4v12M3 19h18"/></svg>Finns att låna på biblioteket i Örebro</p>
+            <p>Stadsbiblioteket, biblioteket i Vivalla och biblioteket i Haga i Örebro har köpt in Under Ytan och samarbetar med oss. Där kan du låna boken.</p>
+            <ul class="lib-list" aria-label="Bibliotek där du kan låna boken">
+              <li>Stadsbiblioteket</li>
+              <li>Biblioteket i Vivalla</li>
+              <li>Biblioteket i Haga</li>
+            </ul>
+          </div>
         </div>
         <div class="org-cta">
           <b>Vill ni beställa flera exemplar?</b>
@@ -900,6 +915,10 @@
         <details>
           <summary>Kan jag beställa fler än 4 böcker?</summary>
           <div class="a">Ja! Mejla <a href="mailto:tidvattenuf.info@gmail.com?subject=Större%20beställning%20av%20Under%20Ytan">tidvattenuf.info@gmail.com</a> så ordnar vi en större beställning – till exempel till en förskola, skola eller ett bibliotek.</div>
+        </details>
+        <details>
+          <summary>Kan jag låna boken på biblioteket?</summary>
+          <div class="a">Ja! Stadsbiblioteket, biblioteket i Vivalla och biblioteket i Haga i Örebro har köpt in Under Ytan och samarbetar med oss. Där kan du låna boken.</div>
         </details>
         <details>
           <summary>Får jag en bekräftelse på min beställning?</summary>
