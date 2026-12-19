@@ -294,16 +294,6 @@
   .facts dt{font-size:0.74rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--shell-soft);}
   .facts dd{margin:2px 0 0; color:#fff; font-size:0.95rem;}
 
-  /* Budskap med Lio */
-  .message{background:var(--paper); text-align:center; overflow:hidden;}
-  .message{padding-top:40px;}
-  /* Lio-akvarellen som en liten målning med tejp, som baksidan i "Om boken" */
-  .message .lio-wrap{position:relative; width:max-content; margin:0 auto 34px; padding:14px 14px 16px; background:#fff; border-radius:6px; transform:rotate(-2.5deg); box-shadow:0 24px 48px -18px rgba(21,16,79,0.35);}
-  .message .lio-wrap::after{content:''; position:absolute; top:-12px; left:50%; width:84px; height:24px; margin-left:-42px; background:rgba(169,182,255,0.7); transform:rotate(3deg);}
-  .message img{width:170px; height:auto; border-radius:2px;}
-  .message blockquote{margin:0 auto; max-width:20ch; font-family:'Fraunces', serif; font-weight:500; font-size:clamp(1.9rem, 7vw, 3.3rem); line-height:1.12; letter-spacing:-0.03em; color:var(--tide-deep); text-wrap:balance;}
-  .message blockquote em{font-style:italic; font-weight:400; color:var(--tide);}
-  .message p{max-width:56ch; margin:20px auto 0; color:var(--ink-soft); font-size:1.04rem; line-height:1.7;}
 
   /* ---------- köp ---------- */
   .buy{background:var(--paper-2);}
@@ -366,12 +356,10 @@
   .form-error.show{display:block;}
   .form-error a{color:#8a3f38; font-weight:600;}
 
-  /* Omdömen */
-  .reviews{text-align:center; padding:56px 0;}
-  .reviews .card{max-width:620px; margin:0 auto; background:var(--card); border:1px solid var(--line-soft); border-radius:var(--radius); box-shadow:var(--shadow); padding:30px 22px;}
-  .reviews h2{font-size:clamp(1.6rem, 5vw, 2.2rem); font-weight:500; margin-bottom:8px;}
-  .reviews p{color:var(--ink-soft); margin-bottom:18px;}
-  .reviews-link{display:inline-block; margin-top:12px; font-size:0.92rem; font-weight:600; color:var(--tide-deep);}
+  /* Trustpilot i bokkortet vid beställningen */
+  .reviews-box{margin-top:22px; padding-top:20px; border-top:1px solid var(--line); text-align:center;}
+  .reviews-title{font-weight:600; color:var(--ink); font-size:0.95rem; margin-bottom:10px;}
+  .reviews-link{display:inline-block; margin-top:8px; font-size:0.88rem; font-weight:600; color:var(--tide-deep);}
 
   /* För verksamheter */
   .org{background:linear-gradient(180deg, var(--shell-pale) 0%, var(--paper) 100%);}
@@ -492,8 +480,7 @@
     .book-feature{grid-template-columns:0.85fr 1.15fr; gap:80px;}
     .inside-grid{grid-template-columns:repeat(4, 1fr);}
     .inside-grid li{flex-direction:column;}
-    .message img{width:200px;}
-    .steps{grid-template-columns:repeat(3,1fr); gap:24px; margin-bottom:48px;}
+      .steps{grid-template-columns:repeat(3,1fr); gap:24px; margin-bottom:48px;}
     .buy-grid{grid-template-columns:0.82fr 1.18fr; gap:28px;}
     .book-card{position:sticky; top:calc(var(--header-h) + 20px);}
     .book-card-body{padding:30px 32px 32px;}
@@ -505,8 +492,6 @@
     .mission img{width:92px;}
     .foot-grid{grid-template-columns:1.2fr 1fr; gap:48px;}
     .buybar{display:none;}
-    .reviews{padding:80px 0;}
-    .reviews .card{padding:40px;}
   }
 </style>
 </head>
@@ -691,16 +676,6 @@
     </div>
   </section>
 
-  <!-- BUDSKAP -->
-  <section class="message" aria-label="Varför vi gör det här">
-    <div class="wrap">
-      <div class="lio-wrap reveal"><img src="assets/lio-thundercloud.png" alt="Lio med ett mörkt åskmoln över huvudet, målad i akvarell" width="175" height="235" loading="lazy"></div>
-      <span class="eyebrow reveal" style="justify-content:center">Varför vi gör det här</span>
-      <blockquote class="reveal d1">Det som är jobbigt syns inte alltid <em>utanpå</em>.</blockquote>
-      <p class="reveal d2">Osynliga svårigheter och stora känslor är svåra att sätta ord på, särskilt för barn. Med Lio vill vi ge barn, föräldrar och pedagoger ett sätt att prata om det som inte syns, utan att behöva förklara allt själva.</p>
-    </div>
-  </section>
-
   <!-- KÖP BOKEN -->
   <section class="buy" id="kop" aria-labelledby="kopTitle">
     <div class="wrap">
@@ -750,6 +725,16 @@
               <b>49 kr</b>
             </div>
             <p class="shipping-note">Leveranstid 2–4 dagar. Samma frakt oavsett hur många böcker du beställer.</p>
+
+            <div class="reviews-box">
+              <p class="reviews-title">Vad tycker våra kunder?</p>
+              <!-- TrustBox widget - Review Collector (gratisplanen: knapp för att lämna omdöme) -->
+              <div class="trustpilot-widget" data-locale="sv-SE" data-template-id="56278e9abfbbba0bdcd568bc" data-businessunit-id="6ad1dc7ac306c18a13303e62" data-style-height="52px" data-style-width="100%" data-token="8278bb29-43fd-4e08-aaea-13d17f104866">
+                <a href="https://se.trustpilot.com/review/tidvattenuf.se" target="_blank" rel="noopener">Trustpilot</a>
+              </div>
+              <!-- End TrustBox widget -->
+              <a class="reviews-link" href="https://se.trustpilot.com/review/tidvattenuf.se" target="_blank" rel="noopener">Läs omdömen på Trustpilot <span aria-hidden="true">→</span><span class="sr-only"> (öppnas i ny flik)</span></a>
+            </div>
           </div>
         </aside>
 
@@ -805,23 +790,6 @@
 
           <div class="form-error" id="formError" role="alert"></div>
         </form>
-      </div>
-    </div>
-  </section>
-
-  <!-- OMDÖMEN (Trustpilot) -->
-  <section class="reviews" id="omdomen" aria-labelledby="revTitle">
-    <div class="wrap">
-      <div class="card reveal">
-        <span class="eyebrow">Omdömen</span>
-        <h2 id="revTitle">Vad tycker våra kunder?</h2>
-        <p>Har du läst Under Ytan? Berätta gärna vad du tyckte – det betyder mycket för ett litet UF-företag.</p>
-        <!-- TrustBox widget - Review Collector (gratisplanen: knapp för att lämna omdöme) -->
-        <div class="trustpilot-widget" data-locale="sv-SE" data-template-id="56278e9abfbbba0bdcd568bc" data-businessunit-id="6ad1dc7ac306c18a13303e62" data-style-height="52px" data-style-width="100%" data-token="8278bb29-43fd-4e08-aaea-13d17f104866">
-          <a href="https://se.trustpilot.com/review/tidvattenuf.se" target="_blank" rel="noopener">Trustpilot</a>
-        </div>
-        <!-- End TrustBox widget -->
-        <a class="reviews-link" href="https://se.trustpilot.com/review/tidvattenuf.se" target="_blank" rel="noopener">Läs omdömen på Trustpilot <span aria-hidden="true">→</span><span class="sr-only"> (öppnas i ny flik)</span></a>
       </div>
     </div>
   </section>
