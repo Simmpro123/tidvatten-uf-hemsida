@@ -101,12 +101,16 @@ async function createCheckout(req, env, origin) {
 
   const price = bookPrice();
   const ref = makeRef(o.fname);
+  // Testköp: med rätt hemlig testkod (Cloudflare-hemligheten TEST_CODE) blir köpet 0 kr via en tidsbegränsad 100 %-kupong
+  const isTest = Boolean(env.TEST_CODE && env.TEST_COUPON && typeof b.test_code === 'string' && b.test_code === env.TEST_CODE);
   const name = `${o.fname} ${o.lname}`;
   const address = `${o.address}, ${o.zip.slice(0, 3)} ${o.zip.slice(3)} ${o.city}`;
   // Förhandsgranskning på egen dator kommer tillbaka dit, annars alltid till riktiga sidan
   const base = ALLOWED_ORIGINS.includes(origin) ? origin : SITE;
 
+  const testParams = isTest ? { 'discounts[0][coupon]': env.TEST_COUPON, 'metadata[test]': '1' } : {};
   const session = await stripe(env, 'POST', 'checkout/sessions', {
+    ...testParams,
     'mode': 'payment',
     'locale': 'sv',
     'line_items[0][price]': price.id,
@@ -126,8 +130,11 @@ async function createCheckout(req, env, origin) {
     'payment_intent_data[description]': `Under Ytan × ${o.qty} – ${ref}`,
     'payment_intent_data[metadata][order_ref]': ref,
   });
-  return { url: session.url, ref, total: price.amount * o.qty + PRICES.shipping.amount };
+  return { url: session.url, ref, total: isTest ? 0 : price.amount * o.qty + PRICES.shipping.amount, test: isTest };
 }
+
+// Betald = 'paid', eller 'no_payment_required' när en 100 %-kupong (testköp) gjort köpet gratis
+const isPaid = s => s.payment_status === 'paid' || s.payment_status === 'no_payment_required';
 
 /* ---------- 2. Tack-sidan: vad har kunden köpt? ---------- */
 async function getOrder(url, env) {
@@ -136,7 +143,7 @@ async function getOrder(url, env) {
   const s = await stripe(env, 'GET', 'checkout/sessions/' + id);
   const m = s.metadata || {};
   return {
-    paid: s.payment_status === 'paid',
+    paid: isPaid(s),
     status: s.status,
     ref: m.order_ref || s.client_reference_id || '',
     name: m.customer_name || '',
@@ -146,6 +153,7 @@ async function getOrder(url, env) {
     unit_price: Number(m.unit_price) || null,
     shipping: PRICES.shipping.amount,
     total: Math.round((s.amount_total || 0) / 100),
+    test: m.test === '1',
   };
 }
 
@@ -161,24 +169,25 @@ async function stripeWebhook(req, env) {
   const m = s.metadata || {};
   // Bara beställningar från kassan (gamla betalningslänkar har redan skickat sina mejl från sidan)
   if (!m.order_ref) return json({ ok: true, ignored: 'inte från kassan' }, 200);
-  if (s.payment_status !== 'paid') return json({ ok: true, waiting: s.payment_status }, 200);
+  if (!isPaid(s)) return json({ ok: true, waiting: s.payment_status }, 200);
 
   const qty = Number(m.qty);
   const unit = Number(m.unit_price);
   const total = Math.round(s.amount_total / 100);
   const email = s.customer_details?.email || s.customer_email;
+  const isTest = m.test === '1';
   const params = {
-    order_ref: m.order_ref,
+    order_ref: isTest ? `TEST-${m.order_ref}` : m.order_ref,
     customer_name: m.customer_name,
     customer_email: email,
     customer_address: m.customer_address,
     qty,
     unit_price: unit,
     books_price: unit * qty,
-    shipping: total - unit * qty,
+    shipping: PRICES.shipping.amount,
     total_price: total,
     swish_number: SWISH_NUMBER,
-    pay_method: 'Kort – betald ✓',
+    pay_method: isTest ? 'Kort – TESTKÖP (0 kr)' : 'Kort – betald ✓',
     to_email: OWNER_EMAIL,
     reply_to: email,
   };

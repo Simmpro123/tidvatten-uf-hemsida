@@ -135,7 +135,7 @@
       <div class="receipt-head"><span>Din beställning</span>${o.ref ? `<span class="ref">${esc(o.ref)}</span>` : ''}</div>
       ${o.qty ? `<div class="line"><img src="assets/book-front-340.jpg" alt=""><div class="grow">Under Ytan × ${o.qty}<small>${unit} kr/st</small></div><span>${unit * o.qty} kr</span></div>
       <div class="row"><span>Frakt</span><span>${SHIPPING} kr</span></div>` : ''}
-      <div class="row total"><span>${paid ? 'Betalt' : 'Totalt (Swish)'}${paid ? '<span class="paid">✓ Kort</span>' : ''}</span><b>${o.total} kr</b></div>
+      <div class="row total"><span>${paid ? 'Betalt' : 'Totalt (Swish)'}${paid ? `<span class="paid">${o.test ? 'Testköp' : '✓ Kort'}</span>` : ''}</span><b>${o.total} kr</b></div>
       ${o.address ? `<p class="deliver"><b>Skickas till</b>${esc(o.name)}, ${esc(o.address)}</p>` : ''}
     </div>`;
   }

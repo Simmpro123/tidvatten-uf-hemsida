@@ -128,6 +128,9 @@
   .trust span{display:flex; align-items:center; gap:6px;}
   .trust svg{width:15px; height:15px; color:var(--tide);}
 
+  .test-banner{display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; margin:-8px 0 22px; padding:12px 16px; border-radius:12px; background:#FFF6D6; border:1px dashed #D9B52E; color:#4A3B00; font-size:0.92rem;}
+  .test-banner b{background:#4A3B00; color:#FFF6D6; padding:2px 8px; border-radius:6px; font-size:0.78rem; letter-spacing:0.08em;}
+  .test-banner a{color:#4A3B00; font-weight:600;}
   .error{display:none; margin-top:16px; padding:14px 16px; border-radius:12px; background:#FBEAE8; border:1px solid #F0C6C1; color:#8a3f38; font-size:0.92rem;}
   .error.show{display:block;}
   .error a{color:#8a3f38; font-weight:600;}
@@ -292,6 +295,12 @@
     $('aEmail').textContent = order.email;
     $('unitPrice').innerHTML = `<b>${BOOK_PRICE} kr</b>/st` + (ON_SALE ? `<s>${ORDINARY_PRICE} kr</s><span class="julpris">Julpris</span>` : '');
     $('shipPrice').textContent = `${SHIPPING} kr`;
+    if (TEST_CODE) { // tydlig skylt så att ingen tror att det är ett riktigt köp
+      const tb = document.createElement('p');
+      tb.className = 'test-banner';
+      tb.innerHTML = '<b>TESTLÄGE</b> Kortköp blir 0 kr (inga pengar dras). Swish fungerar som vanligt. <a href="kassa.html?test=av">Stäng av testläget</a>';
+      document.querySelector('.head').after(tb);
+    }
 
     const total = () => BOOK_PRICE * order.qty + SHIPPING;
     const method = () => document.querySelector('input[name=paymethod]:checked').value;
@@ -305,10 +314,10 @@
       $('totalPrice').textContent = `${total()} kr`;
       const swish = method() === 'swish';
       $('payBtn').className = 'btn ' + (swish ? 'swish' : 'card-btn');
-      $('payBtn').innerHTML = swish ? `Betala ${total()} kr med Swish` : `Betala ${total()} kr med kort <span aria-hidden="true">→</span>`;
+      $('payBtn').innerHTML = swish ? `Betala ${total()} kr med Swish` : (TEST_CODE ? `Testköp med kort – 0 kr <span aria-hidden="true">→</span>` : `Betala ${total()} kr med kort <span aria-hidden="true">→</span>`);
       $('payInfo').textContent = swish
         ? (IS_MOBILE ? 'Swish-appen öppnas med belopp och referens ifyllt.' : 'Du får en QR-kod att skanna med Swish i mobilen.')
-        : 'Du skickas till Stripes säkra betalsida. Bekräftelsen mejlas när betalningen gått igenom.';
+        : (TEST_CODE ? 'Testläge: Stripe visar 0 kr och inget kort behövs. Mejlen skickas som vanligt.' : 'Du skickas till Stripes säkra betalsida. Bekräftelsen mejlas när betalningen gått igenom.');
     }
     $('qtyMinus').onclick = () => { if (order.qty > 1) { order.qty--; saveOrder(order); render(); } };
     $('qtyPlus').onclick  = () => { if (order.qty < MAX_QTY) { order.qty++; saveOrder(order); render(); } };
@@ -351,9 +360,15 @@
       payBtn.innerHTML = 'Öppnar kortbetalningen…';
       let res, data;
       try {
-        res = await fetch(`${SHOP_API}/checkout`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(order) });
+        res = await fetch(`${SHOP_API}/checkout`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(TEST_CODE ? { ...order, test_code: TEST_CODE } : order) });
         data = await res.json();
       } catch (e) { res = null; }
+      // Testläge: gå bara vidare om kassan bekräftar att köpet blir 0 kr (annars kunde ett riktigt belopp dras)
+      if (TEST_CODE) {
+        if (res && res.ok && data && data.url && data.test === true) { location.href = data.url; return; }
+        showError('Testkoden fungerade inte, så inget köp startades. Öppna sidan med rätt testlänk igen, eller stäng av testläget.');
+        payBtn.disabled = false; render(); return;
+      }
       if (res && res.ok && data && data.url) { location.href = data.url; return; }
       if (res && res.status === 400) { // något i uppgifterna stämmer inte
         showError(`${esc(data && data.error || 'Kontrollera dina uppgifter')}. <a href="index.html#kop">Ändra uppgifterna</a>`);
