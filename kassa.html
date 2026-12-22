@@ -128,6 +128,10 @@
   .trust span{display:flex; align-items:center; gap:6px;}
   .trust svg{width:15px; height:15px; color:var(--tide);}
 
+  .terms{margin-top:20px; font-size:0.88rem; line-height:1.55; color:var(--ink-soft);}
+  .terms b{color:var(--ink);}
+  .terms a{color:var(--tide); font-weight:600;}
+  .terms + .btn{margin-top:14px;}
   .error{display:none; margin-top:16px; padding:14px 16px; border-radius:12px; background:#FBEAE8; border:1px solid #F0C6C1; color:#8a3f38; font-size:0.92rem;}
   .error.show{display:block;}
   .error a{color:#8a3f38; font-weight:600;}
@@ -171,6 +175,11 @@
     .progress .label-long{display:none;}
     .progress .label-short{display:inline;}
   }
+
+  /* sidfot med villkor (samma som i assets/info.css) */
+  .legal-foot{border-top:1px solid var(--line); padding:22px 20px 34px; text-align:center; font-size:0.92rem; color:var(--ink-soft);}
+  .legal-foot nav{display:flex; flex-wrap:wrap; justify-content:center; gap:4px 22px; margin-bottom:8px;}
+  .legal-foot a{color:var(--tide-deep); font-weight:600; padding:8px 0;}
 </style>
 </head>
 <body>
@@ -252,6 +261,7 @@
             <img class="pay-logo" src="assets/pay-mastercard.png" alt="" width="61" height="34">
           </label>
         </div>
+        <p class="terms">Du har <b>14 dagars ångerrätt</b> från dagen du får boken. Du ångrar dig enkelt via länken <a href="angra.html" target="_blank">Ångra ditt köp</a> längst ner på sidan. Läs våra <a href="villkor.html" target="_blank">köpvillkor</a> och <a href="integritet.html" target="_blank">hur vi hanterar dina uppgifter</a>.</p>
         <button type="button" class="btn" id="payBtn"></button>
         <p class="pay-info" id="payInfo"></p>
         <div class="error" id="errorBox" role="alert"></div>
@@ -263,6 +273,11 @@
     </div>
   </div>
 </main>
+
+<footer class="legal-foot">
+  <nav aria-label="Villkor"><a href="angra.html">Ångra ditt köp</a><a href="villkor.html">Köpvillkor</a><a href="integritet.html">Integritet</a></nav>
+  Tidvatten UF · Ett företag inom Ung Företagsamhet
+</footer>
 
 <script src="assets/butik.js?v=3"></script>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>

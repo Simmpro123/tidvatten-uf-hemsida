@@ -7,3 +7,7 @@ main = "src/index.js"
 compatibility_date = "2025-11-01"
 workers_dev = true
 preview_urls = false
+
+[vars]
+# Mall-id för emails/anger.html i EmailJS (template_…). Tomt = ångerfunktionen svarar med fel, så fyll i före publicering.
+EMAILJS_TEMPLATE_WITHDRAW = ""

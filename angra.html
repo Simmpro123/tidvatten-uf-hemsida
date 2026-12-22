@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ångra ditt köp – Tidvatten UF</title>
+<meta name="description" content="Ångra ditt köp av Under Ytan direkt här. Du har 14 dagars ångerrätt från dagen du får boken.">
+<link rel="canonical" href="https://tidvattenuf.se/angra.html">
+<link rel="icon" type="image/png" href="assets/logo-mark-96.png">
+<meta name="theme-color" content="#F7F2EA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..800,50;1,9..144,400..700,50&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/info.css?v=1">
+</head>
+<body>
+<header class="top"><div class="top-inner">
+  <a href="./" class="brand"><img src="assets/logo-mark-96.png" alt="" class="logo-mark" width="33" height="30"><img src="assets/wordmark.png" alt="Tidvatten UF" class="wordmark" width="134" height="19"></a>
+  <a href="./">← Startsidan</a>
+</div></header>
+
+<main>
+  <div class="head">
+    <h1>Ångra ditt köp</h1>
+    <p>Här ångrar du ditt köp av Under Ytan, oavsett om du betalade med Swish eller kort. Du har 14 dagar på dig från dagen du får boken, och du behöver inte ange något skäl.</p>
+  </div>
+
+  <!-- 1. Uppgifter -->
+  <form class="card" id="stepForm">
+    <h2>Dina uppgifter</h2>
+    <div class="field">
+      <label for="name">Namn</label>
+      <input id="name" name="name" type="text" required maxlength="120" pattern=".*\S.*" title="Skriv ditt namn" autocomplete="name">
+    </div>
+    <div class="field">
+      <label for="ref">Beställningsnummer</label>
+      <input id="ref" name="ref" type="text" required maxlength="80" pattern=".*\S.*" title="Skriv ditt beställningsnummer eller datumet du köpte" aria-describedby="refHelp" autocomplete="off">
+      <small id="refHelp">Det står i bekräftelsen vi mejlade, till exempel ANN1234. Hittar du det inte? Skriv ungefär vilket datum du köpte.</small>
+    </div>
+    <div class="field">
+      <label for="email">E-post</label>
+      <input id="email" name="email" type="email" required maxlength="120" aria-describedby="emailHelp" autocomplete="email">
+      <small id="emailHelp">Hit mejlar vi direkt ett bevis på att vi har tagit emot ditt meddelande, med datum och klockslag.</small>
+    </div>
+    <button type="submit" class="btn">Fortsätt</button>
+  </form>
+
+  <!-- 2. Bekräfta -->
+  <section class="card" id="stepConfirm" hidden>
+    <h2 id="confirmTitle" tabindex="-1">Vill du ångra köpet?</h2>
+    <dl class="facts">
+      <dt>Namn</dt><dd id="cName"></dd>
+      <dt>Beställning</dt><dd id="cRef"></dd>
+      <dt>Bevis mejlas till</dt><dd id="cEmail"></dd>
+    </dl>
+    <p>När du trycker på knappen meddelar du oss att du ångrar köpet.</p>
+    <button type="button" class="btn" id="confirmBtn">Bekräfta att jag ångrar köpet</button>
+    <button type="button" class="btn ghost" id="backBtn">Ändra uppgifterna</button>
+    <div class="error" id="errorBox" role="alert" hidden></div>
+  </section>
+
+  <!-- 3. Klart -->
+  <section class="card" id="stepDone" hidden>
+    <h2 id="doneTitle" tabindex="-1">Vi har tagit emot ditt meddelande</h2>
+    <dl class="facts">
+      <dt>Mottaget</dt><dd><b id="dTime"></b></dd>
+      <dt>Namn</dt><dd id="dName"></dd>
+      <dt>Beställning</dt><dd id="dRef"></dd>
+    </dl>
+    <p class="note" id="dMail"></p>
+    <h3>Vad händer nu?</h3>
+    <ol>
+      <li>Skicka tillbaka boken inom 14 dagar till <b>Tidvatten UF, Simon Jonhed, Timmerbacken 1, 703 79 Örebro</b>. Har den inte kommit än? Mejla oss, så säger vi hur du gör.</li>
+      <li>Vi betalar returfrakten. Spara kvittot om du lägger ut för portot.</li>
+      <li>Du får tillbaka hela beloppet, även frakten, senast 14 dagar efter ditt meddelande. Vi får vänta tills boken har kommit eller du har visat att du skickat den.</li>
+    </ol>
+  </section>
+
+  <p>Du kan också mejla <a href="mailto:tidvattenuf.info@gmail.com">tidvattenuf.info@gmail.com</a>, ringa <a href="tel:+46793406248">079-340 62 48</a> eller använda <a href="https://publikationer.konsumentverket.se/mallar-och-blanketter/angerblankett" target="_blank" rel="noopener">Konsumentverkets ångerblankett</a>. Allt om ångerrätten står i <a href="villkor.html#angerratt">köpvillkoren</a>, och hur vi hanterar dina uppgifter i <a href="integritet.html">integritetstexten</a>.</p>
+</main>
+
+<footer class="legal-foot">
+  <nav aria-label="Villkor"><a href="angra.html">Ångra ditt köp</a><a href="villkor.html">Köpvillkor</a><a href="integritet.html">Integritet</a></nav>
+  Tidvatten UF · Ett företag inom Ung Företagsamhet
+</footer>
+
+<script src="assets/butik.js?v=3"></script>
+<script>
+  const $ = id => document.getElementById(id);
+  let msg = null;
+
+  function show(step, focus){
+    for (const s of ['stepForm', 'stepConfirm', 'stepDone']) $(s).hidden = s !== step;
+    $(focus).focus({ preventScroll: true });
+    window.scrollTo({ top: 0 });
+  }
+
+  $('stepForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const val = id => $(id).value.trim().replace(/\s+/g, ' ');
+    msg = { name: val('name'), order_ref: val('ref'), email: val('email') };
+    $('cName').textContent = msg.name; $('cRef').textContent = msg.order_ref; $('cEmail').textContent = msg.email;
+    $('errorBox').hidden = true;
+    show('stepConfirm', 'confirmTitle');
+  });
+  $('backBtn').addEventListener('click', () => show('stepForm', 'name'));
+
+  $('confirmBtn').addEventListener('click', async () => {
+    const btn = $('confirmBtn');
+    btn.disabled = $('backBtn').disabled = true; btn.textContent = 'Skickar…'; $('errorBox').hidden = true;
+    let res = null, data = null;
+    try {
+      res = await fetch(`${SHOP_API}/withdraw`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...msg, confirmed: true }) });
+      data = await res.json();
+    } catch {}
+    btn.disabled = $('backBtn').disabled = false; btn.textContent = 'Bekräfta att jag ångrar köpet';
+    if (res && res.ok && data && data.received_at) {
+      $('dTime').textContent = data.received_at; $('dName').textContent = msg.name; $('dRef').textContent = msg.order_ref;
+      $('dMail').textContent = data.customer_mailed
+        ? `Ett bevis är skickat till ${msg.email}. Kolla skräpposten om du inte ser det.`
+        : `Vi har fått ditt meddelande, men beviset kunde inte mejlas till ${msg.email}. Spara eller skriv ut den här sidan och mejla oss, så skickar vi det igen.`;
+      show('stepDone', 'doneTitle');
+      return;
+    }
+    // Gick det inte? Kunden ska ändå kunna ångra sig i tid – ett färdigt mejl
+    const body = `Hej! Jag ångrar mitt köp av Under Ytan.\n\nNamn: ${msg.name}\nBeställning: ${msg.order_ref}\nE-post: ${msg.email}`;
+    const mail = `mailto:${OWNER_EMAIL}?subject=${encodeURIComponent('Jag ångrar mitt köp – ' + msg.order_ref)}&body=${encodeURIComponent(body)}`;
+    const why = res && res.status === 400 && data && data.error ? `${esc(data.error)}. ` : '';
+    $('errorBox').innerHTML = `${why}Ditt meddelande har inte skickats. Prova igen, eller <a href="${esc(mail)}">skicka det som ett mejl i stället</a>. Det gäller lika bra.`;
+    $('errorBox').hidden = false;
+  });
+</script>
+</body>
+</html>

@@ -94,6 +94,11 @@
     .next .ic{margin:0;}
   }
   @media (prefers-reduced-motion: reduce){ *{animation-duration:0.001ms !important; animation-delay:0s !important;} .check.wait circle{animation:none;} }
+
+  /* sidfot med villkor (samma som i assets/info.css) */
+  .legal-foot{border-top:1px solid var(--line); padding:22px 20px 34px; text-align:center; font-size:0.92rem; color:var(--ink-soft);}
+  .legal-foot nav{display:flex; flex-wrap:wrap; justify-content:center; gap:4px 22px; margin-bottom:8px;}
+  .legal-foot a{color:var(--tide-deep); font-weight:600; padding:8px 0;}
 </style>
 </head>
 <body>
@@ -119,9 +124,15 @@
         <a class="btn" href="https://se.trustpilot.com/evaluate/tidvattenuf.se" target="_blank" rel="noopener"><span class="star" aria-hidden="true">★</span> Lämna ett omdöme på Trustpilot</a>
       </div>
       <p class="small">Har du frågor? Mejla <a href="mailto:tidvattenuf.info@gmail.com">tidvattenuf.info@gmail.com</a></p>
+      <p class="small">Ångrar du dig? Du har 14 dagar på dig från dagen du får boken. <a href="angra.html">Ångra ditt köp</a></p>
       <a class="back" href="./">← Tillbaka till startsidan</a>
     </div>
   </main>
+
+<footer class="legal-foot">
+  <nav aria-label="Villkor"><a href="angra.html">Ångra ditt köp</a><a href="villkor.html">Köpvillkor</a><a href="integritet.html">Integritet</a></nav>
+  Tidvatten UF · Ett företag inom Ung Företagsamhet
+</footer>
 
 <script src="assets/butik.js?v=3"></script>
 <script>

@@ -4,6 +4,7 @@
    POST /api/checkout        skapar en kortbetalning hos Stripe och svarar med adressen dit kunden skickas
    GET  /api/order?session_id=…  tack-sidan hämtar vad kunden köpt (bara om det är betalt)
    POST /api/stripe-webhook  Stripe säger till när betalningen gått igenom → mejlen skickas (EmailJS)
+   POST /api/withdraw        ångerfunktionen (angra.html): mejlar mottagningsbevis till kunden och ett mejl till oss
    GET  /api/health          enkel kontroll
 
    Hemligheter (läggs in med `wrangler secret put`, finns ALDRIG i koden):
@@ -51,6 +52,7 @@ export default {
       if (path === '/api/checkout' && req.method === 'POST') return json(await createCheckout(req, env, origin), 200, cors);
       if (path === '/api/order' && req.method === 'GET') return json(await getOrder(url, env), 200, cors);
       if (path === '/api/stripe-webhook' && req.method === 'POST') return await stripeWebhook(req, env);
+      if (path === '/api/withdraw' && req.method === 'POST') return json(await withdraw(req, env, origin), 200, cors);
       if (path === '/api/health') return json({ ok: true, book_price: bookPrice().amount, shipping: PRICES.shipping.amount }, 200, cors);
       return json({ error: 'Hittades inte' }, 404, cors);
     } catch (e) {
@@ -189,6 +191,29 @@ async function stripeWebhook(req, env) {
   try { await sendEmail(env, EMAILJS.customer, params); }
   catch (e) { console.error('Kundens bekräftelse kunde inte skickas', m.order_ref, e.message); }
   return json({ ok: true, mailed: m.order_ref }, 200);
+}
+
+/* ---------- 4. Ångerfunktionen (2 kap. 10 a § distansavtalslagen) – samma för Swish och kort ---------- */
+async function withdraw(req, env, origin) {
+  const at = new Date(); // tidpunkten då meddelandet togs emot
+  if (!ALLOWED_ORIGINS.includes(origin)) throw new PublicError(403, 'Meddelandet måste skickas från tidvattenuf.se');
+  let b;
+  try { b = await req.json(); } catch { throw new PublicError(400, 'Felaktigt meddelande'); }
+  const name = clean(b.name, 120), ref = clean(b.order_ref, 80), email = clean(b.email, 120);
+  if (!name) throw new PublicError(400, 'Fyll i ditt namn');
+  if (!ref) throw new PublicError(400, 'Fyll i beställningsnumret eller datumet du köpte');
+  if (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email)) throw new PublicError(400, 'Kontrollera e-postadressen');
+  if (b.confirmed !== true) throw new PublicError(400, 'Bekräfta att du ångrar köpet');
+  if (!env.EMAILJS_TEMPLATE_WITHDRAW) throw new PublicError(503, 'Ångerfunktionen är inte igång just nu');
+
+  const received = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Stockholm', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(at);
+  const params = { order_ref: ref, customer_name: name, customer_email: email, received_at: received };
+  // Mejlet till oss först: går det inte får kunden veta att meddelandet inte kom fram
+  await sendEmail(env, env.EMAILJS_TEMPLATE_WITHDRAW, { ...params, to_email: OWNER_EMAIL, reply_to: email });
+  let mailed = true;
+  try { await sendEmail(env, env.EMAILJS_TEMPLATE_WITHDRAW, { ...params, to_email: email, reply_to: OWNER_EMAIL }); }
+  catch (e) { mailed = false; console.error('Mottagningsbeviset kunde inte skickas', ref, e.message); }
+  return { ok: true, received_at: received, customer_mailed: mailed };
 }
 
 async function sendEmail(env, template, params) {

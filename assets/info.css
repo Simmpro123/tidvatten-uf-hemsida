@@ -1,0 +1,67 @@
+/* Köpvillkor, integritet och ångerfunktion – samma färger och typsnitt som resten av sidan */
+:root{
+  --paper:#F7F2EA; --paper-2:#EFE7DA; --card:#FFFDF9;
+  --ink:#1C1A3A; --ink-soft:#57566F; --ink-faint:#64627D;
+  --tide:#2A1DB5; --tide-deep:#15104F; --shell:#5470FF; --shell-soft:#A9B6FF; --shell-pale:#E7EBFF;
+  --line:rgba(28,26,58,0.12); --line-soft:rgba(28,26,58,0.07);
+  --shadow:0 1px 2px rgba(28,26,58,0.04), 0 12px 32px -8px rgba(28,26,58,0.10);
+}
+*{box-sizing:border-box;}
+body{margin:0; background:var(--paper); color:var(--ink); font-family:'Inter', system-ui, sans-serif; font-size:16px; line-height:1.65; -webkit-font-smoothing:antialiased;}
+h1,h2,h3{font-family:'Fraunces', Georgia, serif; font-weight:600; letter-spacing:-0.02em; margin:0; color:var(--ink);}
+p{margin:0 0 12px;}
+img{max-width:100%; display:block;}
+[hidden]{display:none !important;}
+a{color:var(--tide); font-weight:600;}
+:focus-visible{outline:3px solid var(--shell); outline-offset:3px; border-radius:6px;}
+h2:focus{outline:none;} /* rubriken får fokus av skriptet, för skärmläsare */
+
+.top{border-bottom:1px solid var(--line-soft);}
+.top-inner{max-width:760px; margin:0 auto; padding:16px 20px; display:flex; align-items:center; justify-content:space-between; gap:16px;}
+.brand{display:flex; align-items:center; gap:10px; text-decoration:none;}
+.brand .logo-mark{height:30px; width:auto;}
+.brand .wordmark{height:19px; width:auto;}
+.top-inner > a:last-child{font-size:0.9rem; text-decoration:none;}
+
+main{max-width:760px; margin:0 auto; padding:40px 20px 56px;}
+.head{margin-bottom:28px;}
+.head h1{font-size:clamp(2rem, 6vw, 2.8rem); line-height:1.12; margin-bottom:10px;}
+.head p{color:var(--ink-soft); font-size:1.05rem;}
+.card{background:var(--card); border:1px solid var(--line-soft); border-radius:22px; box-shadow:var(--shadow); padding:28px 30px; margin-bottom:18px;}
+.card h2{font-size:1.35rem; margin-bottom:12px;}
+.card h3{font-size:1.08rem; margin:18px 0 6px;}
+.card > :last-child{margin-bottom:0;}
+.card p, .card li, .card dd{color:var(--ink-soft); overflow-wrap:anywhere;}
+.card b{color:var(--ink);}
+.card ul, .card ol{margin:0 0 12px; padding-left:22px;}
+.card li{margin-bottom:6px;}
+.facts{display:grid; grid-template-columns:130px 1fr; gap:8px 16px; margin:0 0 12px;}
+.facts dt{color:var(--ink-faint);}
+.facts dd{margin:0;}
+.note{padding:14px 16px; border-radius:12px; background:var(--shell-pale);}
+.updated{font-size:0.88rem; color:var(--ink-faint);}
+
+/* formulär */
+.field{display:flex; flex-direction:column; gap:7px; margin-bottom:18px;}
+.field label{font-size:0.92rem; font-weight:600;}
+.field small{color:var(--ink-faint); font-size:0.86rem;}
+.field input{font:inherit; color:var(--ink); padding:13px 16px; min-height:52px; width:100%; border-radius:12px; border:1px solid rgba(28,26,58,0.45); background:var(--paper);}
+.field input:focus{outline:none; border-color:var(--shell); background:#fff; box-shadow:0 0 0 4px var(--shell-pale);}
+.btn{display:flex; width:100%; align-items:center; justify-content:center; min-height:54px; padding:15px 24px; border:0; border-radius:100px; background:var(--tide-deep); color:#fff; font:inherit; font-size:1.03rem; font-weight:600; text-decoration:none; cursor:pointer; box-shadow:0 10px 24px -10px rgba(21,16,79,0.6);}
+.btn:hover{background:var(--tide);}
+.btn[disabled]{opacity:.7; cursor:progress;}
+.btn.ghost{margin-top:12px; background:none; color:var(--tide-deep); border:1.5px solid var(--line); box-shadow:none;}
+.error{margin-top:16px; padding:14px 16px; border-radius:12px; background:#FBEAE8; border:1px solid #F0C6C1; color:#8a3f38;}
+.error a{color:#8a3f38;}
+
+/* sidfot – länkarna finns på alla sidor */
+.legal-foot{border-top:1px solid var(--line); padding:22px 20px 34px; text-align:center; font-size:0.92rem; color:var(--ink-soft, #57566F);}
+.legal-foot nav{display:flex; flex-wrap:wrap; justify-content:center; gap:4px 22px; margin-bottom:8px;}
+.legal-foot a{color:var(--tide-deep, #15104F); font-weight:600; padding:8px 0;}
+
+@media (max-width:520px){
+  .card{padding:22px 18px;}
+  .facts{grid-template-columns:1fr; gap:0;}
+  .facts dd{margin-bottom:10px;}
+}
+@media print{ .top, .legal-foot, .btn{display:none;} .card{box-shadow:none;} }
