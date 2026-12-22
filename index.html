@@ -461,17 +461,18 @@
   .flip-nav button:disabled, .flip-zoom button:disabled{opacity:.35; cursor:default;}
   .flip-tools{display:flex; justify-content:center; align-items:center; gap:10px;}
   .flip-zoom{display:none; gap:10px; margin-top:14px;}
-  .flip.big{--pw:calc(min(48vw, (100dvh - 210px) / 1.36) * var(--zoom, 1)); /* sidorna ritas om vid zoom, så att texten blir skarp */ position:fixed; inset:0; z-index:300; margin:0; padding:12px 0; display:flex; flex-direction:column; justify-content:center; background:radial-gradient(circle at 50% 40%, #2A2470, var(--tide-deeper)); opacity:1; transform:none;}
+  .flip.big{--pw:calc(min(48vw, (100dvh - 255px) / 1.32) * var(--zoom, 1)); /* sidorna ritas om vid zoom, så att texten blir skarp */ position:fixed; inset:0; z-index:300; margin:0; padding:12px 0; display:flex; flex-direction:column; justify-content:center; background:radial-gradient(circle at 50% 40%, #2A2470, var(--tide-deeper)); opacity:1; transform:none;}
   .flip.big .flip-view{flex:1; display:flex; align-items:center; justify-content:center; touch-action:none; padding:0;} .flip.big .flip-book{margin:0; flex:none;}
   .flip.big .flip-book{transform:translate(var(--px, 0px), var(--py, 0px)) translateX(calc(var(--pw) * var(--shift, 0)));} /* helt plant = skarpast text */
   .flip-read{max-width:44ch; min-height:3.1em; margin:14px auto 0; padding:0 20px; font-family:'Fraunces', serif; font-size:1.06rem; line-height:1.5; color:#fff; text-wrap:balance;}
-  .flip-read:empty::before{content:'';} .flip.big .flip-read{display:none;}
+  .flip-read:empty::before{content:'';} .flip.big .flip-read{flex:none; width:100%; max-width:62ch; min-height:4.6em; font-size:1.15rem; margin-top:12px;} .flip.big.solo .flip-read{min-height:7em; font-size:1rem; line-height:1.4;} /* fast höjd så att boken inte hoppar */
+  @media (max-height:520px){ .flip.big .flip-read{display:none;} .flip.big{--pw:calc(min(48vw, (100dvh - 170px) / 1.32) * var(--zoom, 1)) !important;} }
   .leaf .pg.storm, .leaf .pg.cta{display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:8%; font-family:'Fraunces', serif; font-size:calc(var(--pw) * .066); line-height:1.35;}
   .leaf .pg.storm{background:radial-gradient(circle at 50% 30%, #6F6E80, #2C2A45 70%); color:#fff;} .pg.storm b{font-size:1.75em; font-weight:500;}
   .leaf .pg.cta{color:var(--ink); gap:.7em;} .pg.cta p{text-wrap:balance;} .pg.cta .cta-h{font-size:1.65em; line-height:1.1; color:var(--tide-deep); font-weight:500;}
   .pg.cta .cta-btn{position:relative; z-index:2; display:flex; align-items:center; justify-content:center; flex:none; min-height:max(46px, 2.5em); padding:0 1.5em; border-radius:100px; background:var(--tide-deep); color:#fff; font-family:'Inter', sans-serif; font-weight:600; font-size:max(15px, .95em); text-decoration:none; cursor:pointer;}
   .pg.cta .cta-btn:hover{background:var(--tide);} .pg.cta .cta-s{font-family:'Inter', sans-serif; font-size:max(12px, .72em); color:var(--ink-soft);}
-  .flip.big.solo{--pw:calc(min(94vw, (100dvh - 200px) / 1.34) * var(--zoom, 1));} /* mobil: en sida i taget, så att texten blir stor */
+  .flip.big.solo{--pw:calc(min(94vw, (100dvh - 280px) / 1.32) * var(--zoom, 1));} /* mobil: en sida i taget, så att texten blir stor */
   .flip.big .flip-zoom{display:flex;} .flip.big .zoom-btn svg{display:none;} .flip.big .zoom-btn{padding-left:18px; padding-right:18px;}
   .inside{margin-top:0;}
   .inside-grid li{padding:14px 16px;}
