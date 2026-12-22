@@ -14,11 +14,11 @@ Hemsidan för Tidvatten UF (UF-företag, Ekonomiprogrammet åk 3). En enda stati
 - Bokfakta i köpkortet (`.book-details`): författare, illustratör, utgåva, ISBN 978-91-535-1773-3, språk, vikt 134 g, förlag – i den ordning Nathalie skrev dem.
 
 ## Sidor och köpflöde (ny design sedan 2026-12-19)
-- `index.html` – startsidan, mobilen först: hero med 3D-bok, Om boken (3D-bok som visar baksidan), För vem, Köp boken (bokkort med Trustpilot + formulär), För verksamheter (Stadsbiblioteket, biblioteket i Vivalla och i Haga i Örebro lånar ut boken), Om oss, Vanliga frågor, Kontakt. 3D-böckerna är `.book-stage` med `data-rest-y`; förstoring i `#bookModal` med zoom (− +, mushjul, nyp). Köpknapp i sidhuvudet + `.buybar` som följer med i mobilen. Inget jultema i nya designen (julrean finns kvar).
+- `index.html` – startsidan, mobilen först: hero med 3D-bok, Titta i boken, Nathalies berättelse, Köp boken (bokkort med Trustpilot + formulär), För verksamheter (Stadsbiblioteket, biblioteket i Vivalla och i Haga i Örebro lånar ut boken), Om oss, Vanliga frågor, Kontakt. 3D-böckerna är `.book-stage` med `data-rest-y`; förstoring i `#bookModal` med zoom (− +, mushjul, nyp). Köpknapp i sidhuvudet + `.buybar` som följer med i mobilen. Inget jultema i nya designen (julrean finns kvar).
 - Formuläret sparar beställningen i sessionStorage och skickar kunden till `kassa.html` (sammanfattning, antal, Ändra, val av Swish/kort). `tack.html` visar kvitto: kort via `?session_id=` (hämtas från kassatjänsten), Swish via `?betalt=swish` + sessionStorage.
 - `assets/butik.js` – gemensamt för alla sidor: `ORDINARY_PRICE`, `SHIPPING`, `JULREA`, EmailJS-id:n, Swish-nummer/QR, reservlänkar till Stripe (`STRIPE_LINKS`), `SHOP_API`, testläget.
 
-- Startsidan (kortad 2026-12-22): `Titta i boken` = `.spreads` med `assets/uppslag-1..4.jpg` (riktiga sidor, tagna ur affärsplanens PDF), Nathalies berättelse i `#nathalie`. Klassen `.pages` är pappret i 3D-boken - använd inte namnet till annat. Trustpilot är bara en länk. Håll sidan kort: säg varje sak en gång.
+- Startsidan (kortad 2026-12-22): `Titta i boken` = bläddringsbar 3D-bok `#flip` (7 `.leaf`, `assets/sida-1l..6r.jpg` = foton av den tryckta boken, uppritade och färgjusterade; tomma `.pg` är vita sidor, dedikationen "Trevlig läsning" ska inte visas). Baksidan är sista bladet. Nathalies berättelse i `#nathalie`. Trustpilot är bara en länk. Håll sidan kort: säg varje sak en gång.
 
 ## Betalning
 - Swish: nummer i `SWISH_NUMBER`. Beställningsmejlen (EmailJS: `template_0svvp2p` till företaget, `template_98bke5h` till kunden) skickas från kassan när kunden trycker "Betala med Swish". Swish-betalningen kontrolleras manuellt i appen.
