@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..800,50;1,9..144,400..700,50&family=EB+Garamond:ital,wght@1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..800,50;1,9..144,400..700,50&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/book-front.jpg">
 <script type="application/ld+json">
 {
@@ -471,8 +471,7 @@
   .leaf .pg.cta{color:var(--ink); gap:.7em;} .pg.cta p{text-wrap:balance;} .pg.cta .cta-h{font-size:1.65em; line-height:1.1; color:var(--tide-deep); font-weight:500;}
   .pg.cta .cta-btn{position:relative; z-index:2; display:flex; align-items:center; justify-content:center; flex:none; min-height:max(46px, 2.5em); padding:0 1.5em; border-radius:100px; background:var(--tide-deep); color:#fff; font-family:'Inter', sans-serif; font-weight:600; font-size:max(15px, .95em); text-decoration:none; cursor:pointer;}
   .pg.cta .cta-btn:hover{background:var(--tide);} .pg.cta .cta-s{font-family:'Inter', sans-serif; font-size:max(12px, .72em); color:var(--ink-soft);}
-  .pg .ded-bg{transform:scale(1.12); transform-origin:75% 45%;} /* färgfläcken lite större så att hela texten ligger på blått */
-  .pg .ded{position:absolute; left:0; right:7%; top:45.5%; text-shadow:0 0 .3em #1d3a78, 0 0 .12em #1d3a78; transform:translateY(-50%); text-align:center; color:#fff; font-family:'EB Garamond', 'Palatino Linotype', serif; font-style:italic; font-weight:600; font-size:calc(var(--pw) * .057); line-height:1.32;}
+  .pg .ded-bg{transform:scale(1.12); transform-origin:75% 45%;} /* färgfläcken lite större så att originaltexten blir lättare att läsa */
   .flip.big.solo{--pw:calc(min(94vw, (100dvh - 200px) / 1.34) * var(--zoom, 1));} /* mobil: en sida i taget, så att texten blir stor */
   .flip.big .flip-zoom{display:flex;} .flip.big .zoom-btn svg{display:none;} .flip.big .zoom-btn{padding-left:18px; padding-right:18px;}
   .inside{margin-top:0;}
@@ -632,13 +631,13 @@
     <div class="flip reveal" id="flip">
       <div class="flip-view" id="flipView" tabindex="0" role="group" aria-roledescription="bok att bläddra i" aria-label="Under Ytan, de första sidorna. Bläddra med vänster- och högerpil.">
         <div class="flip-book" id="flipBook">
-          <div class="leaf cover"><div class="pg r"><img src="assets/book-front.jpg" alt="" draggable="false"></div><div class="pg l"><img src="assets/sida-1l.jpg?v=5" alt="" draggable="false" loading="lazy"></div></div>
-          <div class="leaf"><div class="pg r"><img src="assets/sida-1r.jpg?v=5" alt="" draggable="false" loading="lazy"></div><div class="pg l"></div></div>
-          <div class="leaf"><div class="pg r"><img src="assets/sida-2r.jpg?v=5" alt="" draggable="false" loading="lazy"></div><div class="pg l"></div></div>
-          <div class="leaf"><div class="pg r"><img class="ded-bg" src="assets/sida-3r.jpg?v=5" alt="" draggable="false" loading="lazy"><p class="ded">Till flickan ingen såg,<br>för det som gjorde ont<br>syntes aldrig utanpå.<br>Den här boken kommer<br>för sent för henne –<br>och i tid för någon annan.</p></div><div class="pg l"><img src="assets/sida-4l.jpg?v=5" alt="" draggable="false" loading="lazy"></div></div>
-          <div class="leaf"><div class="pg r"><img src="assets/sida-4r.jpg?v=5" alt="" draggable="false" loading="lazy"></div><div class="pg l"><img src="assets/sida-5l.jpg?v=5" alt="" draggable="false" loading="lazy"></div></div>
-          <div class="leaf"><div class="pg r"><img src="assets/sida-5r.jpg?v=5" alt="" draggable="false" loading="lazy"></div><div class="pg l"><img src="assets/sida-6l.jpg?v=5" alt="" draggable="false" loading="lazy"></div></div>
-          <div class="leaf"><div class="pg r"><img src="assets/sida-6r.jpg?v=5" alt="" draggable="false" loading="lazy"></div><div class="pg l storm"><p>Men så kommer<br><b>åskmolnet.</b></p></div></div>
+          <div class="leaf cover"><div class="pg r"><img src="assets/book-front.jpg" alt="" draggable="false"></div><div class="pg l"><img src="assets/sida-1l.jpg?v=6" alt="" draggable="false" loading="lazy"></div></div>
+          <div class="leaf"><div class="pg r"><img src="assets/sida-1r.jpg?v=6" alt="" draggable="false" loading="lazy"></div><div class="pg l"></div></div>
+          <div class="leaf"><div class="pg r"><img src="assets/sida-2r.jpg?v=6" alt="" draggable="false" loading="lazy"></div><div class="pg l"></div></div>
+          <div class="leaf"><div class="pg r"><img class="ded-bg" src="assets/sida-3r.jpg?v=6" alt="" draggable="false" loading="lazy"></div><div class="pg l"><img src="assets/sida-4l.jpg?v=6" alt="" draggable="false" loading="lazy"></div></div>
+          <div class="leaf"><div class="pg r"><img src="assets/sida-4r.jpg?v=6" alt="" draggable="false" loading="lazy"></div><div class="pg l"><img src="assets/sida-5l.jpg?v=6" alt="" draggable="false" loading="lazy"></div></div>
+          <div class="leaf"><div class="pg r"><img src="assets/sida-5r.jpg?v=6" alt="" draggable="false" loading="lazy"></div><div class="pg l"><img src="assets/sida-6l.jpg?v=6" alt="" draggable="false" loading="lazy"></div></div>
+          <div class="leaf"><div class="pg r"><img src="assets/sida-6r.jpg?v=6" alt="" draggable="false" loading="lazy"></div><div class="pg l storm"><p>Men så kommer<br><b>åskmolnet.</b></p></div></div>
           <div class="leaf cover"><div class="pg r cta"><p class="cta-h">Vad händer med Lio?</p><p>Resten av sagan väntar på dig, i soffan med någon du tycker om.</p><a href="#kop" class="cta-btn" id="flipBuy" tabindex="-1">Läs vidare</a><p class="cta-s">Köp boken för <span class="js-price">179</span>&nbsp;kr</p></div><div class="pg l"><img src="assets/book-back.jpg" alt="" draggable="false" loading="lazy"></div></div>
         </div>
       </div>
@@ -811,7 +810,7 @@
       <div class="about-grid">
         <div class="team-card reveal">
           <div class="team-top">
-            <img class="avatar" src="assets/simon.jpg?v=5" alt="Porträtt av Simon Jonhed" width="84" height="84" loading="lazy">
+            <img class="avatar" src="assets/simon.jpg?v=6" alt="Porträtt av Simon Jonhed" width="84" height="84" loading="lazy">
             <div>
               <div class="role">VD &amp; ekonomiansvarig</div>
               <h3>Simon Jonhed</h3>
