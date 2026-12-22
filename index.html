@@ -443,7 +443,7 @@
   .flip{--pw:min(45vw, 215px); position:relative; margin:-6px 0 48px; text-align:center;}
   .flip-view{perspective:1800px; padding:14px 0 26px; touch-action:pan-y; user-select:none; -webkit-user-select:none; cursor:pointer; overflow:hidden;}
   .flip-book{position:relative; width:calc(var(--pw) * 2); height:calc(var(--pw) * 1.3077); margin:0 auto; transform-style:preserve-3d; transition:transform .8s var(--ease);
-    transform:translate(var(--px, 0px), var(--py, 0px)) translateX(calc(var(--pw) * var(--shift, 0))) rotateX(10deg);}
+    transform:translate(var(--px, 0px), var(--py, 0px)) translateX(calc(var(--pw) * var(--shift, 0))) rotateX(var(--tilt, 0deg));}
   .leaf{position:absolute; top:0; left:50%; width:50%; height:100%; transform-style:preserve-3d; transform-origin:0 50%; transition:transform .8s cubic-bezier(.45,.05,.3,1);}
   .flip-book.drag, .flip-book.drag .leaf{transition:none;}
   .leaf .pg{position:absolute; inset:0; overflow:hidden; background:#FCFAF5; backface-visibility:hidden; -webkit-backface-visibility:hidden;}
@@ -463,6 +463,14 @@
   .flip-zoom{display:none; gap:10px; margin-top:14px;}
   .flip.big{--pw:calc(min(48vw, (100dvh - 210px) / 1.36) * var(--zoom, 1)); /* sidorna ritas om vid zoom, så att texten blir skarp */ position:fixed; inset:0; z-index:300; margin:0; padding:12px 0; display:flex; flex-direction:column; justify-content:center; background:radial-gradient(circle at 50% 40%, #2A2470, var(--tide-deeper)); opacity:1; transform:none;}
   .flip.big .flip-view{flex:1; display:flex; align-items:center; justify-content:center; touch-action:none; padding:0;} .flip.big .flip-book{margin:0; flex:none;}
+  .flip.big .flip-book{transform:translate(var(--px, 0px), var(--py, 0px)) translateX(calc(var(--pw) * var(--shift, 0)));} /* helt plant = skarpast text */
+  .flip-read{max-width:44ch; min-height:7.6em; margin:14px auto 0; padding:0 20px; font-family:'Fraunces', serif; font-size:1.06rem; line-height:1.5; color:#fff; text-wrap:balance;}
+  .flip-read:empty::before{content:'';} .flip.big .flip-read{display:none;}
+  .leaf .pg.storm, .leaf .pg.cta{display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:8%; font-family:'Fraunces', serif; font-size:calc(var(--pw) * .066); line-height:1.35;}
+  .leaf .pg.storm{background:radial-gradient(circle at 50% 30%, #6F6E80, #2C2A45 70%); color:#fff;} .pg.storm b{font-size:1.75em; font-weight:500;}
+  .leaf .pg.cta{color:var(--ink); gap:.7em;} .pg.cta p{text-wrap:balance;} .pg.cta .cta-h{font-size:1.65em; line-height:1.1; color:var(--tide-deep); font-weight:500;}
+  .pg.cta .cta-btn{position:relative; z-index:2; display:flex; align-items:center; justify-content:center; flex:none; min-height:max(46px, 2.5em); padding:0 1.5em; border-radius:100px; background:var(--tide-deep); color:#fff; font-family:'Inter', sans-serif; font-weight:600; font-size:max(15px, .95em); text-decoration:none; cursor:pointer;}
+  .pg.cta .cta-btn:hover{background:var(--tide);} .pg.cta .cta-s{font-family:'Inter', sans-serif; font-size:max(12px, .72em); color:var(--ink-soft);}
   .flip.big .flip-zoom{display:flex;} .flip.big .zoom-btn svg{display:none;} .flip.big .zoom-btn{padding-left:18px; padding-right:18px;}
   .inside{margin-top:0;}
   .inside-grid li{padding:14px 16px;}
@@ -500,7 +508,7 @@
     .form-grid{grid-template-columns:1fr 1fr;} .field{min-width:0;}
   }
   @media (min-width:900px){
-    .flip{--pw:min(24vw, 330px); margin-bottom:72px;}
+    .flip-read{min-height:4.6em; font-size:1.2rem; max-width:62ch;} .flip{--pw:min(31vw, 440px, max(260px, calc((100vh - 340px) / 1.3077))); margin-bottom:72px;}
     .deep .section-head{margin-bottom:36px;}
     .inside-grid{grid-template-columns:repeat(3, 1fr);} .inside-grid li{flex-direction:row;}
     .story-body{max-width:720px; margin:0 auto;} .story-body p{font-size:1.18rem;}
@@ -621,13 +629,14 @@
     <div class="flip reveal" id="flip">
       <div class="flip-view" id="flipView" tabindex="0" role="group" aria-roledescription="bok att bläddra i" aria-label="Under Ytan, de första sidorna. Bläddra med vänster- och högerpil.">
         <div class="flip-book" id="flipBook">
-          <div class="leaf cover"><div class="pg r"><img src="assets/book-front.jpg" alt="" draggable="false"></div><div class="pg l"><img src="assets/sida-1l.jpg" alt="" draggable="false" loading="lazy"></div></div>
-          <div class="leaf"><div class="pg r"><img src="assets/sida-1r.jpg" alt="" draggable="false" loading="lazy"></div><div class="pg l"></div></div>
-          <div class="leaf"><div class="pg r"><img src="assets/sida-2r.jpg" alt="" draggable="false" loading="lazy"></div><div class="pg l"></div></div>
-          <div class="leaf"><div class="pg r"><img src="assets/sida-3r.jpg" alt="" draggable="false" loading="lazy"></div><div class="pg l"><img src="assets/sida-4l.jpg" alt="" draggable="false" loading="lazy"></div></div>
-          <div class="leaf"><div class="pg r"><img src="assets/sida-4r.jpg" alt="" draggable="false" loading="lazy"></div><div class="pg l"><img src="assets/sida-5l.jpg" alt="" draggable="false" loading="lazy"></div></div>
-          <div class="leaf"><div class="pg r"><img src="assets/sida-5r.jpg" alt="" draggable="false" loading="lazy"></div><div class="pg l"><img src="assets/sida-6l.jpg" alt="" draggable="false" loading="lazy"></div></div>
-          <div class="leaf cover"><div class="pg r"><img src="assets/sida-6r.jpg" alt="" draggable="false" loading="lazy"></div><div class="pg l"><img src="assets/book-back.jpg" alt="" draggable="false" loading="lazy"></div></div>
+          <div class="leaf cover"><div class="pg r"><img src="assets/book-front.jpg" alt="" draggable="false"></div><div class="pg l"><img src="assets/sida-1l.jpg?v=3" alt="" draggable="false" loading="lazy"></div></div>
+          <div class="leaf"><div class="pg r"><img src="assets/sida-1r.jpg?v=3" alt="" draggable="false" loading="lazy"></div><div class="pg l"></div></div>
+          <div class="leaf"><div class="pg r"><img src="assets/sida-2r.jpg?v=3" alt="" draggable="false" loading="lazy"></div><div class="pg l"></div></div>
+          <div class="leaf"><div class="pg r"><img src="assets/sida-3r.jpg?v=3" alt="" draggable="false" loading="lazy"></div><div class="pg l"><img src="assets/sida-4l.jpg?v=3" alt="" draggable="false" loading="lazy"></div></div>
+          <div class="leaf"><div class="pg r"><img src="assets/sida-4r.jpg?v=3" alt="" draggable="false" loading="lazy"></div><div class="pg l"><img src="assets/sida-5l.jpg?v=3" alt="" draggable="false" loading="lazy"></div></div>
+          <div class="leaf"><div class="pg r"><img src="assets/sida-5r.jpg?v=3" alt="" draggable="false" loading="lazy"></div><div class="pg l"><img src="assets/sida-6l.jpg?v=3" alt="" draggable="false" loading="lazy"></div></div>
+          <div class="leaf"><div class="pg r"><img src="assets/sida-6r.jpg?v=3" alt="" draggable="false" loading="lazy"></div><div class="pg l storm"><p>Men så kommer<br><b>åskmolnet.</b></p></div></div>
+          <div class="leaf cover"><div class="pg r cta"><p class="cta-h">Vad händer med Lio?</p><p>Resten av sagan väntar på dig, i soffan med någon du tycker om.</p><a href="#kop" class="cta-btn" id="flipBuy" tabindex="-1">Läs vidare</a><p class="cta-s">Köp boken för <span class="js-price">179</span>&nbsp;kr</p></div><div class="pg l"><img src="assets/book-back.jpg" alt="" draggable="false" loading="lazy"></div></div>
         </div>
       </div>
       <div class="flip-nav">
@@ -635,6 +644,7 @@
         <p id="flipHint">Tryck på boken för att öppna</p>
         <button type="button" id="flipNext" aria-label="Bläddra framåt">→</button>
       </div>
+      <p class="flip-read" id="flipRead" aria-hidden="true"></p>
       <p class="sr-only" id="flipText" aria-live="polite"></p>
       <div class="flip-tools">
         <button type="button" class="zoom-btn" id="flipBig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg><span id="flipBigText">Läs stort</span></button>
@@ -798,7 +808,7 @@
       <div class="about-grid">
         <div class="team-card reveal">
           <div class="team-top">
-            <img class="avatar" src="assets/simon.jpg?v=2" alt="Porträtt av Simon Jonhed" width="84" height="84" loading="lazy">
+            <img class="avatar" src="assets/simon.jpg?v=3" alt="Porträtt av Simon Jonhed" width="84" height="84" loading="lazy">
             <div>
               <div class="role">VD &amp; ekonomiansvarig</div>
               <h3>Simon Jonhed</h3>
@@ -1132,7 +1142,14 @@
       'Det finns saker som är lätta att se. En arm i gips. Ett plåster på ett knä. Eller en rullstol.',
       'Men vissa saker är osynliga. Ibland kan något kännas jobbigt, även om ingen annan kan se det. En stad om natten under stjärnorna.',
       'I ett hus på ön Tidvik bodde Lio med mamma och pappa. Lio tyckte om att titta upp på himlen. Där uppe kunde molnen bli vad som helst. En bil. En häst. Eller en snäll katt.',
+      'Men så kommer åskmolnet. Vad händer med Lio? Resten av sagan finns i boken. Tryck på Läs vidare för att köpa den.',
       'Baksidan: en fyr på en ö. Lio känner allt lite extra. Ibland blir det för mycket, för högt och för svårt att välja, och ett åskmoln tar över. Ingen ser det. Men det finns där ändå. En bilderbok för barn som är lite annorlunda inuti, och för de vuxna som älskar dem. Med en guide för samtal hemma.'];
+    // texten på uppslaget, utskriven under boken så att den går att läsa även på en liten skärm
+    const READ = ['Titta in i de första sidorna.', 'Välkommen till ön Tidvik.', 'Text: Nathalie Eriksson och Simon Jonhed. Illustrationer: Nathalie Eriksson.', 'Till flickan ingen såg, för det som gjorde ont syntes aldrig utanpå. Den här boken kommer för sent för henne – och i tid för någon annan.',
+      'Det finns saker som är lätta att se. En arm i gips. Ett plåster på ett knä. Eller en rullstol.', 'Men vissa saker är osynliga. Ibland kan något kännas jobbigt, även om ingen annan kan se det.',
+      'I ett hus på ön Tidvik bodde Lio med mamma och pappa. Lio tyckte om att titta upp på himlen. Där uppe kunde molnen bli vad som helst. En bil. En häst. Eller en snäll katt.', 'Sist i boken finns också en samtalsguide och sidor att rita på.',
+      'Lio känner allt lite extra. Ibland blir det för mycket, för högt och för svårt att välja, och ett åskmoln tar över. Ingen ser det. Men det finns där ändå.'];
+    const read = document.getElementById('flipRead'), buy = document.getElementById('flipBuy');
     let k = 0, zoom = 1, px = 0, py = 0, d = null, lastFocus = null;
     const place = (i, turned) => { // turned 0 = höger, 1 = vänt till vänster
       const z = turned > 0.5 ? i + 1 : N - i;
@@ -1142,9 +1159,10 @@
     const shift = v => book.style.setProperty('--shift', (v < 1 ? -(1 - v) / 2 : v > N - 1 ? (v - N + 1) / 2 : 0).toFixed(3));
     const pan = () => { box.style.setProperty('--zoom', zoom.toFixed(2)); book.style.setProperty('--px', px + 'px'); book.style.setProperty('--py', py + 'px'); };
     function render(speak){
-      leaves.forEach((l, i) => place(i, i < k ? 1 : 0)); shift(k);
+      leaves.forEach((l, i) => place(i, i < k ? 1 : 0)); shift(k); book.style.setProperty('--tilt', k === 0 || k === N ? '10deg' : '0deg');
       prev.disabled = k === 0; next.disabled = k === N;
-      hint.textContent = k === 0 ? 'Tryck på boken för att öppna' : k === N - 1 ? 'Här slutar smakprovet' : k === N ? 'Baksidan' : 'Bläddra för att läsa';
+      hint.textContent = k === 0 ? 'Tryck på boken för att öppna' : k === N ? 'Baksidan' : k === N - 1 ? 'Fortsättningen finns i boken' : k === N - 2 ? 'Bläddra … något är på väg' : 'Bläddra för att läsa';
+      read.textContent = READ[k]; buy.tabIndex = k === N - 1 ? 0 : -1;
       if (speak) say.textContent = TEXT[k];
     }
     const go = to => { k = Math.max(0, Math.min(N, to)); render(true); };
@@ -1156,7 +1174,9 @@
     const pts = new Map(); let pinch = null;
     const gap = () => { const [a, b] = [...pts.values()]; return Math.hypot(a.x - b.x, a.y - b.y) || 1; };
     const setZoom = z => { zoom = Math.max(1, Math.min(3, z)); if (zoom === 1) px = py = 0; pan(); document.getElementById('flipOut').disabled = zoom <= 1; document.getElementById('flipIn').disabled = zoom >= 3; };
+    buy.addEventListener('click', () => { if (box.classList.contains('big')) toggle(false); });
     view.addEventListener('pointerdown', e => {
+      if (e.target.closest('a')) return;
       pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); try { view.setPointerCapture(e.pointerId); } catch (_) {}
       if (pts.size === 2 && box.classList.contains('big')) { pinch = { g: gap(), z: zoom }; if (d) { d = null; book.classList.remove('drag'); render(); } return; }
       if (pts.size > 1) return;
@@ -1182,7 +1202,7 @@
 
     /* läs stort: boken fyller skärmen, zooma med − +, nyp eller mushjul */
     const inert = on => { for (let el = box; el !== document.body; el = el.parentElement) for (const c of el.parentElement.children) if (c !== el && !/^(SCRIPT|STYLE)$/.test(c.tagName)) c.inert = on; };
-    function toggle(on){ box.classList.toggle('big', on); document.body.classList.toggle('modal-open', on); inert(on); setZoom(1); bigText.textContent = on ? 'Stäng' : 'Läs stort'; if (on) { box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Läs boken stort'); if (k === 0) go(1); } else ['role', 'aria-modal', 'aria-label'].forEach(a => box.removeAttribute(a)); big.focus({ preventScroll: true }); }
+    function toggle(on){ box.classList.toggle('big', on); document.body.classList.toggle('modal-open', on); inert(on); setZoom(1); bigText.textContent = on ? 'Stäng' : 'Läs stort'; if (on) { book.querySelectorAll('img[src*="sida-"]').forEach(i => { i.src = i.src.replace(/sida-(\w\w)\.jpg/, 'sida-$1-stor.jpg'); }); box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Läs boken stort'); if (k === 0) go(1); } else ['role', 'aria-modal', 'aria-label'].forEach(a => box.removeAttribute(a)); big.focus({ preventScroll: true }); }
     big.addEventListener('click', () => toggle(!box.classList.contains('big')));
     document.getElementById('flipIn').addEventListener('click', () => setZoom(zoom * 1.4)); document.getElementById('flipOut').addEventListener('click', () => setZoom(zoom / 1.4));
     view.addEventListener('wheel', e => { if (!box.classList.contains('big')) return; e.preventDefault(); setZoom(zoom * Math.exp(-e.deltaY * 0.0015)); }, { passive: false });
