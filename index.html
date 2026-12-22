@@ -119,7 +119,6 @@
   nav.primary-nav a:hover{color:var(--tide-deep); background:rgba(28,26,58,0.05);}
   .nav-cta{display:inline-block; background:var(--tide-deep); color:#fff; padding:10px 16px; border-radius:100px; font-weight:600; font-size:0.9rem; text-decoration:none; white-space:nowrap; transition:background .2s ease;}
   .nav-cta:hover{background:var(--tide);}
-  .nav-cta .long{display:none;}
   .nav-toggle{display:flex; flex-direction:column; justify-content:center; gap:5px; width:44px; height:44px; margin-right:-8px; background:none; border:none; cursor:pointer; padding:10px;}
   .nav-toggle span{width:22px; height:2px; background:var(--tide-deep); display:block; border-radius:2px;}
 
@@ -158,10 +157,6 @@
   .hero-price{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; margin-bottom:14px; color:var(--ink-soft); font-size:0.95rem;}
   .hero-price b{font-family:'Fraunces', serif; font-size:2rem; color:var(--tide-deep); letter-spacing:-0.02em; line-height:1;}
   .hero-price s{color:var(--ink-faint);}
-  .hero-facts{display:grid; grid-template-columns:1fr 1fr; gap:10px 16px; margin:26px 0 0; padding:20px 0 0; border-top:1px solid var(--line); list-style:none;}
-  .hero-facts li{display:flex; align-items:center; gap:10px; font-size:0.9rem; color:var(--ink-soft); line-height:1.35;}
-  .hero-facts svg{flex:none; width:20px; height:20px; color:var(--tide);}
-  .hero-facts b{color:var(--ink); font-weight:600;}
 
   .hero-art{position:relative; display:flex; justify-content:center; margin-top:8px;}
   .hero-art::before{content:''; position:absolute; width:min(380px, 88vw); aspect-ratio:1; top:50%; left:50%; transform:translate(-50%,-52%);
@@ -195,11 +190,6 @@
   .book-shadow{position:absolute; bottom:22px; left:50%; width:220px; height:28px; margin-left:-110px; border-radius:50%; background:radial-gradient(closest-side, rgba(21,16,79,0.28), transparent); filter:blur(4px); pointer-events:none;}
   .book-hint{position:absolute; bottom:-4px; left:0; right:0; text-align:center; font-size:0.8rem; color:var(--ink-faint); pointer-events:none;}
   .book-hint b{color:var(--ink-soft); font-weight:600;}
-  .sticker{position:absolute; z-index:4; top:8%; right:calc(50% - 170px); width:92px; height:92px; border-radius:50%; background:var(--blush); color:var(--tide-deep);
-    display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; font-family:'Fraunces', serif; line-height:1.05; transform:rotate(10deg); box-shadow:0 12px 24px -10px rgba(28,26,58,0.35);}
-  .sticker small{font-family:'Inter', sans-serif; font-size:0.62rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;}
-  .sticker b{font-size:1.45rem; font-weight:600;}
-  .sticker s{font-family:'Inter', sans-serif; font-size:0.7rem; opacity:.7; margin-top:2px;}
 
   /* Förstorad bok */
   .book-modal{position:fixed; inset:0; z-index:300; display:flex; align-items:center; justify-content:center; opacity:0; visibility:hidden; transition:opacity .35s ease, visibility 0s linear .35s;}
@@ -257,15 +247,6 @@
   .section-head p{color:var(--ink-soft); font-size:1.06rem; line-height:1.7;}
 
   /* För vem */
-  .audience{padding-top:56px;}
-  .aud-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; list-style:none; margin:0; padding:0;}
-  .aud-card{background:var(--card); border:1px solid var(--line-soft); border-radius:var(--radius-sm); padding:20px 16px; box-shadow:var(--shadow);}
-  .aud-card .ic{width:44px; height:44px; border-radius:14px; display:grid; place-items:center; background:var(--shell-pale); color:var(--tide); margin-bottom:12px;}
-  .aud-card .ic svg{width:24px; height:24px;}
-  .aud-card h3{font-size:1.12rem; margin-bottom:4px;}
-  .aud-card p{font-size:0.9rem; color:var(--ink-soft); line-height:1.5;}
-  .age-note{margin-top:18px; text-align:center; color:var(--ink-soft); font-size:0.95rem;}
-  .age-note b{color:var(--tide-deep);}
 
   /* Om boken (mörk, "under ytan") */
   .deep{background:linear-gradient(180deg, var(--tide-deep) 0%, var(--tide-deeper) 100%); color:#fff; overflow:hidden; padding-top:56px;}
@@ -274,12 +255,6 @@
   .deep h2, .deep h3{color:#fff;}
   .deep h2 em{color:var(--shell-soft);}
   .book-feature{display:grid; gap:44px; align-items:center;}
-  .story-quote{font-family:'Fraunces', serif; font-style:italic; font-weight:400; font-size:clamp(1.45rem, 5vw, 2.1rem); line-height:1.3; letter-spacing:-0.015em; color:#fff; margin-bottom:24px; padding-left:22px; border-left:2px solid var(--shell);}
-  .story-text{color:rgba(255,255,255,0.78); font-size:1.04rem; line-height:1.8; max-width:54ch;}
-  .story-text + .story-text{margin-top:16px;}
-  .story-text strong{color:#fff; font-weight:600;}
-  .themes{display:flex; flex-wrap:wrap; gap:8px; margin:26px 0 0; padding:0; list-style:none;}
-  .themes li{padding:8px 14px; border-radius:100px; font-size:0.86rem; font-weight:500; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.16); color:rgba(255,255,255,0.9);}
   .inside{margin-top:56px;}
   .inside h3{font-size:clamp(1.4rem, 4.5vw, 1.9rem); font-weight:500; margin-bottom:6px;}
   .inside > p{color:rgba(255,255,255,0.72); margin-bottom:22px;}
@@ -289,18 +264,10 @@
   .inside-grid .ic svg{width:22px; height:22px;}
   .inside-grid b{display:block; color:#fff; font-size:1.02rem; margin-bottom:2px;}
   .inside-grid span{color:rgba(255,255,255,0.7); font-size:0.92rem; line-height:1.5;}
-  .facts{display:grid; grid-template-columns:1fr 1fr; gap:1px; margin:28px 0 0; background:rgba(255,255,255,0.12); border-radius:var(--radius-sm); overflow:hidden;}
-  .facts div{background:var(--tide-deep); padding:14px 16px;}
-  .facts dt{font-size:0.74rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--shell-soft);}
-  .facts dd{margin:2px 0 0; color:#fff; font-size:0.95rem;}
 
 
   /* ---------- köp ---------- */
   .buy{background:var(--paper-2);}
-  .steps{display:grid; gap:12px; margin:0 0 32px; padding:0; list-style:none; counter-reset:step;}
-  .steps li{display:flex; gap:14px; align-items:flex-start; font-size:0.95rem; color:var(--ink-soft); line-height:1.5;}
-  .steps li::before{counter-increment:step; content:counter(step); flex-shrink:0; width:34px; height:34px; border-radius:50%; background:var(--card); border:1px solid var(--line); color:var(--tide); display:flex; align-items:center; justify-content:center; font-family:'Fraunces', serif; font-weight:600;}
-  .steps b{color:var(--ink); font-weight:600; display:block;}
   .buy-grid{display:grid; gap:20px; align-items:start;}
   .book-card{background:var(--card); border-radius:var(--radius); overflow:hidden; border:1px solid var(--line-soft); box-shadow:var(--shadow);}
   .book-card-art{background:radial-gradient(circle at 50% 40%, #fff 0%, var(--shell-pale) 70%); display:flex; justify-content:center; padding:28px 0; border-bottom:1px solid var(--line-soft);}
@@ -316,16 +283,10 @@
   .sale-note{margin:-6px 0 18px; font-size:0.9rem; line-height:1.5; color:var(--ink-soft);}
   .sale-note b{color:var(--tide-deep);}
   .sale-badge{display:inline-block; margin-right:6px; padding:3px 10px; border-radius:100px; background:var(--blush); color:var(--tide-deep); font-size:0.7rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; vertical-align:1px;}
-  .book-facts{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:10px;}
-  .book-facts li{display:flex; gap:12px; font-size:0.93rem; color:var(--ink-soft); align-items:flex-start;}
-  .book-facts svg{flex-shrink:0; margin-top:3px; width:16px; height:16px; color:var(--shell);}
   .book-details{margin:20px 0 0; padding-top:16px; border-top:1px solid var(--line-soft); display:grid; gap:7px; font-size:0.88rem;}
   .book-details div{display:grid; grid-template-columns:92px 1fr; gap:12px;}
   .book-details dt{color:var(--ink-faint);}
   .book-details dd{margin:0; color:var(--ink-soft);}
-  .shipping-row{display:flex; justify-content:space-between; align-items:baseline; margin-top:20px; padding-top:16px; border-top:1px solid var(--line-soft); font-size:0.95rem; color:var(--ink-soft);}
-  .shipping-row b{font-family:'Fraunces', serif; font-size:1.2rem; font-weight:600; color:var(--ink);}
-  .shipping-note{font-size:0.84rem; color:var(--ink-faint); margin-top:4px;}
 
   .order-form{background:var(--card); border-radius:var(--radius); border:1px solid var(--line-soft); padding:26px 20px; box-shadow:var(--shadow);}
   .order-form h3{font-size:1.55rem; font-weight:500; margin-bottom:6px;}
@@ -349,7 +310,6 @@
   .order-total b{font-family:'Fraunces', serif; font-size:1.7rem; font-weight:600; color:var(--tide-deep); letter-spacing:-0.02em;}
   .order-total small{display:block; font-size:0.8rem; color:var(--ink-faint);}
   .form-submit{width:100%;}
-  .form-fineprint{text-align:center; font-size:0.84rem; color:var(--ink-soft); margin-top:12px;}
   .pay-logos{display:flex; justify-content:center; align-items:center; gap:14px; margin-top:12px;}
   .pay-logos img{height:26px; width:auto;}
   .form-error{display:none; margin-top:16px; padding:16px 18px; border-radius:var(--radius-sm); font-size:0.94rem; line-height:1.6; background:#FBEAE8; border:1px solid #F0C6C1; color:#8a3f38;}
@@ -357,22 +317,14 @@
   .form-error a{color:#8a3f38; font-weight:600;}
 
   /* Trustpilot i bokkortet vid beställningen */
-  .reviews-box{margin-top:22px; padding-top:20px; border-top:1px solid var(--line); text-align:center;}
-  .reviews-title{font-weight:600; color:var(--ink); font-size:0.95rem; margin-bottom:10px;}
-  .reviews-link{display:inline-block; margin-top:8px; font-size:0.88rem; font-weight:600; color:var(--tide-deep);}
 
   /* För verksamheter */
   .org{background:linear-gradient(180deg, var(--shell-pale) 0%, var(--paper) 100%);}
   .org-card{display:grid; gap:24px; align-items:center; background:var(--card); border:1px solid var(--line-soft); border-radius:var(--radius); box-shadow:var(--shadow); padding:28px 22px;}
-  .org-list{list-style:none; margin:16px 0 0; padding:0; display:grid; gap:10px;}
-  .org-list li{display:flex; gap:10px; color:var(--ink-soft);}
-  .org-list svg{flex:none; width:18px; height:18px; margin-top:4px; color:var(--tide);}
   .libraries{margin-top:24px; padding:18px; border-radius:var(--radius-sm); background:var(--shell-pale); border:1px solid rgba(84,112,255,0.18);}
   .libraries p{color:var(--ink-soft); font-size:0.95rem; line-height:1.6;}
   .libraries .lib-title{display:flex; align-items:center; gap:10px; margin-bottom:6px; color:var(--tide-deep); font-weight:700; font-size:1rem;}
   .libraries .lib-title svg{flex:none; width:22px; height:22px; color:var(--tide);}
-  .lib-list{display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin:12px 0 0; padding:0;}
-  .lib-list li{padding:7px 13px; border-radius:100px; background:var(--card); border:1px solid var(--line); font-size:0.86rem; font-weight:600; color:var(--tide-deep);}
   .org-cta{display:flex; flex-direction:column; gap:10px; padding:22px; border-radius:var(--radius-sm); background:var(--tide-deep); color:#fff;}
   .org-cta p{color:rgba(255,255,255,0.8); font-size:0.95rem;}
   .org-cta b{font-family:'Fraunces', serif; font-size:1.3rem; font-weight:500;}
@@ -448,13 +400,9 @@
   @media (min-width:560px){
     .wrap{padding:0 32px;}
     .nav{padding:12px 32px;}
-    .nav-cta .long{display:inline;}
     .promo-bar .promo-long{display:inline;} .promo-bar .promo-short{display:none;} .promo-bar .promo-cta{display:inline;}
-    .aud-grid{gap:16px;}
-    .aud-card{padding:24px 22px;}
     .form-grid{grid-template-columns:1fr 1fr;}
     .order-form{padding:36px 36px;}
-    .facts{grid-template-columns:repeat(3, 1fr);}
     .inside-grid{grid-template-columns:1fr 1fr;}
     .team-card{padding:32px;}
   }
@@ -470,17 +418,12 @@
     .hero .wrap{grid-template-columns:1.08fr 0.92fr; gap:48px; align-items:center;}
     .hero-lede{font-size:1.18rem;}
     .hero-buy .btn{flex:0 0 auto;}
-    .hero-facts{grid-template-columns:repeat(2, max-content); justify-content:start; gap:12px 40px;}
     .book-stage{height:480px;} .book{--w:265px;} .book-placeholder{height:480px;}
-    .sticker{width:112px; height:112px; right:0; top:10%;} .sticker b{font-size:1.9rem;} .sticker small{font-size:0.68rem;}
     .hero-art::before{width:460px;}
     .waves{height:96px; margin-top:40px;}
-    .aud-grid{grid-template-columns:repeat(4, 1fr); gap:20px;}
-    .aud-card{padding:28px 24px;}
     .book-feature{grid-template-columns:0.85fr 1.15fr; gap:80px;}
     .inside-grid{grid-template-columns:repeat(4, 1fr);}
     .inside-grid li{flex-direction:column;}
-      .steps{grid-template-columns:repeat(3,1fr); gap:24px; margin-bottom:48px;}
     .buy-grid{grid-template-columns:0.82fr 1.18fr; gap:28px;}
     .book-card{position:sticky; top:calc(var(--header-h) + 20px);}
     .book-card-body{padding:30px 32px 32px;}
@@ -492,6 +435,70 @@
     .mission img{width:92px;}
     .foot-grid{grid-template-columns:1.2fr 1fr; gap:48px;}
     .buybar{display:none;}
+  }
+
+  /* ===== Kortare och mer lockande startsida ===== */
+  .hero-proof{display:flex; align-items:center; gap:10px; margin-top:20px; color:var(--ink-soft); font-size:0.95rem;}
+  .hero-proof svg{flex:none; width:22px; height:22px; color:var(--tide);}
+  .deep .section-head p{color:rgba(255,255,255,0.8);}
+  .spreads{list-style:none; display:flex; gap:14px; margin:0; padding:6px max(20px, calc((100vw - var(--max)) / 2 + 32px)) 18px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding:0 20px; scrollbar-width:thin; scrollbar-color:var(--shell-soft) transparent; position:relative;}
+  .spreads li{flex:none; scroll-snap-align:center;}
+  .spreads button{display:block; padding:0; border:6px solid #fff; border-radius:12px; background:#fff; cursor:zoom-in; box-shadow:0 24px 44px -20px rgba(0,0,0,0.7);}
+  .spreads img{display:block; height:210px; width:auto; max-width:none; border-radius:6px;}
+  .spreads-hint{text-align:center; font-size:0.84rem; color:rgba(255,255,255,0.7); margin:4px 0 44px; position:relative;}
+  .page-view{width:100vw; height:100dvh; max-width:none; max-height:none; margin:0; padding:0; border:0; background:rgba(13,10,54,0.94);}
+  .page-scroll{width:100%; height:100%; overflow:auto; display:flex;}
+  .page-scroll img{margin:auto; height:auto; width:min(1000px, 94vw); max-width:none; border-radius:8px;}
+  .spreads-nav{display:flex; align-items:center; justify-content:center; gap:18px; margin:4px 0 44px; position:relative;}
+  .spreads-nav .spreads-hint{margin:0;}
+  .spreads-nav button{display:none; width:48px; height:48px; border-radius:50%; border:1px solid rgba(255,255,255,0.35); background:rgba(255,255,255,0.08); color:#fff; font-size:1.2rem; cursor:pointer;}
+  .spreads-nav button:hover{background:rgba(255,255,255,0.2);}
+  .inside{margin-top:0;}
+  .inside-grid li{padding:14px 16px;}
+  .story{padding-top:48px;}
+  .story .wrap{display:grid; gap:26px; align-items:center;}
+  .story-art{margin:0;}
+  .story-art img{width:100%; height:auto; aspect-ratio:16/10; object-fit:cover; border-radius:var(--radius); box-shadow:var(--shadow);}
+  .story h2{font-size:clamp(2.1rem, 8vw, 3.4rem); font-weight:500; line-height:1.08; letter-spacing:-0.03em; margin-bottom:16px;}
+  .story h2 em{font-style:italic; font-weight:400; color:var(--tide);}
+  .story-body p{color:var(--ink-soft); font-size:1.08rem; line-height:1.7; margin-bottom:14px; max-width:54ch;}
+  .story-body .sign{display:flex; align-items:center; gap:12px; margin:22px 0 0; font-size:0.94rem; line-height:1.4;}
+  .sign img{border-radius:50%; width:52px; height:52px; object-fit:cover;}
+  .sign b{display:block; color:var(--ink);}
+  .ship-line{display:flex; gap:10px; align-items:flex-start; margin-top:6px; color:var(--ink-soft); font-size:0.92rem; line-height:1.45;}
+  .ship-line svg{flex:none; width:16px; height:16px; margin-top:3px; color:var(--shell);}
+  .card-more{border-top:1px solid var(--line-soft); padding:0 22px;}
+  .card-more summary{display:flex; align-items:center; min-height:48px; cursor:pointer; list-style:none; font-weight:600; color:var(--tide); font-size:0.94rem;}
+  .card-more summary::-webkit-details-marker{display:none;}
+  .card-more summary::after{content:'+'; margin-left:auto; font-size:1.3rem;}
+  .card-more[open] summary::after{content:'–';}
+  .card-more .book-details{margin:0 0 18px; padding-top:14px;}
+  .reviews-link{display:flex; align-items:center; gap:8px; min-height:48px; padding:0 22px; border-top:1px solid var(--line-soft); font-size:0.94rem; font-weight:600; color:var(--tide-deep);}
+  .reviews-link .star{color:#00885C;}
+  .org-lede{margin-top:12px; color:var(--ink-soft); line-height:1.65;}
+  @media (max-width:899px){
+    /* mobilen: rubrik, boken, pris och knapp på första skärmen */
+    .hero .wrap > div:first-child{display:contents;}
+    .hero{padding-top:20px;} .hero .wrap{gap:0;}
+    .hero-kicker{order:1;} .hero h1{order:2; margin-bottom:6px;} .hero-art{order:3; margin:0 0 14px;} .hero-cta{order:4;} .hero-lede{order:5; margin:22px 0 0;} .hero-proof{order:6;}
+    .hero-art .book-stage{height:270px;} .hero-art .book{--w:158px;} .hero-art::before{width:240px;} .hero-art .zoom-btn{display:none;} .hero-art .book-shadow{bottom:16px; width:160px; margin-left:-80px;}
+    .page-scroll img.wide{width:auto; height:62dvh;} /* uppslag blir läsbara: svep i sidled */
+    .hero-buy{flex-wrap:nowrap; gap:10px;} .hero-buy .btn{flex:1 1 auto; padding:14px 16px;} .hero-buy .btn-ghost{flex:none;}
+    .back-book .book-stage{height:320px;} .back-book .book{--w:180px;}
+    .buy{padding-top:48px;} .buy .section-head{margin-bottom:18px;}
+    .book-card{display:grid; grid-template-columns:104px 1fr;}
+    .book-card-art{padding:16px 0 16px 16px; border:0; background:none; align-items:flex-start;} .book-card-art img{width:84px;}
+    .book-card-body{padding:16px;} .book-card .title{font-size:1.3rem;} .price-row{margin:8px 0;} .price-row .amount{font-size:1.8rem;} .price-row .unit{font-size:0.84rem;} .sale-note{margin:0 0 8px; font-size:0.84rem;} .book-card .byline{display:none;}
+    .card-more, .reviews-link{grid-column:1 / -1;}
+    .form-grid{grid-template-columns:1fr 1fr;} .field{min-width:0;}
+  }
+  @media (min-width:900px){
+    .spreads{gap:22px;} .spreads img{height:380px;} .spreads-nav{margin-bottom:64px;} .spreads-nav button{display:block;}
+    .deep .section-head{margin-bottom:36px;}
+    .inside-grid{grid-template-columns:1fr;} .inside-grid li{flex-direction:row;}
+    .story .wrap{grid-template-columns:0.9fr 1.1fr; gap:64px;} .story-art img{aspect-ratio:4/3.6;}
+    .buy .section-head{margin-bottom:28px;}
+    .card-more, .reviews-link{padding-left:32px; padding-right:32px;}
   }
 </style>
 </head>
@@ -513,7 +520,7 @@
         <li><a href="#fragor">Frågor</a></li>
       </ul>
     </nav>
-    <a href="#kop" class="nav-cta">Köp<span class="long">&nbsp;boken</span> · <span class="js-price">179</span>&nbsp;kr</a>
+    <a href="#kop" class="nav-cta">Köp boken</a>
     <button class="nav-toggle" id="navToggle" aria-label="Öppna meny" aria-expanded="false" aria-controls="mobilePanel"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -556,20 +563,15 @@
           <span class="pill">Handmålad i akvarell</span>
         </div>
         <h1 id="heroTitle" class="reveal d1">Allt det osagda finns <em>under ytan</em>.</h1>
-        <p class="hero-lede reveal d2">En bilderbok om känslor som inte alltid syns utanpå. <strong>Under Ytan</strong> handlar om osynliga svårigheter, stora känslor och att känna sig annorlunda – för barn som bär på något de inte alltid har ord för, och de vuxna som läser tillsammans med dem.</p>
-        <div class="reveal d3">
-          <p class="hero-price"><b><span class="js-price">179</span> kr</b><s class="js-was" hidden>179 kr</s><span>+ frakt 49 kr</span></p>
+        <p class="hero-lede reveal d2">En bilderbok om känslor som inte alltid syns utanpå. För barn som bär på något de inte har ord för, och för dig som läser tillsammans med dem.</p>
+        <div class="hero-cta reveal d3">
+          <p class="hero-price"><b><span class="js-price">179</span> kr</b><s class="js-was" hidden>179 kr</s><span>+ 49 kr frakt, samma för 1–4 böcker</span></p>
           <div class="hero-buy">
             <a href="#kop" class="btn" id="heroCta">Köp boken <span class="arrow" aria-hidden="true">→</span></a>
-            <a href="#boken" class="btn-ghost">Läs om boken</a>
+            <a href="#boken" class="btn-ghost">Titta i boken</a>
           </div>
         </div>
-        <ul class="hero-facts reveal d3" aria-label="Kort om boken">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span><b>Samtalsguide</b> ingår</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/></svg><span><b>Swish &amp; kort</b></span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span><b>Hela Sverige</b>, 2–4 dagar</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg><span><b>Klammerhäftad</b> bilderbok</span></li>
-        </ul>
+        <p class="hero-proof reveal d3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M8 19V5M12.5 19l-1.5-14M16 19V7h4v12M3 19h18"/></svg><span>Tre bibliotek i Örebro har köpt in boken</span></p>
       </div>
 
       <div class="hero-art reveal d2">
@@ -587,7 +589,6 @@
           <p class="book-hint" aria-hidden="true">↻ <b>Dra</b> för att snurra · <b>tryck</b> för att förstora</p>
         </div>
         <button type="button" class="zoom-btn" data-zoom-for="bookStage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg>Förstora<span class="sr-only"> framsidan</span></button>
-        <div class="sticker" id="priceSticker" aria-hidden="true"><small>Ny bok</small><b>179 kr</b></div>
       </div>
     </div>
 
@@ -603,10 +604,22 @@
   <section class="deep" id="boken" aria-labelledby="bokenTitle">
     <div class="wrap">
       <div class="section-head reveal">
-        <span class="eyebrow">Om boken</span>
+        <span class="eyebrow">Titta i boken</span>
         <h2 id="bokenTitle">Ett moln ingen annan <em>kan se</em></h2>
+        <p>Lio bor på ön Tidvik och har en dag som alla andra, tills känslorna blir för stora för att rymmas. Då kommer åskmolnet.</p>
       </div>
+    </div>
 
+    <!-- Riktiga sidor ur boken: svep i sidled, tryck för att läsa stort -->
+    <ul class="spreads reveal" id="spreads" tabindex="0" aria-label="Sidor ur boken, svep i sidled">
+      <li><button type="button" data-page="assets/uppslag-1.jpg"><img src="assets/uppslag-1.jpg" width="900" height="578" loading="lazy" alt="Uppslag ur boken: en arm i gips, ett plåster på ett knä och en rullstol. Text: ”Det finns saker som är lätta att se. En arm i gips. Ett plåster på ett knä. Eller en rullstol.”"></button></li>
+      <li><button type="button" data-page="assets/uppslag-2.jpg"><img src="assets/uppslag-2.jpg" width="900" height="578" loading="lazy" alt="Uppslag ur boken: en stad om natten under en stjärnhimmel. Text: ”Men vissa saker är osynliga. Ibland kan något kännas jobbigt, även om ingen annan kan se det.”"></button></li>
+      <li><button type="button" data-page="assets/uppslag-3.jpg"><img src="assets/uppslag-3.jpg" width="1000" height="642" loading="lazy" alt="Uppslag ur boken: Lio framför en lång glassdisk full av färger. Text: ”Nu behövde Lio ta ett nytt beslut. Päron. Choklad. Vanilj. Blåbär. Alla smakerna snurrade i huvudet. För Lio var det ett omöjligt val. Som att det fanns oändligt med smaker.”"></button></li>
+      <li class="single"><button type="button" data-page="assets/uppslag-4.jpg"><img src="assets/uppslag-4.jpg" width="518" height="676" loading="lazy" alt="Sida ur boken: Lio med ett stort åskmoln runt huvudet. Text: ”Åskmolnet mullrade. Det växte sig större, och större och större. Nu var det större än Lio.”"></button></li>
+    </ul>
+    <div class="spreads-nav"><button type="button" data-dir="-1" aria-label="Föregående sida">←</button><p class="spreads-hint" aria-hidden="true">Bläddra i sidled · tryck för att läsa</p><button type="button" data-dir="1" aria-label="Nästa sida">→</button></div>
+
+    <div class="wrap">
       <div class="book-feature">
         <!-- 3D-bok som visar baksidan först -->
         <div class="back-book reveal d1">
@@ -624,55 +637,31 @@
           </div>
           <button type="button" class="zoom-btn" data-zoom-for="bookStageBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg>Förstora<span class="sr-only"> baksidan</span></button>
         </div>
-        <div class="reveal d2">
-          <p class="story-quote">”Det finns saker som är lätta att se … Men vissa saker är osynliga.”</p>
-          <p class="story-text">Lio bor på ön Tidvik och har en dag som alla andra, tills känslorna blir för stora för att rymmas. Då kommer åskmolnet. Det växer och växer, tills det är större än Lio själv.</p>
-          <p class="story-text"><strong>Under Ytan</strong> är en bilderbok om stora känslor och osynliga svårigheter, och om att upptäcka att man kanske inte är så ensam som man tror.</p>
-          <ul class="themes" aria-label="Teman i boken">
-            <li>Stora känslor</li>
-            <li>Osynliga svårigheter</li>
-            <li>Att känna sig annorlunda</li>
-            <li>Att inte vara ensam</li>
+        <div class="inside reveal d2">
+          <h3>Mer än en saga</h3>
+          <p>Boken handlar om osynliga svårigheter, till exempel autism och adhd, och om att man kanske inte är så ensam som man tror. Sist i boken finns:</p>
+          <ul class="inside-grid">
+            <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><div><b>Samtalsguide</b><span>Frågor att prata om tillsammans efter läsningen.</span></div></li>
+            <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><div><b>Text till vårdnadshavare</b><span>För de vuxna som läser boken med barnet.</span></div></li>
+            <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5l4 4L8 20H4v-4z"/><path d="M13.5 6.5l4 4"/></svg></span><div><b>Ritsidor</b><span>Sist i boken finns sidor att rita på.</span></div></li>
           </ul>
         </div>
-      </div>
-
-      <div class="inside reveal">
-        <h3>Det här finns i boken</h3>
-        <p>En berättelse om osynliga svårigheter – till exempel autism och adhd – och stöd till er som läser.</p>
-        <ul class="inside-grid">
-          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-4.5 0-9 3.2-9 8 0 3.5 2.6 5.5 5 5.5 1.6 0 2-1 2-2 0-1.3 1-2 2.2-2H15c3.3 0 6-2 6-5 0-2.6-3.7-4.5-9-4.5z"/><circle cx="7.5" cy="10" r="1"/><circle cx="11" cy="7" r="1"/><circle cx="15.5" cy="7.5" r="1"/></svg></span><div><b>Handmålade akvareller</b><span>Varje bild är målad av Nathalie, med akvarell och penna.</span></div></li>
-          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><div><b>Samtalsguide</b><span>Frågor att prata om tillsammans efter läsningen.</span></div></li>
-          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><div><b>Text till vårdnadshavare</b><span>För de vuxna som läser boken med barnet.</span></div></li>
-          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5l4 4L8 20H4v-4z"/><path d="M13.5 6.5l4 4"/></svg></span><div><b>Ritsidor</b><span>Sist i boken finns sidor att rita på.</span></div></li>
-        </ul>
-        <dl class="facts">
-          <div><dt>Ålder</dt><dd>4–8 år, passar även yngre och äldre</dd></div>
-          <div><dt>Format</dt><dd>Klammerhäftad, 2026</dd></div>
-          <div><dt>Språk</dt><dd>Svenska</dd></div>
-          <div><dt>Författare</dt><dd>Nathalie Eriksson och Simon Jonhed</dd></div>
-          <div><dt>Illustratör</dt><dd>Nathalie Eriksson</dd></div>
-          <div><dt>ISBN</dt><dd>978-91-535-1773-3</dd></div>
-        </dl>
       </div>
     </div>
   </section>
   <svg class="wave-edge" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true" style="background:var(--paper)"><path d="M0 0 H1440 V18 C 1200 46, 960 46, 720 22 S 240 0, 0 24Z" fill="#0D0A36"/></svg>
 
-  <!-- FÖR VEM -->
-  <section class="audience" aria-labelledby="audTitle">
+  <!-- NATHALIES BERÄTTELSE (hennes egna ord, samma som tidigare låg under "Läs mer om mig") -->
+  <section class="story" id="nathalie" aria-labelledby="storyTitle">
     <div class="wrap">
-      <div class="section-head center reveal">
-        <span class="eyebrow">För vem?</span>
-        <h2 id="audTitle">För barn – och för alla <em>runt omkring dem</em></h2>
+      <figure class="story-art reveal"><img src="assets/fargladan.jpg" width="800" height="632" loading="lazy" alt="Nathalies färglåda med akvarellfärger, penslar och tuschpennor"></figure>
+      <div class="story-body reveal d1">
+        <span class="eyebrow">Därför finns boken</span>
+        <h2 id="storyTitle">”Den flickan <em>var jag</em>.”</h2>
+        <p>Det fanns en flicka som de flesta inte såg, för det som gjorde ont syntes aldrig utanpå. Den flickan var jag. Jag lärde mig tidigt att bära det tyst. Många sa att jag var jobbig, men ingen frågade hur det kändes.</p>
+        <p>Jag önskar att den här boken hade funnits då. Därför har jag gjort den.</p>
+        <p class="sign"><img src="assets/nathalie.jpg" alt="" width="52" height="52" loading="lazy"><span><b>Nathalie Eriksson</b>har målat varje bild i boken</span></p>
       </div>
-      <ul class="aud-grid">
-        <li class="aud-card reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M2.5 20c0-3.3 2.5-6 5.5-6s5.5 2.7 5.5 6M13.5 20c.3-2.6 1.8-4.5 3.5-4.5s3.3 1.9 3.5 4.5"/></svg></span><h3>Föräldrar</h3><p>Läs tillsammans och hitta ord för det som är svårt att säga.</p></li>
-        <li class="aud-card reveal d1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 4l9 6.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg></span><h3>Förskolor</h3><p>Prata om känslor och olikheter i barngruppen.</p></li>
-        <li class="aud-card reveal d2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M8 19V5M12.5 19l-1.5-14M16 19V7h4v12M3 19h18"/></svg></span><h3>Bibliotek</h3><p>En bilderbok som gör det osynliga synligt.</p></li>
-        <li class="aud-card reveal d3"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/><path d="M12 10v4M10 12h4"/></svg></span><h3>Vården</h3><p>Ett stöd i samtal med barn om det som inte syns.</p></li>
-      </ul>
-      <p class="age-note reveal">Gjord för barn <b>4–8 år</b> – men passar även yngre och äldre.</p>
     </div>
   </section>
 
@@ -682,18 +671,11 @@
       <div class="section-head reveal">
         <span class="eyebrow">Köp boken</span>
         <h2 id="kopTitle">Ta hem <em>Lio</em></h2>
-        <p>Fyll i formuläret och betala direkt med Swish eller kort. Boken skickas inom 1–2 dagar efter att betalningen är mottagen, och leveranstiden är 2–4 dagar.</p>
       </div>
-
-      <ol class="steps reveal">
-        <li><div><b>Beställ</b>Fyll i formuläret nedan.</div></li>
-        <li><div><b>Betala</b>Kontrollera beställningen i kassan och betala med Swish eller kort.</div></li>
-        <li><div><b>Läs tillsammans</b>Boken skickas inom 1–2 dagar efter betalning och är hos dig inom 2–4 dagar.</div></li>
-      </ol>
 
       <div class="buy-grid">
         <aside class="book-card reveal" aria-label="Boken Under Ytan">
-          <div class="book-card-art"><img src="assets/book-front-340.jpg" srcset="assets/book-front-340.jpg 340w, assets/book-front-510.jpg 510w" sizes="150px" alt="Framsidan av boken Under Ytan: Lio fiskar från en segelbåt på havet" width="150" height="196" loading="lazy"></div>
+          <div class="book-card-art"><img src="assets/book-front-340.jpg" srcset="assets/book-front-340.jpg 340w, assets/book-front-510.jpg 510w" sizes="(min-width:900px) 150px, 84px" alt="Framsidan av boken Under Ytan: Lio fiskar från en segelbåt på havet" width="150" height="196" loading="lazy"></div>
           <div class="book-card-body">
             <p class="title">Under Ytan</p>
             <p class="byline">Nathalie Eriksson och Simon Jonhed</p>
@@ -703,44 +685,27 @@
               <span class="unit">/ exemplar + frakt</span>
             </div>
             <p class="sale-note" id="saleNote" hidden></p>
-            <ul class="book-facts">
-              <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg> Bilderbok med en guide för samtal hemma</li>
-              <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg> Skriven för barn, gärna tillsammans med en vuxen</li>
-              <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg> Betala med Swish eller kort</li>
-              <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg> Leveranstid 2–4 dagar, i hela Sverige</li>
-            </ul>
-
+            <p class="ship-line"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg><span>Skickas inom 1–2 dagar, leveranstid 2–4 dagar</span></p>
+            <p class="ship-line"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg><span>14 dagars ångerrätt, vi betalar returen</span></p>
+          </div>
+          <details class="card-more">
+            <summary>Fakta om boken</summary>
             <dl class="book-details">
-              <div><dt>Författare</dt><dd>Nathalie Eriksson och Simon Jonhed</dd></div>
-              <div><dt>Illustratör</dt><dd>Nathalie Eriksson</dd></div>
-              <div><dt>Utgåva</dt><dd>Klammerhäftad, 2026</dd></div>
+              <div><dt>Ålder</dt><dd>4–8 år, passar även yngre och äldre</dd></div>
+              <div><dt>Text</dt><dd>Nathalie Eriksson och Simon Jonhed</dd></div>
+              <div><dt>Bild</dt><dd>Nathalie Eriksson</dd></div>
+              <div><dt>Utgåva</dt><dd>Klammerhäftad, 2026, svenska</dd></div>
               <div><dt>ISBN</dt><dd>978-91-535-1773-3</dd></div>
-              <div><dt>Språk</dt><dd>Svenska</dd></div>
               <div><dt>Vikt</dt><dd>134 g</dd></div>
               <div><dt>Förlag</dt><dd>Tidvatten UF</dd></div>
             </dl>
-
-            <div class="shipping-row">
-              <span>Frakt</span>
-              <b>49 kr</b>
-            </div>
-            <p class="shipping-note">Leveranstid 2–4 dagar. Samma frakt oavsett hur många böcker du beställer.</p>
-
-            <div class="reviews-box">
-              <p class="reviews-title">Vad tycker våra kunder?</p>
-              <!-- TrustBox widget - Review Collector (gratisplanen: knapp för att lämna omdöme) -->
-              <div class="trustpilot-widget" data-locale="sv-SE" data-template-id="56278e9abfbbba0bdcd568bc" data-businessunit-id="6ad1dc7ac306c18a13303e62" data-style-height="52px" data-style-width="100%" data-token="8278bb29-43fd-4e08-aaea-13d17f104866">
-                <a href="https://se.trustpilot.com/review/tidvattenuf.se" target="_blank" rel="noopener">Trustpilot</a>
-              </div>
-              <!-- End TrustBox widget -->
-              <a class="reviews-link" href="https://se.trustpilot.com/review/tidvattenuf.se" target="_blank" rel="noopener">Läs omdömen på Trustpilot <span aria-hidden="true">→</span><span class="sr-only"> (öppnas i ny flik)</span></a>
-            </div>
-          </div>
+          </details>
+          <a class="reviews-link" href="https://se.trustpilot.com/review/tidvattenuf.se" target="_blank" rel="noopener"><span class="star" aria-hidden="true">★</span> Läs omdömen på Trustpilot<span class="sr-only"> (öppnas i ny flik)</span></a>
         </aside>
 
         <form class="order-form reveal d1" id="orderForm">
           <h3>Din beställning</h3>
-          <p>Fyll i dina uppgifter och välj antal. I nästa steg ser du en sammanfattning av din beställning och väljer hur du vill betala.</p>
+          <p>I nästa steg ser du hela beställningen och väljer Swish eller kort.</p>
 
           <div class="form-grid">
             <div class="field">
@@ -775,7 +740,7 @@
                 <option value="3">3 exemplar – 537 kr</option>
                 <option value="4">4 exemplar – 716 kr</option>
               </select>
-              <p class="bulk-note"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2"/><path d="M3 5l7 6 7-6"/></svg><span><b>Vill du köpa fler böcker?</b> Är du företag, skola, förskola eller privatperson och vill beställa fler än 4 exemplar – hör av dig till <a href="mailto:tidvattenuf.info@gmail.com?subject=Större%20beställning%20av%20Under%20Ytan">tidvattenuf.info@gmail.com</a> så ordnar vi det.</span></p>
+              <p class="bulk-note"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2"/><path d="M3 5l7 6 7-6"/></svg><span><b>Fler än 4?</b> Mejla <a href="mailto:tidvattenuf.info@gmail.com?subject=Större%20beställning%20av%20Under%20Ytan">tidvattenuf.info@gmail.com</a> så ordnar vi det.</span></p>
             </div>
           </div>
 
@@ -785,7 +750,6 @@
           </div>
 
           <button type="submit" class="btn form-submit" id="submitBtn">Gå till kassan <span class="arrow" aria-hidden="true">→</span></button>
-          <p class="form-fineprint">Du ser hela beställningen innan du betalar med <b>Swish</b> eller <b>kort</b>.</p>
           <div class="pay-logos" aria-hidden="true"><img src="assets/pay-swish.png" alt="" width="19" height="26"><img src="assets/pay-mastercard.png" alt="" width="46" height="26"></div>
 
           <div class="form-error" id="formError" role="alert"></div>
@@ -801,25 +765,15 @@
         <div>
           <span class="eyebrow">För verksamheter</span>
           <h2 id="orgTitle" style="font-size:clamp(1.8rem, 6vw, 2.8rem); font-weight:500; letter-spacing:-0.03em; line-height:1.1;">För förskolor, bibliotek <em style="font-style:italic; font-weight:400; color:var(--tide);">och vården</em></h2>
-          <ul class="org-list">
-            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg><span>En bilderbok att läsa högt och prata kring – om känslor, olikheter och det som inte syns.</span></li>
-            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg><span>Sist i boken finns en samtalsguide, en text till vårdnadshavare och ritsidor.</span></li>
-            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg><span>Gjord för barn 4–8 år, men passar även yngre och äldre.</span></li>
-          </ul>
+          <p class="org-lede">En bilderbok att läsa högt och prata kring, med samtalsguide och ritsidor.</p>
           <div class="libraries">
             <p class="lib-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M8 19V5M12.5 19l-1.5-14M16 19V7h4v12M3 19h18"/></svg>Finns att låna på biblioteket i Örebro</p>
             <p>Stadsbiblioteket, biblioteket i Vivalla och biblioteket i Haga i Örebro har köpt in Under Ytan och samarbetar med oss. Där kan du låna boken.</p>
-            <ul class="lib-list" aria-label="Bibliotek där du kan låna boken">
-              <li>Stadsbiblioteket</li>
-              <li>Biblioteket i Vivalla</li>
-              <li>Biblioteket i Haga</li>
-            </ul>
           </div>
         </div>
         <div class="org-cta">
           <b>Vill ni beställa flera exemplar?</b>
           <p>Hör av er så ordnar vi en större beställning till er verksamhet.</p>
-          <a class="mail" href="mailto:tidvattenuf.info@gmail.com?subject=Beställning%20till%20verksamhet%20–%20Under%20Ytan">tidvattenuf.info@gmail.com</a>
           <a class="btn btn-light" href="mailto:tidvattenuf.info@gmail.com?subject=Beställning%20till%20verksamhet%20–%20Under%20Ytan">Mejla oss <span class="arrow" aria-hidden="true">→</span></a>
         </div>
       </div>
@@ -873,8 +827,7 @@
           <details class="contact-reveal bio-reveal">
             <summary>Läs mer om mig</summary>
             <div class="bio">
-              <p>Det fanns en flicka som de flesta inte såg, för det som gjorde ont syntes aldrig utanpå. Den flickan var jag. Jag lärde mig tidigt att bära det tyst. Många sa att jag var jobbig, men ingen frågade hur det kändes.</p>
-              <p>Jag önskar att den här boken hade funnits då. Därför har jag gjort den. Under Ytan bygger på mina egna erfarenheter, och jag har målat varje sida själv, med akvarell och penna. Varje bild tog flera timmar, och det var värt varenda en.</p>
+              <p>Under Ytan bygger på mina egna erfarenheter, och jag har målat varje sida själv, med akvarell och penna. Varje bild tog flera timmar, och det var värt varenda en.</p>
               <p class="bio-end">Det här är vår bok till den lilla versionen av mig, och till alla som någon gång känt sig för mycket. 🌊</p>
             </div>
           </details>
@@ -903,32 +856,20 @@
           <div class="a">Under Ytan är gjord för barn i åldern 4–8 år, men passar även yngre och äldre. Den är skriven för att läsas tillsammans med en vuxen.</div>
         </details>
         <details>
-          <summary>Vad finns i boken förutom berättelsen?</summary>
-          <div class="a">Sist i boken finns en samtalsguide, en text till vårdnadshavare och ritsidor. Alla bilder är handmålade i akvarell av Nathalie.</div>
-        </details>
-        <details>
           <summary>Hur betalar jag?</summary>
           <div class="a">Med Swish eller kort. Du fyller i dina uppgifter och antal, ser hela beställningen i kassan och betalar sedan. Kortbetalningen sker säkert via Stripe.</div>
         </details>
         <details>
           <summary>Vad kostar frakten och när kommer boken?</summary>
-          <div class="a">Frakten kostar 49 kr, oavsett hur många böcker du beställer. Boken skickas inom 1–2 dagar efter att betalningen har kommit in, och leveranstiden är 2–4 dagar. Vi skickar i hela Sverige.</div>
+          <div class="a">Frakten kostar 49 kr, oavsett hur många böcker du beställer. Boken skickas inom 1–2 dagar efter att betalningen har kommit in, och leveranstiden är 2–4 dagar. Vi skickar i hela Sverige. Du får en bekräftelse på mejlen, så kolla skräpposten om du inte ser den.</div>
         </details>
         <details>
           <summary>Kan jag beställa fler än 4 böcker?</summary>
           <div class="a">Ja! Mejla <a href="mailto:tidvattenuf.info@gmail.com?subject=Större%20beställning%20av%20Under%20Ytan">tidvattenuf.info@gmail.com</a> så ordnar vi en större beställning – till exempel till en förskola, skola eller ett bibliotek.</div>
         </details>
         <details>
-          <summary>Kan jag låna boken på biblioteket?</summary>
-          <div class="a">Ja! Stadsbiblioteket, biblioteket i Vivalla och biblioteket i Haga i Örebro har köpt in Under Ytan och samarbetar med oss. Där kan du låna boken.</div>
-        </details>
-        <details>
-          <summary>Får jag en bekräftelse på min beställning?</summary>
-          <div class="a">Ja, en bekräftelse skickas till din e-post. Ser du den inte – kolla skräpposten.</div>
-        </details>
-        <details>
-          <summary>Vilka står bakom boken?</summary>
-          <div class="a">Simon Jonhed och Nathalie Eriksson, som driver UF-företaget Tidvatten UF på Affärsgymnasiet i Örebro. <a href="#om-oss">Läs mer om oss</a>.</div>
+          <summary>Kan jag ångra köpet?</summary>
+          <div class="a">Ja. Du har 14 dagar på dig från dagen du får boken, och vi betalar returfrakten. Använd formuläret <a href="angra.html">Ångra ditt köp</a>.</div>
         </details>
       </div>
     </div>
@@ -987,6 +928,8 @@
   </div>
 </footer>
 
+<dialog class="page-view" id="pageView" aria-label="Sida ur boken"><button type="button" class="book-modal-close" id="pageClose" aria-label="Stäng">&times;</button><div class="page-scroll"><img id="pageImg" src="" alt=""></div></dialog>
+
 <!-- Köpknapp som följer med när man scrollar (bara mobil) -->
 <div class="buybar" id="buyBar" aria-hidden="true">
   <div class="t"><b>Under Ytan</b><span><span class="js-price">179</span> kr + frakt</span></div>
@@ -1031,7 +974,6 @@
       }
       document.querySelectorAll('.js-price').forEach(el => el.textContent = JULREA.price);
       document.querySelectorAll('.js-was').forEach(el => { el.textContent = `${ORDINARY_PRICE} kr`; el.hidden = false; });
-      document.getElementById('priceSticker').innerHTML = `<small>Julpris</small><b>${JULREA.price} kr</b><s>${ORDINARY_PRICE} kr</s>`;
       document.getElementById('priceAmount').textContent = `${JULREA.price} kr`;
       document.getElementById('priceWas').hidden = false;
       saleNote.innerHTML = `<span class="sale-badge">Julrea</span>Julpriset gäller t.o.m. <b>24 december</b>.`
@@ -1172,6 +1114,16 @@
     window.__books = byId; // används av testerna
   })();
 
+  /* ---------- sidor ur boken: tryck för att läsa stort ---------- */
+  (function(){
+    const view = document.getElementById('pageView'), img = document.getElementById('pageImg');
+    document.querySelectorAll('[data-page]').forEach(b => b.addEventListener('click', () => { img.src = b.dataset.page; img.alt = b.querySelector('img').alt; img.classList.toggle('wide', b.querySelector('img').width > b.querySelector('img').height); view.showModal(); }));
+    const row = document.getElementById('spreads');
+    document.querySelectorAll('[data-dir]').forEach(b => b.addEventListener('click', () => row.scrollBy({ left: b.dataset.dir * row.clientWidth * 0.6, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })));
+    document.getElementById('pageClose').addEventListener('click', () => view.close());
+    view.addEventListener('click', e => { if (!e.target.closest('img, button')) view.close(); });
+  })();
+
   /* ---------- scroll-animationer ---------- */
   const io = new IntersectionObserver((entries) => {
     entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('in-view'); io.unobserve(entry.target); } });
@@ -1192,8 +1144,6 @@
   })();
 </script>
 
-<!-- TrustBox script -->
-<script type="text/javascript" src="https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js" async></script>
 <script>
   /* ---------- beställningsformuläret: uppgifter + antal → kassan (kassa.html) ---------- */
   const form = document.getElementById('orderForm');

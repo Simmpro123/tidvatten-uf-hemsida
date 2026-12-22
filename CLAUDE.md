@@ -18,6 +18,8 @@ Hemsidan för Tidvatten UF (UF-företag, Ekonomiprogrammet åk 3). En enda stati
 - Formuläret sparar beställningen i sessionStorage och skickar kunden till `kassa.html` (sammanfattning, antal, Ändra, val av Swish/kort). `tack.html` visar kvitto: kort via `?session_id=` (hämtas från kassatjänsten), Swish via `?betalt=swish` + sessionStorage.
 - `assets/butik.js` – gemensamt för alla sidor: `ORDINARY_PRICE`, `SHIPPING`, `JULREA`, EmailJS-id:n, Swish-nummer/QR, reservlänkar till Stripe (`STRIPE_LINKS`), `SHOP_API`, testläget.
 
+- Startsidan (kortad 2026-12-22): `Titta i boken` = `.spreads` med `assets/uppslag-1..4.jpg` (riktiga sidor, tagna ur affärsplanens PDF), Nathalies berättelse i `#nathalie`. Klassen `.pages` är pappret i 3D-boken - använd inte namnet till annat. Trustpilot är bara en länk. Håll sidan kort: säg varje sak en gång.
+
 ## Betalning
 - Swish: nummer i `SWISH_NUMBER`. Beställningsmejlen (EmailJS: `template_0svvp2p` till företaget, `template_98bke5h` till kunden) skickas från kassan när kunden trycker "Betala med Swish". Swish-betalningen kontrolleras manuellt i appen.
 - Kort: kassan anropar Cloudflare Worker `tidvatten-kassa` (koden i `worker/`, https://tidvatten-kassa.tidvattenuf.workers.dev/api/...), som skapar en Stripe Checkout Session (pris efter datum + frakt, namn/adress i metadata). Stripe-webhooken `we_1Uo17U6QRMIxLUuSOivxK40g` (checkout.session.completed) gör att workern skickar båda mejlen via EmailJS REST först när betalningen gått igenom. Svarar workern inte används reservlänkarna och mejlen skickas från sidan som förut.
