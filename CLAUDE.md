@@ -29,8 +29,8 @@ Hemsidan för Tidvatten UF (UF-företag, Ekonomiprogrammet åk 3). En enda stati
 - `client_reference_id` får bara vara A–Z/0–9, därför görs å/ä/ö om i referensen.
 
 ## Köpvillkor, ångerfunktion och integritet
-- `villkor.html`, `integritet.html` och `angra.html` delar `assets/info.css`. Länkarna (Ångra ditt köp, Köpvillkor, Integritet) ska finnas i sidfoten på **alla** sidor. Säljarens uppgifter (Simon Jonhed, Timmerbacken 1, 703 79 Örebro, 079-340 62 48) finns även i `emails/kund.html` och `emails/anger.html` – ändra på alla ställen.
-- Ångerfunktionen (krav enligt 2 kap. 10 a § distansavtalslagen): `angra.html` → `POST /api/withdraw` i workern → mallen `emails/anger.html` mejlas till kunden (mottagningsbevis med datum och klockslag) och till oss. Mall-id ligger i `EMAILJS_TEMPLATE_WITHDRAW` i `worker/wrangler.toml`. Fungerar lika för Swish och kort. Kräv aldrig skäl och ta inte bort klockslaget.
+- `villkor.html`, `integritet.html` och `angra.html` delar `assets/info.css`. Länkarna (Ångra ditt köp, Köpvillkor, Integritet) ska finnas i sidfoten på **alla** sidor. Säljarens uppgifter (Simon Jonhed, Timmerbacken 1, 703 79 Örebro, 079-340 62 48) finns även i `emails/kund.html` och `emails/foretag.html` – ändra på alla ställen.
+- Ångerfunktionen (krav enligt 2 kap. 10 a § distansavtalslagen): `angra.html` → `POST /api/withdraw` i workern → ångerdelen av mallen `emails/foretag.html` (parametern `a`) mejlas till kunden (mottagningsbevis med datum och klockslag) och till oss. Samma EmailJS-mall som beställningsmejlet till oss, för gratisplanen har bara två mallar. Fungerar lika för Swish och kort. Kräv aldrig skäl och ta inte bort klockslaget.
 - Säljaren betalar returfrakten. Hela beloppet inkl. 49 kr frakt återbetalas inom 14 dagar. Återbetalningen görs för hand i Swish/Stripe.
 - Ny tjänst eller nytt externt skript på sidan → uppdatera mottagarlistan i `integritet.html`.
 

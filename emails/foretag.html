@@ -1,7 +1,83 @@
-<!-- EmailJS-mall: ny beställning till företaget (template_0svvp2p)
-     Ämne:      Ny beställning {{order_ref}} – {{qty}} st, {{total_price}} kr ({{pay_method}})
-     Till:      tidvattenuf.info@gmail.com
-     Svara till: {{reply_to}}   (då svarar ni direkt till kunden) -->
+<!-- EmailJS-mall template_0svvp2p – två mejl i en mall (gratisplanen har bara två mallar):
+       a = "1"  ångermeddelande: mottagningsbevis till kunden + kopia till oss (skickas av /api/withdraw i workern)
+       a saknas ny beställning till företaget
+     Ämne (max 70 tecken): {{#a}}Ångrat köp{{/a}}{{^a}}Ny beställning{{/a}} {{order_ref}}
+     Till:       {{to_email}}
+     Svara till: {{reply_to}} -->
+{{#a}}
+<div style="margin:0; padding:0; background:#F7F2EA;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F7F2EA;">
+  <tr>
+    <td align="center" style="padding:32px 12px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px; background:#FFFDF9; border-radius:16px; border:1px solid #E6DCCB; font-family:Arial, Helvetica, sans-serif; color:#1C1A3A;">
+        <tr>
+          <td align="center" style="padding:36px 32px 8px;">
+            <img src="https://tidvattenuf.se/assets/logo-email.png" width="110" alt="Tidvatten UF" style="display:block; width:110px; height:auto; border:0;">
+          </td>
+        </tr>
+        <tr>
+          <td align="center" style="padding:16px 32px 4px;">
+            <h1 style="margin:0; font-family:Georgia, 'Times New Roman', serif; font-size:26px; line-height:1.25; font-weight:normal; color:#15104F;">Ångermeddelandet är mottaget</h1>
+          </td>
+        </tr>
+        <tr>
+          <td align="center" style="padding:8px 40px 24px; font-size:15px; line-height:1.6; color:#57566F;">
+            Det här mejlet är beviset på att vi har tagit emot meddelandet och när det kom in. Spara det gärna.
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:0 32px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-size:15px; color:#1C1A3A;">
+              <tr>
+                <td style="padding:10px 0; border-bottom:1px solid #EFE7DA; color:#57566F;">Mottaget</td>
+                <td align="right" style="padding:10px 0; border-bottom:1px solid #EFE7DA; font-weight:bold;">{{received_at}}</td>
+              </tr>
+              <tr>
+                <td style="padding:10px 0; border-bottom:1px solid #EFE7DA; color:#57566F;">Meddelande</td>
+                <td align="right" style="padding:10px 0; border-bottom:1px solid #EFE7DA;">Jag ångrar mitt köp av Under Ytan</td>
+              </tr>
+              <tr>
+                <td style="padding:10px 0; border-bottom:1px solid #EFE7DA; color:#57566F;">Beställning</td>
+                <td align="right" style="padding:10px 0; border-bottom:1px solid #EFE7DA;">{{order_ref}}</td>
+              </tr>
+              <tr>
+                <td style="padding:10px 0; border-bottom:1px solid #EFE7DA; color:#57566F;">Namn</td>
+                <td align="right" style="padding:10px 0; border-bottom:1px solid #EFE7DA;">{{customer_name}}</td>
+              </tr>
+              <tr>
+                <td style="padding:10px 0; color:#57566F;">E-post</td>
+                <td align="right" style="padding:10px 0;">{{customer_email}}</td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:24px 32px 0; font-size:15px; line-height:1.6; color:#57566F;">
+            <strong style="color:#1C1A3A;">Vad händer nu?</strong><br>
+            1. Boken skickas tillbaka inom 14 dagar till <strong style="color:#1C1A3A;">Tidvatten UF, Simon Jonhed, Timmerbacken 1, 703 79 Örebro</strong>.<br>
+            2. Vi betalar returfrakten. Spara kvittot om du lägger ut för portot.<br>
+            3. Hela beloppet, även frakten, betalas tillbaka senast 14 dagar efter meddelandet, på samma sätt som köpet betalades. Vi får vänta tills boken har kommit eller det har visats att den är skickad.
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:24px 32px 32px; font-size:15px; line-height:1.6; color:#57566F;">
+            Frågor? Skriv till <a href="mailto:tidvattenuf.info@gmail.com" style="color:#2A1DB5;">tidvattenuf.info@gmail.com</a> eller ring 079-340 62 48.
+            <p style="margin:18px 0 0; color:#1C1A3A;">Varma hälsningar,<br><strong>Simon &amp; Nathalie</strong><br>Tidvatten UF</p>
+          </td>
+        </tr>
+        <tr>
+          <td align="center" style="padding:20px 32px; background:#15104F; border-radius:0 0 15px 15px; font-size:12px; line-height:1.6; color:#A9B6FF;">
+            Tidvatten UF · Timmerbacken 1, 703 79 Örebro<br>
+            <a href="https://tidvattenuf.se" style="color:#FFFFFF; text-decoration:none;">tidvattenuf.se</a>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+</div>
+{{/a}}
+{{^a}}
 <div style="margin:0; padding:0; background:#F7F2EA;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F7F2EA;">
   <tr>
@@ -122,3 +198,4 @@
   </tr>
 </table>
 </div>
+{{/a}}

@@ -204,14 +204,14 @@ async function withdraw(req, env, origin) {
   if (!ref) throw new PublicError(400, 'Fyll i beställningsnumret eller datumet du köpte');
   if (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email)) throw new PublicError(400, 'Kontrollera e-postadressen');
   if (b.confirmed !== true) throw new PublicError(400, 'Bekräfta att du ångrar köpet');
-  if (!env.EMAILJS_TEMPLATE_WITHDRAW) throw new PublicError(503, 'Ångerfunktionen är inte igång just nu');
 
   const received = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Stockholm', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(at);
-  const params = { order_ref: ref, customer_name: name, customer_email: email, received_at: received };
+  // a = '1' visar ångerdelen av mallen (emails/foretag.html)
+  const params = { a: '1', order_ref: ref, customer_name: name, customer_email: email, received_at: received };
   // Mejlet till oss först: går det inte får kunden veta att meddelandet inte kom fram
-  await sendEmail(env, env.EMAILJS_TEMPLATE_WITHDRAW, { ...params, to_email: OWNER_EMAIL, reply_to: email });
+  await sendEmail(env, EMAILJS.owner, { ...params, to_email: OWNER_EMAIL, reply_to: email });
   let mailed = true;
-  try { await sendEmail(env, env.EMAILJS_TEMPLATE_WITHDRAW, { ...params, to_email: email, reply_to: OWNER_EMAIL }); }
+  try { await sendEmail(env, EMAILJS.owner, { ...params, to_email: email, reply_to: OWNER_EMAIL }); }
   catch (e) { mailed = false; console.error('Mottagningsbeviset kunde inte skickas', ref, e.message); }
   return { ok: true, received_at: received, customer_mailed: mailed };
 }
