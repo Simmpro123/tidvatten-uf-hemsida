@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..800,50;1,9..144,400..700,50&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..800,50;1,9..144,400..700,50&family=EB+Garamond:ital,wght@1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/book-front.jpg">
 <script type="application/ld+json">
 {
@@ -107,7 +107,7 @@
   .eyebrow::before{content:''; width:22px; height:2px; border-radius:2px; background:currentColor; opacity:.6;}
 
   /* ---------- sidhuvud ---------- */
-  header{position:sticky; top:0; z-index:100; background:rgba(247,242,234,0.86); backdrop-filter:saturate(1.4) blur(14px); -webkit-backdrop-filter:saturate(1.4) blur(14px); transition:box-shadow .3s ease;}
+  header{position:sticky; top:0; z-index:100; background:rgba(247,242,234,0.97); backdrop-filter:saturate(1.4) blur(14px); -webkit-backdrop-filter:saturate(1.4) blur(14px); transition:box-shadow .3s ease;}
   header.scrolled{box-shadow:0 1px 0 var(--line);}
   .nav{display:flex; align-items:center; gap:12px; padding:10px 20px; max-width:var(--max); margin:0 auto; min-height:var(--header-h);}
   .brand{display:flex; align-items:center; gap:9px; text-decoration:none; margin-right:auto;}
@@ -309,7 +309,7 @@
   .order-total small{display:block; font-size:0.8rem; color:var(--ink-faint);}
   .form-submit{width:100%;}
   .pay-logos{display:flex; justify-content:center; align-items:center; gap:14px; margin-top:12px;}
-  .pay-logos img{height:26px; width:auto;}
+  .pay-logos img{height:38px; width:auto;}
   .form-error{display:none; margin-top:16px; padding:16px 18px; border-radius:var(--radius-sm); font-size:0.94rem; line-height:1.6; background:#FBEAE8; border:1px solid #F0C6C1; color:#8a3f38;}
   .form-error.show{display:block;}
   .form-error a{color:#8a3f38; font-weight:600;}
@@ -387,7 +387,7 @@
 
   /* ---------- köpknapp som följer med i mobilen ---------- */
   .buybar{position:fixed; left:12px; right:12px; bottom:calc(12px + env(safe-area-inset-bottom)); z-index:90; display:flex; align-items:center; gap:12px; padding:10px 10px 10px 16px;
-    background:rgba(21,16,79,0.96); color:#fff; border-radius:100px; box-shadow:0 16px 40px -12px rgba(13,10,54,0.6); transform:translateY(140%); transition:transform .4s var(--ease);}
+    background:#241C7A; border:1px solid rgba(255,255,255,.28); color:#fff; border-radius:100px; box-shadow:0 16px 40px -12px rgba(13,10,54,0.6); transform:translateY(140%); transition:transform .4s var(--ease);}
   .buybar.show{transform:none;}
   .buybar .t{display:flex; flex-direction:column; line-height:1.2; min-width:0;}
   .buybar .t b{font-family:'Fraunces', serif; font-weight:500; font-size:1.02rem;}
@@ -464,13 +464,16 @@
   .flip.big{--pw:calc(min(48vw, (100dvh - 210px) / 1.36) * var(--zoom, 1)); /* sidorna ritas om vid zoom, så att texten blir skarp */ position:fixed; inset:0; z-index:300; margin:0; padding:12px 0; display:flex; flex-direction:column; justify-content:center; background:radial-gradient(circle at 50% 40%, #2A2470, var(--tide-deeper)); opacity:1; transform:none;}
   .flip.big .flip-view{flex:1; display:flex; align-items:center; justify-content:center; touch-action:none; padding:0;} .flip.big .flip-book{margin:0; flex:none;}
   .flip.big .flip-book{transform:translate(var(--px, 0px), var(--py, 0px)) translateX(calc(var(--pw) * var(--shift, 0)));} /* helt plant = skarpast text */
-  .flip-read{max-width:44ch; min-height:7.6em; margin:14px auto 0; padding:0 20px; font-family:'Fraunces', serif; font-size:1.06rem; line-height:1.5; color:#fff; text-wrap:balance;}
+  .flip-read{max-width:44ch; min-height:3.1em; margin:14px auto 0; padding:0 20px; font-family:'Fraunces', serif; font-size:1.06rem; line-height:1.5; color:#fff; text-wrap:balance;}
   .flip-read:empty::before{content:'';} .flip.big .flip-read{display:none;}
   .leaf .pg.storm, .leaf .pg.cta{display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:8%; font-family:'Fraunces', serif; font-size:calc(var(--pw) * .066); line-height:1.35;}
   .leaf .pg.storm{background:radial-gradient(circle at 50% 30%, #6F6E80, #2C2A45 70%); color:#fff;} .pg.storm b{font-size:1.75em; font-weight:500;}
   .leaf .pg.cta{color:var(--ink); gap:.7em;} .pg.cta p{text-wrap:balance;} .pg.cta .cta-h{font-size:1.65em; line-height:1.1; color:var(--tide-deep); font-weight:500;}
   .pg.cta .cta-btn{position:relative; z-index:2; display:flex; align-items:center; justify-content:center; flex:none; min-height:max(46px, 2.5em); padding:0 1.5em; border-radius:100px; background:var(--tide-deep); color:#fff; font-family:'Inter', sans-serif; font-weight:600; font-size:max(15px, .95em); text-decoration:none; cursor:pointer;}
   .pg.cta .cta-btn:hover{background:var(--tide);} .pg.cta .cta-s{font-family:'Inter', sans-serif; font-size:max(12px, .72em); color:var(--ink-soft);}
+  .pg .ded-bg{transform:scale(1.12); transform-origin:75% 45%;} /* färgfläcken lite större så att hela texten ligger på blått */
+  .pg .ded{position:absolute; left:0; right:7%; top:45.5%; text-shadow:0 0 .3em #1d3a78, 0 0 .12em #1d3a78; transform:translateY(-50%); text-align:center; color:#fff; font-family:'EB Garamond', 'Palatino Linotype', serif; font-style:italic; font-weight:600; font-size:calc(var(--pw) * .057); line-height:1.32;}
+  .flip.big.solo{--pw:calc(min(94vw, (100dvh - 200px) / 1.34) * var(--zoom, 1));} /* mobil: en sida i taget, så att texten blir stor */
   .flip.big .flip-zoom{display:flex;} .flip.big .zoom-btn svg{display:none;} .flip.big .zoom-btn{padding-left:18px; padding-right:18px;}
   .inside{margin-top:0;}
   .inside-grid li{padding:14px 16px;}
@@ -508,7 +511,7 @@
     .form-grid{grid-template-columns:1fr 1fr;} .field{min-width:0;}
   }
   @media (min-width:900px){
-    .flip-read{min-height:4.6em; font-size:1.2rem; max-width:62ch;} .flip{--pw:min(31vw, 440px, max(260px, calc((100vh - 340px) / 1.3077))); margin-bottom:72px;}
+    .flip-read{min-height:3.1em; font-size:1.2rem; max-width:62ch;} .flip{--pw:min(31vw, 440px, max(260px, calc((100vh - 340px) / 1.3077))); margin-bottom:72px;}
     .deep .section-head{margin-bottom:36px;}
     .inside-grid{grid-template-columns:repeat(3, 1fr);} .inside-grid li{flex-direction:row;}
     .story-body{max-width:720px; margin:0 auto;} .story-body p{font-size:1.18rem;}
@@ -629,13 +632,13 @@
     <div class="flip reveal" id="flip">
       <div class="flip-view" id="flipView" tabindex="0" role="group" aria-roledescription="bok att bläddra i" aria-label="Under Ytan, de första sidorna. Bläddra med vänster- och högerpil.">
         <div class="flip-book" id="flipBook">
-          <div class="leaf cover"><div class="pg r"><img src="assets/book-front.jpg" alt="" draggable="false"></div><div class="pg l"><img src="assets/sida-1l.jpg?v=3" alt="" draggable="false" loading="lazy"></div></div>
-          <div class="leaf"><div class="pg r"><img src="assets/sida-1r.jpg?v=3" alt="" draggable="false" loading="lazy"></div><div class="pg l"></div></div>
-          <div class="leaf"><div class="pg r"><img src="assets/sida-2r.jpg?v=3" alt="" draggable="false" loading="lazy"></div><div class="pg l"></div></div>
-          <div class="leaf"><div class="pg r"><img src="assets/sida-3r.jpg?v=3" alt="" draggable="false" loading="lazy"></div><div class="pg l"><img src="assets/sida-4l.jpg?v=3" alt="" draggable="false" loading="lazy"></div></div>
-          <div class="leaf"><div class="pg r"><img src="assets/sida-4r.jpg?v=3" alt="" draggable="false" loading="lazy"></div><div class="pg l"><img src="assets/sida-5l.jpg?v=3" alt="" draggable="false" loading="lazy"></div></div>
-          <div class="leaf"><div class="pg r"><img src="assets/sida-5r.jpg?v=3" alt="" draggable="false" loading="lazy"></div><div class="pg l"><img src="assets/sida-6l.jpg?v=3" alt="" draggable="false" loading="lazy"></div></div>
-          <div class="leaf"><div class="pg r"><img src="assets/sida-6r.jpg?v=3" alt="" draggable="false" loading="lazy"></div><div class="pg l storm"><p>Men så kommer<br><b>åskmolnet.</b></p></div></div>
+          <div class="leaf cover"><div class="pg r"><img src="assets/book-front.jpg" alt="" draggable="false"></div><div class="pg l"><img src="assets/sida-1l.jpg?v=5" alt="" draggable="false" loading="lazy"></div></div>
+          <div class="leaf"><div class="pg r"><img src="assets/sida-1r.jpg?v=5" alt="" draggable="false" loading="lazy"></div><div class="pg l"></div></div>
+          <div class="leaf"><div class="pg r"><img src="assets/sida-2r.jpg?v=5" alt="" draggable="false" loading="lazy"></div><div class="pg l"></div></div>
+          <div class="leaf"><div class="pg r"><img class="ded-bg" src="assets/sida-3r.jpg?v=5" alt="" draggable="false" loading="lazy"><p class="ded">Till flickan ingen såg,<br>för det som gjorde ont<br>syntes aldrig utanpå.<br>Den här boken kommer<br>för sent för henne –<br>och i tid för någon annan.</p></div><div class="pg l"><img src="assets/sida-4l.jpg?v=5" alt="" draggable="false" loading="lazy"></div></div>
+          <div class="leaf"><div class="pg r"><img src="assets/sida-4r.jpg?v=5" alt="" draggable="false" loading="lazy"></div><div class="pg l"><img src="assets/sida-5l.jpg?v=5" alt="" draggable="false" loading="lazy"></div></div>
+          <div class="leaf"><div class="pg r"><img src="assets/sida-5r.jpg?v=5" alt="" draggable="false" loading="lazy"></div><div class="pg l"><img src="assets/sida-6l.jpg?v=5" alt="" draggable="false" loading="lazy"></div></div>
+          <div class="leaf"><div class="pg r"><img src="assets/sida-6r.jpg?v=5" alt="" draggable="false" loading="lazy"></div><div class="pg l storm"><p>Men så kommer<br><b>åskmolnet.</b></p></div></div>
           <div class="leaf cover"><div class="pg r cta"><p class="cta-h">Vad händer med Lio?</p><p>Resten av sagan väntar på dig, i soffan med någon du tycker om.</p><a href="#kop" class="cta-btn" id="flipBuy" tabindex="-1">Läs vidare</a><p class="cta-s">Köp boken för <span class="js-price">179</span>&nbsp;kr</p></div><div class="pg l"><img src="assets/book-back.jpg" alt="" draggable="false" loading="lazy"></div></div>
         </div>
       </div>
@@ -660,7 +663,7 @@
           <ul class="inside-grid">
             <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><div><b>Samtalsguide</b><span>Frågor att prata om tillsammans efter läsningen.</span></div></li>
             <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><div><b>Text till vårdnadshavare</b><span>För de vuxna som läser boken med barnet.</span></div></li>
-            <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5l4 4L8 20H4v-4z"/><path d="M13.5 6.5l4 4"/></svg></span><div><b>Ritsidor</b><span>Sist i boken finns sidor att rita på.</span></div></li>
+            <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5l4 4L8 20H4v-4z"/><path d="M13.5 6.5l4 4"/></svg></span><div><b>Ritsidor</b><span>Sidor för egna teckningar.</span></div></li>
           </ul>
         </div>
       </div>
@@ -698,7 +701,7 @@
             <div class="price-row">
               <span class="was" id="priceWas" hidden>179 kr</span>
               <span class="amount" id="priceAmount">179 kr</span>
-              <span class="unit">/ exemplar + frakt</span>
+              <span class="unit">+ 49 kr frakt</span>
             </div>
             <p class="sale-note" id="saleNote" hidden></p>
             <p class="ship-line"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg><span>Skickas inom 1–2 dagar, leveranstid 2–4 dagar</span></p>
@@ -808,7 +811,7 @@
       <div class="about-grid">
         <div class="team-card reveal">
           <div class="team-top">
-            <img class="avatar" src="assets/simon.jpg?v=3" alt="Porträtt av Simon Jonhed" width="84" height="84" loading="lazy">
+            <img class="avatar" src="assets/simon.jpg?v=5" alt="Porträtt av Simon Jonhed" width="84" height="84" loading="lazy">
             <div>
               <div class="role">VD &amp; ekonomiansvarig</div>
               <h3>Simon Jonhed</h3>
@@ -880,10 +883,6 @@
           <div class="a">Frakten kostar 49 kr, oavsett hur många böcker du beställer. Boken skickas inom 1–2 dagar efter att betalningen har kommit in, och leveranstiden är 2–4 dagar. Vi skickar i hela Sverige. Du får en bekräftelse på mejlen, så kolla skräpposten om du inte ser den.</div>
         </details>
         <details>
-          <summary>Kan jag beställa fler än 4 böcker?</summary>
-          <div class="a">Ja! Mejla <a href="mailto:tidvattenuf.info@gmail.com?subject=Större%20beställning%20av%20Under%20Ytan">tidvattenuf.info@gmail.com</a> så ordnar vi en större beställning – till exempel till en förskola, skola eller ett bibliotek.</div>
-        </details>
-        <details>
           <summary>Kan jag ångra köpet?</summary>
           <div class="a">Ja. Du har 14 dagar på dig från dagen du får boken, och vi betalar returfrakten. Använd formuläret <a href="angra.html">Ångra ditt köp</a>.</div>
         </details>
@@ -925,7 +924,7 @@
         <div>
           <h4>Kontakt</h4>
           <ul>
-            <li><a href="mailto:tidvattenuf.info@gmail.com">tidvattenuf.info@gmail.com</a></li>
+            <li><a href="mailto:tidvattenuf.info@gmail.com">tidvattenuf.info<wbr>@gmail.com</a></li>
             <li><a href="https://se.trustpilot.com/review/tidvattenuf.se" target="_blank" rel="noopener">Trustpilot<span class="sr-only"> (öppnas i ny flik)</span></a></li>
           </ul>
           <h4 style="margin-top:28px">Ditt köp</h4>
@@ -1150,26 +1149,32 @@
       'I ett hus på ön Tidvik bodde Lio med mamma och pappa. Lio tyckte om att titta upp på himlen. Där uppe kunde molnen bli vad som helst. En bil. En häst. Eller en snäll katt.', 'Sist i boken finns också en samtalsguide och sidor att rita på.',
       'Lio känner allt lite extra. Ibland blir det för mycket, för högt och för svårt att välja, och ett åskmoln tar över. Ingen ser det. Men det finns där ändå.'];
     const read = document.getElementById('flipRead'), buy = document.getElementById('flipBuy');
-    let k = 0, zoom = 1, px = 0, py = 0, d = null, lastFocus = null;
+    let k = 0, side = 1, zoom = 1, px = 0, py = 0, d = null, lastFocus = null;
     const place = (i, turned) => { // turned 0 = höger, 1 = vänt till vänster
       const z = turned > 0.5 ? i + 1 : N - i;
       leaves[i].style.transform = `translateZ(${(z * 0.8).toFixed(1)}px) rotateY(${(-180 * turned).toFixed(1)}deg)`;
       leaves[i].style.setProperty('--turn', Math.sin(Math.PI * turned).toFixed(2));
     };
-    const shift = v => book.style.setProperty('--shift', (v < 1 ? -(1 - v) / 2 : v > N - 1 ? (v - N + 1) / 2 : 0).toFixed(3));
+    // läs stort på stående mobil: en sida i taget (side 0 = vänster, 1 = höger), tomma sidor hoppas över
+    const solo = () => box.classList.contains('solo') && k > 0 && k < N;
+    const blank = i => i > 0 && i <= N && !leaves[i - 1].querySelector('.l').childElementCount;
+    function step(dir){ if (solo() && dir > 0 && side === 0) { side = 1; render(true); return; } if (solo() && dir < 0 && side === 1 && !blank(k)) { side = 0; render(true); return; } go(k + dir, dir > 0 ? 0 : 1); }
+    const shift = v => book.style.setProperty('--shift', (solo() && v === k ? (side ? -0.5 : 0.5) : v < 1 ? -(1 - v) / 2 : v > N - 1 ? (v - N + 1) / 2 : 0).toFixed(3));
     const pan = () => { box.style.setProperty('--zoom', zoom.toFixed(2)); book.style.setProperty('--px', px + 'px'); book.style.setProperty('--py', py + 'px'); };
     function render(speak){
-      leaves.forEach((l, i) => place(i, i < k ? 1 : 0)); shift(k); book.style.setProperty('--tilt', k === 0 || k === N ? '10deg' : '0deg');
+      leaves.forEach((l, i) => place(i, i < k ? 1 : 0)); if (solo() && side === 0 && blank(k)) side = 1; shift(k); book.style.setProperty('--tilt', k === 0 || k === N ? '10deg' : '0deg');
       prev.disabled = k === 0; next.disabled = k === N;
       hint.textContent = k === 0 ? 'Tryck på boken för att öppna' : k === N ? 'Baksidan' : k === N - 1 ? 'Fortsättningen finns i boken' : k === N - 2 ? 'Bläddra … något är på väg' : 'Bläddra för att läsa';
       read.textContent = READ[k]; buy.tabIndex = k === N - 1 ? 0 : -1;
       if (speak) say.textContent = TEXT[k];
     }
-    const go = to => { k = Math.max(0, Math.min(N, to)); render(true); };
+    const go = (to, s = 0) => { k = Math.max(0, Math.min(N, to)); side = s; render(true); };
     // hämta alla sidor så fort någon börjar närma sig boken, så att inget blad är tomt
     new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { book.querySelectorAll('img').forEach(i => { i.loading = 'eager'; }); o.disconnect(); } }, { rootMargin: '600px' }).observe(box);
-    prev.addEventListener('click', () => go(k - 1)); next.addEventListener('click', () => go(k + 1));
-    view.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(k + 1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); go(k - 1); } });
+    let touched = false; const hands = () => { touched = true; }; ['pointerdown', 'keydown'].forEach(t => box.addEventListener(t, hands, { once: true, capture: true })); prev.addEventListener('click', hands); next.addEventListener('click', hands);
+    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); setTimeout(() => { if (!touched && k === 0) { k = 1; side = 0; render(); } }, 700); } }, { threshold: 0.75 }).observe(view);
+    prev.addEventListener('click', () => step(-1)); next.addEventListener('click', () => step(1));
+    view.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } });
 
     const pts = new Map(); let pinch = null;
     const gap = () => { const [a, b] = [...pts.values()]; return Math.hypot(a.x - b.x, a.y - b.y) || 1; };
@@ -1188,6 +1193,7 @@
       if (!d) return; const dx = e.clientX - d.x, dy = e.clientY - d.y;
       if (!d.moved && Math.hypot(dx, dy) < 8) return; if (!d.moved) { d.moved = true; book.classList.add('drag'); }
       if (zoom > 1) { px = d.px + dx; py = d.py + dy; pan(); return; } // inzoomad: flytta boken
+      if (solo()) { d.p = Math.min(1, Math.abs(dx) / (d.w * 0.8)); d.i = 0; book.style.setProperty('--shift', ((side ? -0.5 : 0.5) + dx / d.w).toFixed(3)); return; }
       const i = dx < 0 ? k : k - 1; if (d.i !== i && d.i >= 0 && d.i < N) place(d.i, d.i < k ? 1 : 0); d.i = i;
       if (i < 0 || i >= N) return; const p = Math.min(1, Math.abs(dx) / (d.w * 1.5)); d.p = p; place(i, dx < 0 ? p : 1 - p); shift(k + (dx < 0 ? p : -p));
     });
@@ -1195,19 +1201,21 @@
       pts.delete(e.pointerId); if (pinch) { if (pts.size < 2) pinch = null; return; } if (!d) return; const m = d; d = null; book.classList.remove('drag');
       if (cancel) { render(); return; }
       const dx = e.clientX - m.x;
-      if (m.moved) { if (zoom > 1) return; const fast = performance.now() - m.t < 350 && Math.abs(dx) > 25; void book.offsetWidth; if (m.i >= 0 && m.i < N && (fast || m.p > 0.3)) go(k + (dx < 0 ? 1 : -1)); else render(); return; }
-      if (zoom > 1) return; const r = view.getBoundingClientRect(); go(k === 0 ? 1 : k === N ? N - 1 : e.clientX > r.left + r.width / 2 ? k + 1 : k - 1);
+      if (m.moved) { if (zoom > 1) return; const fast = performance.now() - m.t < 350 && Math.abs(dx) > 25; void book.offsetWidth; if (m.i >= 0 && m.i < N && (fast || m.p > 0.3)) step(dx < 0 ? 1 : -1); else render(); return; }
+      if (zoom > 1) return; const r = view.getBoundingClientRect(); step(k === 0 ? 1 : k === N ? -1 : e.clientX > r.left + r.width / 2 ? 1 : -1);
     };
     view.addEventListener('pointerup', e => end(e, false)); view.addEventListener('pointercancel', e => end(e, true));
 
     /* läs stort: boken fyller skärmen, zooma med − +, nyp eller mushjul */
     const inert = on => { for (let el = box; el !== document.body; el = el.parentElement) for (const c of el.parentElement.children) if (c !== el && !/^(SCRIPT|STYLE)$/.test(c.tagName)) c.inert = on; };
-    function toggle(on){ box.classList.toggle('big', on); document.body.classList.toggle('modal-open', on); inert(on); setZoom(1); bigText.textContent = on ? 'Stäng' : 'Läs stort'; if (on) { book.querySelectorAll('img[src*="sida-"]').forEach(i => { i.src = i.src.replace(/sida-(\w\w)\.jpg/, 'sida-$1-stor.jpg'); }); box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Läs boken stort'); if (k === 0) go(1); } else ['role', 'aria-modal', 'aria-label'].forEach(a => box.removeAttribute(a)); big.focus({ preventScroll: true }); }
+    const fit = () => { box.classList.toggle('solo', box.classList.contains('big') && innerWidth < innerHeight * 0.8); render(); };
+    addEventListener('resize', fit);
+    function toggle(on){ box.classList.toggle('big', on); side = 0; fit(); document.body.classList.toggle('modal-open', on); inert(on); setZoom(1); bigText.textContent = on ? 'Stäng' : 'Läs stort'; if (on) { book.querySelectorAll('img[src*="sida-"]').forEach(i => { i.src = i.src.replace(/sida-(\w\w)\.jpg/, 'sida-$1-stor.jpg'); }); box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Läs boken stort'); if (k === 0) go(1); } else ['role', 'aria-modal', 'aria-label'].forEach(a => box.removeAttribute(a)); big.focus({ preventScroll: true }); }
     big.addEventListener('click', () => toggle(!box.classList.contains('big')));
     document.getElementById('flipIn').addEventListener('click', () => setZoom(zoom * 1.4)); document.getElementById('flipOut').addEventListener('click', () => setZoom(zoom / 1.4));
     view.addEventListener('wheel', e => { if (!box.classList.contains('big')) return; e.preventDefault(); setZoom(zoom * Math.exp(-e.deltaY * 0.0015)); }, { passive: false });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && box.classList.contains('big')) toggle(false); });
-    render(); setZoom(1); window.__flip = { get k(){ return k; }, get zoom(){ return zoom; }, go };
+    render(); setZoom(1); window.__flip = { get k(){ return k; }, get zoom(){ return zoom; }, get side(){ return side; }, go };
   })();
 
   /* ---------- scroll-animationer ---------- */
